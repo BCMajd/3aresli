@@ -58,6 +58,105 @@
     return badge;
   }
 
+  /* ------------------------------------------------------------------------
+     Notes et avis — données de démonstration explicitement signalées.
+     ------------------------------------------------------------------------ */
+
+  function formatRating(value) {
+    return Number(value).toFixed(1).replace(".", ",");
+  }
+
+  function serviceRating(service) {
+    if (!service) {
+      return null;
+    }
+    if (typeof service.rating === "number" && service.rating > 0) {
+      return service.rating;
+    }
+    var reviews = Array.isArray(service.reviews) ? service.reviews : [];
+    if (!reviews.length) {
+      return null;
+    }
+    var total = reviews.reduce(function (sum, review) {
+      return sum + (Number(review.rating) || 0);
+    }, 0);
+    return total / reviews.length;
+  }
+
+  function serviceReviewCount(service) {
+    if (!service) {
+      return 0;
+    }
+    if (typeof service.reviewCount === "number") {
+      return service.reviewCount;
+    }
+    return Array.isArray(service.reviews) ? service.reviews.length : 0;
+  }
+
+  function starIcon(filled) {
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    svg.setAttribute("class", "rating__star" + (filled ? " rating__star--on" : ""));
+    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute(
+      "d",
+      "M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"
+    );
+    path.setAttribute("fill", filled ? "currentColor" : "none");
+    path.setAttribute("stroke", "currentColor");
+    path.setAttribute("stroke-width", "1.3");
+    path.setAttribute("stroke-linejoin", "round");
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function ratingStars(rating) {
+    var wrapper = el("span", "rating__stars");
+    var rounded = Math.round(Number(rating) || 0);
+    for (var index = 1; index <= 5; index += 1) {
+      wrapper.appendChild(starIcon(index <= rounded));
+    }
+    return wrapper;
+  }
+
+  function ratingLine(service, options) {
+    var rating = serviceRating(service);
+    if (!rating) {
+      return null;
+    }
+    var settings = options || {};
+    var line = el("p", "rating");
+    line.appendChild(ratingStars(rating));
+    line.appendChild(el("span", "rating__value", formatRating(rating)));
+    line.appendChild(
+      el(
+        "span",
+        "rating__count",
+        settings.hideCount ? "sur 5" : "· " + serviceReviewCount(service) + " avis"
+      )
+    );
+    line.setAttribute(
+      "aria-label",
+      "Note de " +
+        formatRating(rating) +
+        " sur 5, " +
+        serviceReviewCount(service) +
+        " avis de démonstration"
+    );
+    return line;
+  }
+
+  function formatReviewDate(value) {
+    var date = new Date(value);
+    if (isNaN(date.getTime())) {
+      return "";
+    }
+    return date.toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+  }
+
+
   function serviceStatusBadge(status) {
     var modifier =
       status === "published"
@@ -421,6 +520,11 @@
     );
     body.appendChild(providerLine);
 
+    var rating = ratingLine(service);
+    if (rating) {
+      body.appendChild(rating);
+    }
+
     var description = service.description;
     if (description.length > 180) {
       description = description.slice(0, 177).replace(/\s+\S*$/, "") + "…";
@@ -686,6 +790,31 @@
       var count = el("span");
       count.appendChild(document.createTextNode(services.length + " service" + (services.length > 1 ? "s" : "") + " publié" + (services.length > 1 ? "s" : "")));
       metaElement.appendChild(count);
+
+      var weightedSum = 0;
+      var weightedCount = 0;
+      services.forEach(function (service) {
+        var value = serviceRating(service);
+        if (value) {
+          weightedSum += value * serviceReviewCount(service);
+          weightedCount += serviceReviewCount(service);
+        }
+      });
+      if (weightedCount > 0) {
+        var providerRating = el("span", "rating rating--inline");
+        providerRating.appendChild(ratingStars(weightedSum / weightedCount));
+        providerRating.appendChild(el("span", "rating__value", formatRating(weightedSum / weightedCount)));
+        providerRating.appendChild(el("span", "rating__count", "· " + weightedCount + " avis"));
+        providerRating.setAttribute(
+          "aria-label",
+          "Note moyenne de " +
+            formatRating(weightedSum / weightedCount) +
+            " sur 5, " +
+            weightedCount +
+            " avis de démonstration"
+        );
+        metaElement.appendChild(providerRating);
+      }
     }
 
     var notice = el("div", "notice detail-notice");
@@ -695,7 +824,7 @@
     noticeText.appendChild(strong);
     noticeText.appendChild(
       document.createTextNode(
-        " Ce prestataire est fictif. Aucun profil réel, aucun avis et aucune certification ne sont présentés. Les demandes restent dans ce navigateur et ne sont jamais transmises."
+        " Ce prestataire est fictif. Les services, les tarifs et les avis présentés sont des exemples clairement identifiés. Les demandes restent dans ce navigateur et ne sont jamais transmises."
       )
     );
     notice.appendChild(noticeText);
@@ -854,6 +983,10 @@
         );
         content.appendChild(heading);
         content.appendChild(el("p", "service-item__category", S.categoryName(service.category)));
+        var serviceRatingLine = ratingLine(service, { hideLabel: true });
+        if (serviceRatingLine) {
+          content.appendChild(serviceRatingLine);
+        }
         content.appendChild(el("p", null, service.description));
         if (service.availabilityNote) {
           content.appendChild(el("p", "availability", service.availabilityNote));
@@ -894,19 +1027,59 @@
     }
     serviceSection.appendChild(serviceList);
     serviceSection.appendChild(
-      el("p", "small-note", "Aucun tarif, avis ou disponibilité n’est inventé au-delà des informations de démonstration ci-dessus.")
+      el("p", "small-note", "Les tarifs, notes et disponibilités ci-dessus sont des exemples de démonstration, clairement identifiés comme tels.")
     );
     main.appendChild(serviceSection);
 
-    var reviews = el("section", "detail-block");
+    var reviews = el("section", "detail-block reviews-block");
     reviews.appendChild(el("h2", null, "Avis"));
     reviews.appendChild(
       el(
         "p",
-        null,
-        "Aucun avis réel n’est enregistré dans cette démonstration. Aucune note, aucun témoignage et aucun nombre de clients ne sont affichés."
+        "small-note",
+        "Avis fictifs de démonstration : ils illustrent l’affichage des notes. Aucun client réel n’a évalué ce prestataire."
       )
     );
+
+    var reviewList = el("ul", "review-list");
+    var collected = [];
+    services.forEach(function (service) {
+      (Array.isArray(service.reviews) ? service.reviews : []).forEach(function (review) {
+        collected.push({ review: review, service: service });
+      });
+    });
+
+    if (!collected.length) {
+      reviews.appendChild(
+        el("p", null, "Aucun avis n’est encore affiché pour ce profil de démonstration.")
+      );
+    } else {
+      collected.slice(0, 6).forEach(function (entry) {
+        var item = el("li", "review");
+        var head = el("div", "review__head");
+        head.appendChild(el("strong", null, entry.review.author));
+        var place = [entry.review.city, formatReviewDate(entry.review.date)]
+          .filter(Boolean)
+          .join(" · ");
+        if (place) {
+          head.appendChild(el("span", null, place));
+        }
+        item.appendChild(head);
+        var stars = el("p", "review__rating");
+        stars.appendChild(ratingStars(entry.review.rating));
+        stars.appendChild(el("span", "rating__value", formatRating(entry.review.rating)));
+        item.appendChild(stars);
+        item.appendChild(el("p", "review__text", entry.review.text));
+        item.appendChild(el("p", "review__service", "À propos de : " + entry.service.title));
+        reviewList.appendChild(item);
+      });
+      reviews.appendChild(reviewList);
+      if (collected.length > 6) {
+        reviews.appendChild(
+          el("p", "small-note", "Six avis sont affichés sur " + collected.length + " dans cette démonstration.")
+        );
+      }
+    }
     main.appendChild(reviews);
 
     var locationSection = el("section", "detail-block");

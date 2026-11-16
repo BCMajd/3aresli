@@ -9,8 +9,9 @@ Le site est **déployé**. La préparation Supabase est **partiellement activée
 - Tables créées et RLS actives : `categories`, `services`, `bookings`, `admin_users`. L’accès anonyme à `bookings` et `admin_users` renvoie bien `401`.
 - URL d’authentification configurées : Site URL `https://3aresli.vercel.app/`, redirections Vercel, GitHub Pages et `127.0.0.1:8000`.
 - Déploiements : <https://3aresli.vercel.app/> et <https://bcmajd.github.io/3aresli/>.
-- **Non fait :** aucun utilisateur Supabase, aucune entrée dans `admin_users`, donc l’administration refuse toute connexion ; `mode` vaut encore `"local"`.
+- **Non fait :** aucun utilisateur Supabase, aucune entrée dans `admin_users`, donc l’administration refuse toute connexion. `mode` vaut `"supabase"` dans le fichier local.
 - **Non fait :** `app.js` n’utilise pas encore Supabase. Les pages publiques, comptes, services, favoris et demandes restent dans `localStorage`.
+- **Fait :** éditeur « Contenu du site » dans `admin.html` (hors session Supabase) et fichier `site-content.js` pour le pied de page et les coordonnées.
 
 La bascule complète demandera encore d’adapter les écrans à des appels asynchrones. Les fichiers `supabase-client.js` et `supabase-3aresli.js` fournissent la couche technique, mais `app.js` n’est pas encore branché dessus. Ne passez pas `mode` à `"supabase"` en croyant que tout le site va automatiquement changer de base.
 
@@ -52,8 +53,9 @@ La bascule complète demandera encore d’adapter les écrans à des appels asyn
 | `supabase-setup.sql` | Profils, prestataires, services, favoris, référentiels, RLS et garde-fous de rôle. |
 | `supabase-bookings.sql` | Demandes, historique, RPC de création/réponse/annulation, index d’unicité. |
 | `supabase-admin.sql` | Table administrateur séparée, lectures élargies, RPC de modération, journal d’audit. |
-| `admin.html` | Interface d’administration non indexée, sans lien public. |
-| `admin.js` | Connexion, tableau de bord et modération journalisée. |
+| `admin.html` | Interface d’administration non indexée, sans lien public, avec éditeur de contenu. |
+| `admin.js` | Connexion, tableau de bord, modération journalisée et export de `site-content.js`. |
+| `site-content.js` | Textes du pied de page et coordonnées publiques, modifiables sans toucher au HTML. |
 | `vercel.json` | Configuration statique Vercel et en-têtes de sécurité. |
 
 ## 1. Créer le projet Supabase
@@ -143,6 +145,17 @@ window.THREE_ARESLI_CONFIG = {
 La clé anon est publique par nature. Sa sécurité repose entièrement sur RLS. Si RLS est mal configurée, la clé anon suffit à exposer les données : ne déployez pas avant d’avoir testé les accès.
 
 `3aresli-config.js` peut être versionné avec des valeurs vides. Pour des valeurs locales, utilisez plutôt un fichier non versionné et documenté dans `.gitignore`, ou des variables d’environnement au moment du build. Ne commitez jamais de clé `service_role`.
+
+## 4 bis. Modifier le pied de page et les coordonnées
+
+Les textes publics réutilisés sur toutes les pages sont centralisés dans **`site-content.js`** (`footerIntro`, `footerTagline`, `contactEmail`, `contactCity`, `footerBottom`, `contactPhone`, `contactAddress`).
+
+Deux méthodes :
+
+1. **Édition directe** de `site-content.js`, puis commit et push.
+2. **Depuis `admin.html`** → panneau « Contenu du site » : saisir les valeurs, cliquer sur **Enregistrer l’aperçu** pour vérifier dans le navigateur (`localStorage`, clé `3aresli.siteContent`), puis **Télécharger site-content.js**, remplacer le fichier du projet et pousser sur GitHub.
+
+L’éditeur est volontairement placé hors de la session Supabase : il ne lit ni n’écrit aucune table et ne donne aucun privilège. Le site en ligne ne change qu’après le remplacement du fichier et le redéploiement.
 
 ## 5. Tester la sécurité avant la bascule
 

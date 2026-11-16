@@ -15,7 +15,7 @@
 window.THREE_ARESLI_CONFIG = {
   /* "local" : démonstration dans le navigateur (valeur par défaut).
      "supabase" : préparation de la bascule vers la base distante. */
-  mode: "local",
+  mode: "supabase",
 
   /* Exemple : https://abcdefghijklmno.supabase.co (sans slash final). */
   supabaseUrl: "https://laycynphhpndqprvdyqs.supabase.co",

@@ -15,7 +15,8 @@ Le site est en français, centré sur la Tunisie, et présente uniquement des **
 | Vercel | **Déployé** : <https://3aresli.vercel.app/> (déploiement automatique depuis `main`) |
 | GitHub Pages | **Déployé** : <https://bcmajd.github.io/3aresli/> |
 | Supabase | **Projet créé et configuré** : URL et clé publique renseignées, tables et RLS en place |
-| Administration | Page séparée, **non activée** : aucun utilisateur Supabase ni entrée `admin_users` |
+| Administration | Page séparée, `mode: "supabase"` : connexion refusée tant qu’aucun utilisateur Supabase n’est ajouté à `admin_users` |
+| Contenu du pied de page et contact | Modifiable dans `site-content.js`, avec éditeur dans `admin.html` |
 
 ## Lancer le site
 
@@ -85,9 +86,11 @@ Le site compte **28 pages HTML**.
 
 | Fichier | Contenu |
 | --- | --- |
-| `admin.html` | Interface séparée, non indexée et non liée depuis le menu public |
+| `admin.html` | Interface séparée, non indexée et non liée depuis le menu public : connexion Supabase, statistiques, modération et éditeur de contenu |
 
-Sans configuration Supabase, `admin.html` affiche uniquement les instructions de mise en service. Aucun compte administrateur de démonstration n’existe.
+Sans compte Supabase ajouté à `admin_users`, `admin.html` refuse la connexion et affiche les instructions de mise en service. Aucun compte administrateur de démonstration n’existe.
+
+L’éditeur **« Contenu du site »** de cette page ne demande pas de session : il ne touche à aucune donnée distante. Il enregistre un aperçu du pied de page dans le navigateur et génère un fichier `site-content.js` à publier (voir plus bas).
 
 ## Comptes de démonstration
 
@@ -102,6 +105,8 @@ Mot de passe commun : **`Demo1234!`**
 | Prestataire | `demo.celebrations@3aresli.tn` | Plusieurs catégories, gestion des services et des demandes |
 
 Les inscriptions créées pendant les tests sont également locales à ce navigateur. Elles ne sont visibles sur aucun autre appareil.
+
+D’autres comptes prestataires fictifs existent pour les 12 catégories (`demo.traiteurs@3aresli.tn`, `demo.musique@3aresli.tn`, `demo.studio@3aresli.tn`, `demo.beaute@3aresli.tn`, `demo.video@3aresli.tn`, etc.). Ils partagent le même mot de passe et servent à parcourir chaque catégorie.
 
 ## Données locales et comportement
 
@@ -126,10 +131,34 @@ Les mots de passe ne sont jamais stockés en clair : une empreinte **PBKDF2-SHA2
 
 Utiliser le bouton **« Réinitialiser la démonstration »** sur `compte.html` ou `connexion.html`, puis confirmer. L’opération supprime les comptes, services, favoris et demandes de ce navigateur, puis recrée :
 
-- 5 comptes de démonstration ;
-- 4 prestataires fictifs ;
-- 12 services fictifs, un par catégorie ;
+- 13 comptes de démonstration (1 client, 12 prestataires) ;
+- 12 prestataires fictifs, un par catégorie ;
+- 36 services fictifs, trois par catégorie, avec prix en TND ;
+- 108 avis fictifs, trois par service ;
 - aucune demande et aucun favori.
+
+Lors d’une mise à jour des données d’exemple (`DEMO_SEED_VERSION` dans `data.js`), les anciennes fiches de démonstration sont remplacées automatiquement, mais **les comptes et les demandes créés par l’utilisateur sont conservés**.
+
+## Contenu modifiable (pied de page et contact)
+
+Les textes du pied de page et les coordonnées publiques ne sont pas figés dans le HTML. Ils viennent de **`site-content.js`** :
+
+| Clé | Usage |
+| --- | --- |
+| `footerIntro` | Phrase de présentation dans le pied de page |
+| `footerTagline` | Accroche sous la présentation |
+| `contactEmail` | Adresse e-mail publique (`mailto:` inclus) |
+| `contactCity` | Ville et pays affichés dans la colonne Contact |
+| `footerBottom` | Ligne tout en bas du pied de page |
+| `contactPhone` | Téléphone public (facultatif) |
+| `contactAddress` | Adresse postale (facultatif) |
+
+Deux façons de les modifier :
+
+1. **Directement** dans `site-content.js`, puis commit et push.
+2. **Depuis `admin.html`**, panneau « Contenu du site » : remplir les champs, **Enregistrer l’aperçu** (visible immédiatement dans ce navigateur via `localStorage`), puis **Télécharger site-content.js**. Remplacer le fichier du projet, pousser sur GitHub : Vercel redéploie.
+
+L’aperçu local est stocké sous la clé `3aresli.siteContent` ; le bouton **Réinitialiser** l’efface et revient aux valeurs publiées. `site-content.js` ne contient aucun secret et ne donne aucun droit d’administration.
 
 ## Ce qui fonctionne réellement
 
@@ -144,10 +173,13 @@ Utiliser le bouton **« Réinitialiser la démonstration »** sur `compte.html` 
 - Annulation par le client uniquement tant que la demande est en attente.
 - Favoris client et compteurs du tableau de bord.
 - Réinitialisation complète des données de démonstration.
+- Notes et avis de démonstration affichés sur les cartes et les fiches prestataire, avec mention explicite.
+- Éditeur de contenu du site dans `admin.html` (aperçu local + export de `site-content.js`).
 
 ## Ce qui reste simulé ou absent
 
-- Les 4 prestataires, les 12 services, les prix, les disponibilités et les illustrations sont **fictifs**. Aucune salle, aucun traiteur et aucun professionnel réel n’est représenté.
+- Les 12 prestataires, les 36 services, les prix, les disponibilités, les avis et les illustrations sont **fictifs**. Aucune salle, aucun traiteur et aucun professionnel réel n’est représenté.
+- Chaque carte de service conserve la mention **« Exemple de démonstration »** ; les avis sont annoncés comme fictifs.
 - Aucune réservation n’est confirmée automatiquement : le prestataire doit répondre.
 - Aucun paiement, panier, acompte ou paiement par carte n’est proposé.
 - Aucun e-mail n’est envoyé : le formulaire de contact et les notifications restent des démonstrations.
@@ -155,22 +187,23 @@ Utiliser le bouton **« Réinitialiser la démonstration »** sur `compte.html` 
 - Aucun téléversement d’image : les services utilisent les SVG locaux.
 - Les données ne sont pas synchronisées entre navigateurs ni entre appareils.
 - Aucun compte administrateur ne peut être créé depuis l’interface publique.
-- Aucune statistique, aucun avis, aucune coordonnée et aucun réseau social réels ne sont publiés.
+- Aucune statistique, aucune coordonnée et aucun réseau social réels ne sont publiés ; les coordonnées de démonstration se modifient dans `site-content.js`.
 
 ## Supabase et Vercel
 
 La préparation Supabase et Vercel est documentée dans **`SUPABASE_VERCEL_GUIDE.md`**. Elle comprend :
 
-- `3aresli-config.js` : configuration publique avec l’URL du projet et la clé `publishable` ; `mode` est encore `"local"` ;
+- `3aresli-config.js` : configuration publique avec l’URL du projet et la clé `publishable` ; `mode` vaut `"supabase"` ;
 - `supabase-client.js` : client Auth/PostgREST/RPC sans dépendance ;
 - `supabase-3aresli.js` : adaptateur asynchrone des comptes, du catalogue, des services, des favoris, des réservations et de l’administration ;
 - `supabase-setup.sql` : profils, prestataires, services, favoris, référentiels, RLS et garde-fous ;
 - `supabase-bookings.sql` : demandes, historique, RPC et contraintes d’unicité ;
 - `supabase-admin.sql` : table `admin_users` séparée, lectures élargies, modération journalisée ;
-- `admin.html` et `admin.js` : interface d’administration non indexée ;
+- `admin.html` et `admin.js` : interface d’administration non indexée, avec éditeur de contenu ;
+- `site-content.js` : textes du pied de page et coordonnées publiques ;
 - `vercel.json` et `.gitignore`.
 
-**État réel :** le projet Supabase existe, les tables et les politiques RLS sont créées, et le site est déployé sur Vercel et GitHub Pages. En revanche, `app.js` utilise toujours `store.js` et `localStorage`, et aucun compte administrateur n’a été créé. Passer `mode` à `"supabase"` active seulement l’administration : elle refusera la connexion tant qu’un utilisateur Supabase n’est pas ajouté à `admin_users`. L’adaptation asynchrone des pages publiques reste à faire.
+**État réel :** le projet Supabase existe, les tables et les politiques RLS sont créées, et le site est déployé sur Vercel et GitHub Pages. `mode` vaut `"supabase"`, donc `admin.html` exige une connexion Supabase : elle refusera la connexion tant qu’un utilisateur Supabase n’est pas ajouté à `admin_users`. En revanche, `app.js` utilise toujours `store.js` et `localStorage` pour les pages publiques, les comptes, les services et les demandes. L’adaptation asynchrone des pages publiques reste à faire.
 
 La clé publique `anon` / `publishable` peut être exposée dans le navigateur, mais sa sécurité dépend entièrement des politiques RLS. La clé `service_role` ne doit **jamais** être placée dans le site ni dans un fichier versionné.
 
@@ -211,9 +244,10 @@ L’administration reste accessible à `https://nom-utilisateur.github.io/3aresl
 ├── *.html                     # 28 pages (publiques, comptes, prestataire, admin)
 ├── style.css                  # design system et composants responsifs
 ├── script.js                  # navigation, menu mobile, interactions communes
-├── data.js                    # catégories, gouvernorats, comptes et données d’exemple
+├── site-content.js            # textes du pied de page et coordonnées publiques
+├── data.js                    # catégories, gouvernorats, 12 prestataires et 36 services d’exemple
 ├── store.js                   # stockage local, hachage PBKDF2, comptes, services, demandes
-├── app.js                     # rendus dynamiques, catalogue, tableaux de bord, garde-fous
+├── app.js                     # rendus dynamiques, catalogue, notes, tableaux de bord
 ├── 3aresli-config.js          # configuration publique Supabase (vide par défaut)
 ├── supabase-client.js         # client Supabase sans dépendance
 ├── supabase-3aresli.js        # adaptateur de données Supabase (non branché)
@@ -247,11 +281,14 @@ L’administration reste accessible à `https://nom-utilisateur.github.io/3aresl
 | --- | --- |
 | Validation HTML des 28 pages avec `validator.nu` / W3C Nu | **0 erreur**. Deux notes informatives seulement, sur l’attribut `inputmode` de deux champs numériques. |
 | Lighthouse sur `index.html`, `prestataires.html`, `inscription.html`, `admin.html` | **100** en accessibilité, bonnes pratiques et SEO |
-| Vérification des liens, ancres, images, scripts et identifiants | 28 pages, aucune référence manquante |
+| Vérification des liens, ancres, images, scripts et identifiants | 28 pages, 899 références locales, aucun lien cassé |
 | Débordement horizontal à 390 px et 768 px | Aucun débordement sur les pages publiques, client, prestataire et administration |
+| Catalogue et catégories | 12 catégories rendues, 3 services par catégorie, 36 services sur `prestataires.html`, images et notes chargées |
+| Fiches prestataire | Note agrégée (`4,6 · 9 avis`) et 6 avis affichés avec mention « avis fictifs » |
+| Éditeur de contenu | Aperçu enregistré dans `localStorage`, appliqué au pied de page, puis réinitialisé |
 | Parcours navigateur | Inscription client et prestataire, connexion, déconnexion, garde-fous de rôle, demande, acceptation, refus, annulation, favoris, CRUD de service, réinitialisation |
 | Navigation mobile | Ouverture, fermeture, `Échap`, focus et lien d’évitement vérifiés |
-| Console navigateur | Aucune erreur JavaScript lors des parcours testés |
+| Console navigateur | Aucune erreur JavaScript sur 15 pages clés (accueil, catégories, catalogue, fiche, comptes, contact, tableaux de bord, admin) |
 
 Ces contrôles ont été effectués sur le serveur local `http://127.0.0.1:8000`. Ils ne constituent pas un audit de sécurité d’une application en production.
 

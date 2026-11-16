@@ -11,6 +11,7 @@
   <script src="data.js" defer></script>
   <script src="store.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="site-content.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body class="page-prestataires">
@@ -51,7 +52,7 @@
               <li aria-current="page">Prestataires</li>
             </ol>
           </nav>
-          <p class="eyebrow">Catalogue de démonstration</p>
+          <p class="eyebrow">Catalogue</p>
           <h1>Prestataires de mariage en Tunisie</h1>
           <p>Parcourez les services de démonstration par catégorie, ville, budget ou disponibilité indicative. Les profils et les tarifs sont fictifs et clairement identifiés.</p>
         </div>
@@ -60,10 +61,6 @@
 
     <section class="section" aria-labelledby="resultats-titre">
       <div class="container">
-        <div class="notice detail-notice">
-          <span class="notice__icon" aria-hidden="true">i</span>
-          <p><strong>Démonstration pédagogique 3aresli :</strong> utilisez uniquement des informations fictives. Les comptes et réservations sont enregistrés localement dans ce navigateur.</p>
-        </div>
         <h2 id="resultats-titre" class="visually-hidden">Filtrer et consulter les prestataires</h2>
         <form class="filter-panel catalog-filter-panel" data-catalog-filters aria-label="Filtrer et rechercher les services de démonstration">
           <div class="filter-form">
@@ -151,7 +148,7 @@
           <p class="results-count" aria-live="polite" data-catalog-count>Chargement des services de démonstration…</p>
           <p>Tarifs et disponibilités affichés uniquement lorsqu’ils sont renseignés.</p>
         </div>
-        <div class="provider-grid" role="region" aria-label="Services de démonstration disponibles">
+        <div class="provider-grid" data-catalog-grid role="region" aria-label="Services disponibles">
           <noscript><p>Activez JavaScript pour afficher le catalogue de démonstration.</p></noscript>
         </div>
         <div class="empty-state" data-catalog-empty hidden>
@@ -183,8 +180,8 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <img src="images/logo-light.svg" alt="3aresli" width="136" height="35" loading="lazy">
-        <p>La plateforme tunisienne qui met en relation les personnes organisant leur mariage avec des prestataires spécialisés.</p>
-        <p class="footer-note">Prototype de démonstration — comptes, services et demandes enregistrés dans ce navigateur.</p>
+        <p data-content="footerIntro">La plateforme tunisienne qui met en relation les personnes organisant leur mariage avec des prestataires spécialisés.</p>
+        <p class="footer-note" data-content="footerTagline">Salles, traiteurs, photographes, musique et bien plus, partout en Tunisie.</p>
       </div>
       <div class="footer-col">
         <h2>Découvrir</h2>
@@ -205,15 +202,16 @@
       </div>
       <div class="footer-col">
         <h2>Contact</h2>
-        <p>Les coordonnées officielles seront ajoutées prochainement.</p>
         <ul>
+          <li><a href="mailto:contact@3aresli.tn" data-content="contactEmail" data-content-href="mailto">contact@3aresli.tn</a></li>
+          <li data-content="contactCity">Tunis, Tunisie</li>
           <li><a href="contact.html">Formulaire de contact</a></li>
         </ul>
       </div>
     </div>
     <div class="container footer-bottom">
       <p>© <span data-year>2026</span> 3aresli — Tunisie. Tous droits réservés.</p>
-      <p>Démonstration locale. Aucun paiement en ligne.</p>
+      <p data-content="footerBottom">Mariages en Tunisie · Tunis, Sousse, Sfax, Djerba</p>
     </div>
   </footer>
 </body>

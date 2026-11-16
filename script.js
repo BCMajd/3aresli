@@ -35,6 +35,55 @@
   });
 
   /* ------------------------------------------------------------------------
+     Contenu éditorial (pied de page, contact)
+     Les textes viennent de `site-content.js`. L’espace d’administration peut
+     enregistrer un aperçu local dans ce navigateur ; la version publiée reste
+     `site-content.js`, à remplacer puis à redéployer.
+     ------------------------------------------------------------------------ */
+
+  var CONTENT_STORAGE_KEY = "3aresli.siteContent";
+
+  function readContentOverrides() {
+    try {
+      var raw = window.localStorage.getItem(CONTENT_STORAGE_KEY);
+      var parsed = raw ? JSON.parse(raw) : null;
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function applySiteContent() {
+    var defaults = window.THREE_ARESLI_CONTENT || {};
+    var overrides = readContentOverrides();
+    var settings = Object.assign({}, defaults, overrides);
+    var hasValue = false;
+
+    document.querySelectorAll("[data-content]").forEach(function (element) {
+      var key = element.getAttribute("data-content");
+      var value = settings[key];
+      if (typeof value !== "string" || !value.trim()) {
+        return;
+      }
+      hasValue = true;
+      element.textContent = value;
+
+      var hrefKind = element.getAttribute("data-content-href");
+      if (hrefKind === "mailto") {
+        element.setAttribute("href", "mailto:" + value.trim());
+      } else if (hrefKind === "tel") {
+        element.setAttribute("href", "tel:" + value.replace(/[^\d+]/g, ""));
+      }
+    });
+
+    if (hasValue) {
+      document.documentElement.setAttribute("data-site-content", "ready");
+    }
+  }
+
+  applySiteContent();
+
+  /* ------------------------------------------------------------------------
      En-tête, ombre au défilement et menu mobile
      ------------------------------------------------------------------------ */
 
@@ -407,7 +456,7 @@
 
   var demoMessages = {
     contact:
-      "Message de démonstration : aucun e-mail n’a été envoyé et aucune donnée n’a été enregistrée. Les coordonnées officielles seront ajoutées prochainement.",
+      "Message de démonstration : aucun e-mail n’a été envoyé. Pour nous joindre directement, écrivez à contact@3aresli.tn.",
     connexion:
       "Connexion de démonstration : aucun compte n’a été vérifié et aucune session n’a été créée. La connexion sera reliée aux comptes dans une prochaine étape.",
     "inscription-client":

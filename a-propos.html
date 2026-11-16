@@ -11,6 +11,7 @@
     <script src="data.js" defer></script>
   <script src="store.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="site-content.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body class="page-a-propos">
@@ -116,9 +117,9 @@
         <div class="mission-grid">
           <div class="prose">
             <p class="eyebrow">Le projet</p>
-            <h2 id="projet-titre">Une première version fonctionnelle et locale</h2>
-            <p>Ce prototype permet de parcourir les catégories, de créer un compte client ou prestataire, de publier des services et d’envoyer des demandes de réservation. Toutes les données restent dans le navigateur utilisé pour la démonstration.</p>
-            <p>La prochaine étape prévoit une base de données Supabase et un déploiement sur Vercel. D’ici là, les inscriptions, les services et les demandes restent des démonstrations locales : aucune information n’est envoyée à un professionnel réel.</p>
+            <h2 id="projet-titre">Une première version fonctionnelle et en ligne</h2>
+            <p>3aresli permet de parcourir les catégories, de créer un compte client ou prestataire, de publier des services et d’envoyer des demandes de réservation. Le site est déployé sur Vercel et GitHub Pages, et les données de démonstration restent dans le navigateur.</p>
+            <p>La base Supabase est prête pour la prochaine étape : les comptes, les services et les demandes pourront alors être partagés entre plusieurs appareils. Aujourd’hui, aucune information n’est envoyée à un professionnel réel.</p>
             <div class="form-actions">
               <a class="btn btn--primary" href="categories.html">Découvrir les catégories</a>
               <a class="btn btn--outline" href="contact.html">Poser une question</a>
@@ -133,7 +134,7 @@
                 <span>Accueil, catégories, catalogue, fiche prestataire, à propos et contact.</span>
               </li>
               <li>
-                <strong>La recherche de démonstration</strong>
+                <strong>La recherche</strong>
                 <span>Des filtres par catégorie, localisation, budget et disponibilité sur des services fictifs.</span>
               </li>
               <li>
@@ -152,8 +153,8 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <img src="images/logo-light.svg" alt="3aresli" width="136" height="35" loading="lazy">
-        <p>La plateforme tunisienne qui met en relation les personnes organisant leur mariage avec des prestataires spécialisés.</p>
-        <p class="footer-note">Prototype de démonstration — fiches, comptes et demandes enregistrés dans ce navigateur.</p>
+        <p data-content="footerIntro">La plateforme tunisienne qui met en relation les personnes organisant leur mariage avec des prestataires spécialisés.</p>
+        <p class="footer-note" data-content="footerTagline">Salles, traiteurs, photographes, musique et bien plus, partout en Tunisie.</p>
       </div>
       <div class="footer-col">
         <h2>Découvrir</h2>
@@ -174,15 +175,16 @@
       </div>
       <div class="footer-col">
         <h2>Contact</h2>
-        <p>Les coordonnées officielles seront ajoutées prochainement.</p>
         <ul>
+          <li><a href="mailto:contact@3aresli.tn" data-content="contactEmail" data-content-href="mailto">contact@3aresli.tn</a></li>
+          <li data-content="contactCity">Tunis, Tunisie</li>
           <li><a href="contact.html">Formulaire de contact</a></li>
         </ul>
       </div>
     </div>
     <div class="container footer-bottom">
       <p>© <span data-year>2026</span> 3aresli — Tunisie. Tous droits réservés.</p>
-      <p>Démonstration locale. Aucun paiement en ligne.</p>
+      <p data-content="footerBottom">Mariages en Tunisie · Tunis, Sousse, Sfax, Djerba</p>
     </div>
   </footer>
 </body>

@@ -10,6 +10,7 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="3aresli-config.js" defer></script>
+  <script src="site-content.js" defer></script>
   <script src="supabase-client.js" defer></script>
   <script src="supabase-3aresli.js" defer></script>
   <script src="admin.js" defer></script>
@@ -175,6 +176,44 @@
             <p class="empty-state" data-admin-services-empty hidden>Aucun service enregistré.</p>
           </section>
         </div>
+
+        <section class="panel admin-panel" aria-labelledby="admin-contenu-titre">
+          <div class="panel__head">
+            <h2 id="admin-contenu-titre">Contenu du site</h2>
+            <p>Textes du pied de page et coordonnées publiques. Cet outil n’accède à aucune donnée : il enregistre un aperçu dans ce navigateur et génère le fichier <code>site-content.js</code> à publier.</p>
+          </div>
+          <form class="demo-form admin-content-form" data-site-content-form novalidate>
+            <div class="form-grid">
+              <div class="field field--full">
+                <label for="content-footer-intro">Présentation dans le pied de page</label>
+                <textarea id="content-footer-intro" name="footerIntro" rows="2" maxlength="220"></textarea>
+              </div>
+              <div class="field field--full">
+                <label for="content-footer-tagline">Accroche sous la présentation</label>
+                <input id="content-footer-tagline" name="footerTagline" type="text" maxlength="120">
+              </div>
+              <div class="field">
+                <label for="content-contact-email">Adresse e-mail publique</label>
+                <input id="content-contact-email" name="contactEmail" type="email" maxlength="120">
+              </div>
+              <div class="field">
+                <label for="content-contact-city">Ville et pays</label>
+                <input id="content-contact-city" name="contactCity" type="text" maxlength="80">
+              </div>
+              <div class="field field--full">
+                <label for="content-footer-bottom">Ligne de droite du pied de page</label>
+                <input id="content-footer-bottom" name="footerBottom" type="text" maxlength="120">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn--primary" type="submit">Enregistrer l’aperçu</button>
+              <button class="btn btn--outline" type="button" data-content-download>Télécharger site-content.js</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-content-reset>Réinitialiser</button>
+            </div>
+            <p class="form-feedback" data-content-feedback role="status" aria-live="polite" hidden></p>
+            <p class="small-note">L’aperçu reste dans ce navigateur. Le site en ligne conserve les valeurs de <code>site-content.js</code> jusqu’au remplacement du fichier et au redéploiement.</p>
+          </form>
+        </section>
 
         <noscript>
           <p class="notice">Activez JavaScript pour utiliser l’administration. Aucun accès n’est possible sans Supabase configuré.</p>

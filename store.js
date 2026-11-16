@@ -236,9 +236,27 @@ window.ThreeAresliStore = (function () {
       write(KEYS.users, users);
 
       var providers = readArray(KEYS.providers);
-      write(KEYS.providers, mergeById(providers, Data.DEMO_PROVIDERS));
-
       var services = readArray(KEYS.services);
+
+      /* Lors d’une mise à jour des données d’exemple, les anciennes fiches de
+         démonstration sont remplacées. Les comptes et les demandes créés par
+         l’utilisateur restent intacts. */
+      if (read(KEYS.seed, "") !== Data.DEMO_SEED_VERSION) {
+        providers = providers.filter(function (provider) {
+          return provider && !provider.demo;
+        });
+        services = services.filter(function (service) {
+          return (
+            service &&
+            !service.demo &&
+            providers.some(function (provider) {
+              return provider.id === service.providerId;
+            })
+          );
+        });
+      }
+
+      write(KEYS.providers, mergeById(providers, Data.DEMO_PROVIDERS));
       write(KEYS.services, mergeById(services, Data.DEMO_SERVICES));
 
       if (!Array.isArray(read(KEYS.bookings, []))) {

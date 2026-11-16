@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="t">
+  <title id="t">Illustration — photographe de mariage</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7F3EA"/>
+      <stop offset="1" stop-color="#E8DFCC"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(800 0) scale(-1 1)">
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="655" cy="120" r="105" fill="#CDB586" opacity="0.28"/>
+  <circle cx="650" cy="400" r="95" fill="none" stroke="#DCCFB8" stroke-width="1.5"/>
+  <path d="M120 530V310a195 195 0 0 1 390 0v220" fill="#FAF7EF" stroke="#DCCFB8" stroke-width="2"/>
+  <path d="M150 530V312a165 165 0 0 1 330 0v218" fill="none" stroke="#CDB586" stroke-width="1.5" opacity="0.75"/>
+  <g fill="none" stroke="#4A1F2E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="220" y="345" width="200" height="130" rx="22"/>
+    <path d="M270 345l16-26h64l18 26"/>
+    <circle cx="320" cy="410" r="44"/>
+    <circle cx="320" cy="410" r="22"/>
+    <path d="M402 362h.01"/>
+    <path d="M446 300l16-14M452 330h22M430 282l8-18"/>
+  </g>
+  <g fill="none" stroke="#8F7B3E" stroke-width="2.4" stroke-linecap="round">
+    <path d="M610 520c-8-78 10-136 62-182"/>
+    <path d="M633 432c-31-4-52-23-57-51 29-2 51 16 57 51Z" fill="#CDB586" fill-opacity="0.35"/>
+    <path d="M657 394c-2-30 12-52 38-64 4 29-10 51-38 64Z" fill="#CDB586" fill-opacity="0.35"/>
+  </g>
+  <g fill="#BFAA78" opacity="0.45">
+    <circle cx="70" cy="500" r="2.5"/><circle cx="92" cy="500" r="2.5"/><circle cx="114" cy="500" r="2.5"/>
+    <circle cx="70" cy="522" r="2.5"/><circle cx="92" cy="522" r="2.5"/><circle cx="114" cy="522" r="2.5"/>
+  </g>
+</g>
+</svg>

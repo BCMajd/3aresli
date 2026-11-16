@@ -3052,6 +3052,104 @@ button {
   text-decoration: underline;
 }
 
+/* Notes et avis (données de démonstration) */
+.rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.45rem;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted-strong);
+}
+
+.rating--inline {
+  margin-top: 0;
+}
+
+.rating__stars {
+  display: inline-flex;
+  gap: 0.1rem;
+  color: var(--gold);
+}
+
+.rating__star {
+  width: 15px;
+  height: 15px;
+  color: #c9a86b;
+}
+
+.rating__star--on {
+  color: #b8934f;
+}
+
+.rating__value {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.rating__count,
+.rating__label {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.rating__label {
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.review-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.1rem;
+}
+
+.review {
+  padding: 1rem 1.1rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.review__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.review__head strong {
+  color: var(--bordeaux);
+  font-size: 0.9rem;
+}
+
+.review__rating {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--muted-strong);
+}
+
+.review__text {
+  margin-top: 0.5rem;
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.review__service {
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
 .provider-card h3 a {
   color: inherit;
   text-decoration: none;
@@ -3726,6 +3824,51 @@ button {
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 0.6rem;
+}
+
+/* Comptes de démonstration repliés : discrets mais accessibles */
+.demo-details summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.demo-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.demo-details summary::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--bordeaux);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.demo-details[open] summary::after {
+  content: "−";
+}
+
+.demo-details summary:focus-visible {
+  outline: 2px solid var(--bordeaux);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.demo-details__title {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  color: var(--bordeaux);
+}
+
+.demo-details__hint {
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .demo-credentials {

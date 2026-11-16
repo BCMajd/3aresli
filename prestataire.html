@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fiche prestataire de démonstration — 3aresli</title>
-  <meta name="description" content="Profil de démonstration 3aresli : services, tarifs indicatifs et demandes de réservation fictives. Aucun professionnel réel n’est présenté.">
+  <title>Fiche prestataire — 3aresli</title>
+  <meta name="description" content="Profil prestataire 3aresli : services, tarifs indicatifs et demandes de réservation. Les fiches présentées sont des exemples.">
   <meta name="theme-color" content="#4A1F2E">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="data.js" defer></script>
   <script src="store.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="site-content.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body class="page-prestataire">
@@ -72,8 +73,8 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <img src="images/logo-light.svg" alt="3aresli" width="136" height="35" loading="lazy">
-        <p>La plateforme tunisienne qui met en relation les personnes organisant leur mariage avec des prestataires spécialisés.</p>
-        <p class="footer-note">Prototype de démonstration — comptes, services et demandes enregistrés dans ce navigateur.</p>
+        <p data-content="footerIntro">La plateforme tunisienne qui met en relation les personnes organisant leur mariage avec des prestataires spécialisés.</p>
+        <p class="footer-note" data-content="footerTagline">Salles, traiteurs, photographes, musique et bien plus, partout en Tunisie.</p>
       </div>
       <div class="footer-col">
         <h2>Découvrir</h2>
@@ -94,15 +95,16 @@
       </div>
       <div class="footer-col">
         <h2>Contact</h2>
-        <p>Les coordonnées officielles seront ajoutées prochainement.</p>
         <ul>
+          <li><a href="mailto:contact@3aresli.tn" data-content="contactEmail" data-content-href="mailto">contact@3aresli.tn</a></li>
+          <li data-content="contactCity">Tunis, Tunisie</li>
           <li><a href="contact.html">Formulaire de contact</a></li>
         </ul>
       </div>
     </div>
     <div class="container footer-bottom">
       <p>© <span data-year>2026</span> 3aresli — Tunisie. Tous droits réservés.</p>
-      <p>Démonstration locale. Aucun paiement en ligne.</p>
+      <p data-content="footerBottom">Mariages en Tunisie · Tunis, Sousse, Sfax, Djerba</p>
     </div>
   </footer>
 </body>

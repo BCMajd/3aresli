@@ -419,6 +419,149 @@
       });
   }
 
+  /* ------------------------------------------------------------------------
+     Contenu du site — aperçu local et export de site-content.js
+     ------------------------------------------------------------------------ */
+
+  var CONTENT_STORAGE_KEY = "3aresli.siteContent";
+  var CONTENT_FIELDS = [
+    "footerIntro",
+    "footerTagline",
+    "contactEmail",
+    "contactCity",
+    "footerBottom"
+  ];
+
+  function readContentOverrides() {
+    try {
+      var raw = window.localStorage.getItem(CONTENT_STORAGE_KEY);
+      var parsed = raw ? JSON.parse(raw) : null;
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function currentContent() {
+    return Object.assign({}, window.THREE_ARESLI_CONTENT || {}, readContentOverrides());
+  }
+
+  function buildContentFile(settings) {
+    var lines = [
+      "/* ==========================================================================",
+      "   3aresli — contenu éditorial du site",
+      "   Fichier généré depuis l’espace d’administration. Remplacez site-content.js",
+      "   dans le projet, puis poussez sur GitHub pour publier les modifications.",
+      "   ========================================================================== */",
+      "",
+      "window.THREE_ARESLI_CONTENT = {"
+    ];
+    CONTENT_FIELDS.forEach(function (key, index) {
+      var value = settings[key] || "";
+      lines.push(
+        "  " +
+          key +
+          ": " +
+          JSON.stringify(value) +
+          (index < CONTENT_FIELDS.length - 1 ? "," : "")
+      );
+    });
+    lines.push("};", "");
+    return lines.join("\n");
+  }
+
+  function downloadTextFile(filename, text) {
+    var blob = new Blob([text], { type: "text/javascript;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = filename;
+    document.body.appendChild(anchor);
+    anchor.click();
+    document.body.removeChild(anchor);
+    window.setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 1000);
+  }
+
+  function setupSiteContent() {
+    var form = $("[data-site-content-form]");
+    if (!form) {
+      return;
+    }
+    var feedback = $("[data-content-feedback]", form);
+    var downloadButton = $("[data-content-download]", form);
+    var resetButton = $("[data-content-reset]", form);
+    var defaults = window.THREE_ARESLI_CONTENT || {};
+
+    function collect() {
+      var values = {};
+      CONTENT_FIELDS.forEach(function (key) {
+        var field = form.elements.namedItem(key);
+        values[key] = field ? field.value.trim() : "";
+      });
+      return values;
+    }
+
+    function fill(settings) {
+      CONTENT_FIELDS.forEach(function (key) {
+        var field = form.elements.namedItem(key);
+        if (field) {
+          field.value = settings[key] || "";
+        }
+      });
+    }
+
+    fill(currentContent());
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var values = collect();
+      if (values.contactEmail && values.contactEmail.indexOf("@") === -1) {
+        setFeedback(feedback, "L’adresse e-mail publique semble invalide.", "error");
+        return;
+      }
+      try {
+        window.localStorage.setItem(CONTENT_STORAGE_KEY, JSON.stringify(values));
+      } catch (error) {
+        setFeedback(feedback, "Le stockage du navigateur est indisponible.", "error");
+        return;
+      }
+      setFeedback(
+        feedback,
+        "Aperçu enregistré dans ce navigateur. Téléchargez site-content.js pour publier ces textes.",
+        "success"
+      );
+    });
+
+    if (downloadButton) {
+      downloadButton.addEventListener("click", function () {
+        downloadTextFile("site-content.js", buildContentFile(collect()));
+        setFeedback(
+          feedback,
+          "Fichier téléchargé. Remplacez site-content.js dans le projet, puis poussez sur GitHub : Vercel redéploie automatiquement.",
+          "success"
+        );
+      });
+    }
+
+    if (resetButton) {
+      resetButton.addEventListener("click", function () {
+        try {
+          window.localStorage.removeItem(CONTENT_STORAGE_KEY);
+        } catch (error) {
+          /* Le stockage est déjà vide ou indisponible. */
+        }
+        fill(defaults);
+        setFeedback(
+          feedback,
+          "Aperçu réinitialisé : les valeurs publiées de site-content.js sont de nouveau utilisées.",
+          "success"
+        );
+      });
+    }
+  }
+
   function bindEvents() {
     if (authForm) {
       authForm.addEventListener("submit", handleLogin);
@@ -475,6 +618,7 @@
     loginButton = authForm ? authForm.querySelector('button[type="submit"]') : null;
 
     bindEvents();
+    setupSiteContent();
 
     if (!ready()) {
       showConfig();

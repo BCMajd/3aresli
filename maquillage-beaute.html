@@ -11,6 +11,7 @@
   <script src="data.js" defer></script>
   <script src="store.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="site-content.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body class="page-categorie page-categories">
@@ -68,10 +69,6 @@
 
     <section class="section" aria-labelledby="services-titre">
       <div class="container">
-        <div class="notice detail-notice">
-          <span class="notice__icon" aria-hidden="true">i</span>
-          <p><strong>Démonstration pédagogique 3aresli :</strong> utilisez uniquement des informations fictives. Les comptes et réservations sont enregistrés localement dans ce navigateur.</p>
-        </div>
         <h2 id="services-titre" class="visually-hidden">Services de la catégorie Maquillage et beauté</h2>
         <form class="filter-panel category-filter-panel" data-catalog-filters aria-label="Filtrer les services de la catégorie Maquillage et beauté">
           <div class="filter-form">
@@ -137,7 +134,7 @@
           <p class="results-count" aria-live="polite" data-catalog-count>Chargement des services de démonstration…</p>
           <p>Tarifs et disponibilités affichés uniquement lorsqu’ils sont renseignés.</p>
         </div>
-        <div class="provider-grid" role="region" aria-label="Services de la catégorie Maquillage et beauté">
+        <div class="provider-grid" data-catalog-grid data-category-fixed="maquillage-beaute" role="region" aria-label="Services de la catégorie Maquillage et beauté">
           <noscript><p>Activez JavaScript pour afficher les services de démonstration de cette catégorie.</p></noscript>
         </div>
         <div class="empty-state" data-catalog-empty hidden>
@@ -145,7 +142,7 @@
           <p>Élargissez la recherche ou réinitialisez les filtres. De nouvelles offres de démonstration peuvent aussi être publiées par un compte prestataire.</p>
           <button class="btn btn--outline" type="button" data-catalog-empty-reset>Réinitialiser les filtres</button>
         </div>
-        <p class="small-note">Les fiches affichées sont des exemples de démonstration. Aucun avis, certificat ou nombre de réservations n’est affiché sans donnée réelle.</p>
+        <p class="small-note">Les fiches, les tarifs et les avis affichés sont des exemples de démonstration, clairement identifiés.</p>
       </div>
     </section>
 
@@ -202,8 +199,8 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <img src="images/logo-light.svg" alt="3aresli" width="136" height="35" loading="lazy">
-        <p>La plateforme tunisienne qui met en relation les personnes organisant leur mariage avec des prestataires spécialisés.</p>
-        <p class="footer-note">Prototype de démonstration — comptes, services et demandes enregistrés dans ce navigateur.</p>
+        <p data-content="footerIntro">La plateforme tunisienne qui met en relation les personnes organisant leur mariage avec des prestataires spécialisés.</p>
+        <p class="footer-note" data-content="footerTagline">Salles, traiteurs, photographes, musique et bien plus, partout en Tunisie.</p>
       </div>
       <div class="footer-col">
         <h2>Découvrir</h2>
@@ -224,15 +221,16 @@
       </div>
       <div class="footer-col">
         <h2>Contact</h2>
-        <p>Les coordonnées officielles seront ajoutées prochainement.</p>
         <ul>
+          <li><a href="mailto:contact@3aresli.tn" data-content="contactEmail" data-content-href="mailto">contact@3aresli.tn</a></li>
+          <li data-content="contactCity">Tunis, Tunisie</li>
           <li><a href="contact.html">Formulaire de contact</a></li>
         </ul>
       </div>
     </div>
     <div class="container footer-bottom">
       <p>© <span data-year>2026</span> 3aresli — Tunisie. Tous droits réservés.</p>
-      <p>Démonstration locale. Aucun paiement en ligne.</p>
+      <p data-content="footerBottom">Mariages en Tunisie · Tunis, Sousse, Sfax, Djerba</p>
     </div>
   </footer>
 </body>
