@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 44" width="150" height="44" role="img" aria-labelledby="logo-light-title">
+  <title id="logo-light-title">3aresli</title>
+  <g fill="none" stroke="#D9B97A" stroke-width="1.6">
+    <circle cx="12" cy="22" r="9.5"/>
+    <circle cx="21" cy="22" r="9.5"/>
+  </g>
+  <text x="38" y="31" fill="#FAF6F1" font-family="Georgia, 'Times New Roman', serif" font-size="28" letter-spacing="0.3">3aresli</text>
+</svg>

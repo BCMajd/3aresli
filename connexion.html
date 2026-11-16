@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion de démonstration — 3aresli</title>
+  <meta name="description" content="Se connecter à la démonstration locale 3aresli avec un compte client ou prestataire fictif. Aucune vérification d’identité réelle.">
+  <meta name="theme-color" content="#4A1F2E">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="store.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body class="page-connexion">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="3aresli — Accueil">
+        <img src="images/logo.svg" alt="3aresli" width="142" height="37">
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="visually-hidden">Menu</span>
+        <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale" data-nav>
+        <ul class="nav-list">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="categories.html">Catégories</a></li>
+          <li><a href="prestataires.html">Prestataires</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="btn btn--ghost btn--sm" href="connexion.html">Connexion</a>
+          <a class="btn btn--primary btn--sm" href="inscription.html">Inscription</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="page-hero">
+      <div class="container">
+        <div class="page-hero__inner">
+          <nav class="breadcrumb" aria-label="Fil d’Ariane">
+            <ol>
+              <li><a href="index.html">Accueil</a></li>
+              <li aria-current="page">Connexion</li>
+            </ol>
+          </nav>
+          <p class="eyebrow">Accéder à mon espace</p>
+          <h1>Se connecter à 3aresli</h1>
+          <p>Connectez-vous avec un compte de démonstration pour suivre vos demandes ou gérer vos services. Aucune identité réelle n’est vérifiée.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="connexion-titre">
+      <div class="container">
+        <div class="notice detail-notice">
+          <span class="notice__icon" aria-hidden="true">i</span>
+          <p><strong>Démonstration pédagogique 3aresli :</strong> utilisez uniquement des informations fictives. Les comptes et réservations sont enregistrés localement dans ce navigateur.</p>
+        </div>
+        <h2 id="connexion-titre" class="visually-hidden">Formulaire de connexion de démonstration</h2>
+        <div class="auth-layout">
+          <div class="form-card">
+            <h2>Connexion de démonstration</h2>
+            <p class="form-intro">Le compte est vérifié localement dans ce navigateur. Les mots de passe sont comparés à une empreinte PBKDF2, jamais stockés en clair.</p>
+            <form class="demo-form" data-login novalidate>
+              <div class="field">
+                <label for="login-email">Adresse e-mail</label>
+                <input id="login-email" name="email" type="email" autocomplete="email" maxlength="160" required>
+              </div>
+              <div class="field">
+                <label for="login-password">Mot de passe</label>
+                <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+              </div>
+              <div class="form-feedback" data-form-feedback hidden></div>
+              <div class="form-actions">
+                <button class="btn btn--primary" type="submit">Se connecter</button>
+              </div>
+            </form>
+            <p class="form-alt">Pas encore de compte ? <a href="inscription.html">Créer un compte client ou prestataire</a>.</p>
+          </div>
+
+          <aside class="info-card" aria-labelledby="comptes-demo-titre">
+            <h2 id="comptes-demo-titre">Comptes de démonstration</h2>
+            <p>Mot de passe commun : <code>Demo1234!</code>. Utilisez uniquement ces comptes fictifs pour explorer la démonstration.</p>
+            <div class="auth-demo__buttons">
+            <button class="btn btn--outline btn--sm" type="button" data-fill-demo data-email="client.demo@3aresli.tn">Remplir : compte client</button>
+            <button class="btn btn--outline btn--sm" type="button" data-fill-demo data-email="demo.salles@3aresli.tn">Remplir : prestataire salles</button>
+            <button class="btn btn--outline btn--sm" type="button" data-fill-demo data-email="demo.celebrations@3aresli.tn">Remplir : prestataire célébrations</button>
+            </div>
+            <ul>
+              <li><strong>Client</strong><span>Envoyer et suivre des demandes de réservation.</span></li>
+              <li><strong>Prestataire</strong><span>Gérer un profil, des services et les demandes reçues.</span></li>
+            </ul>
+            <button class="btn btn--ghost btn--sm btn--danger-text" type="button" data-reset-demo>Réinitialiser la démonstration</button>
+            <p class="small-note">La réinitialisation supprime uniquement les clés 3aresli de ce navigateur, puis recrée les données d’exemple.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="images/logo-light.svg" alt="3aresli" width="136" height="35" loading="lazy">
+        <p>La plateforme tunisienne qui met en relation les personnes organisant leur mariage avec des prestataires spécialisés.</p>
+        <p class="footer-note">Prototype de démonstration — comptes, services et demandes enregistrés dans ce navigateur.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Découvrir</h2>
+        <ul>
+          <li><a href="categories.html">Catégories</a></li>
+          <li><a href="prestataires.html">Prestataires</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Votre compte</h2>
+        <ul data-account-footer>
+          <li><a href="inscription.html">Créer un compte</a></li>
+          <li><a href="connexion.html">Se connecter</a></li>
+          <li><a href="inscription.html?type=prestataire">Devenir prestataire</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Contact</h2>
+        <p>Les coordonnées officielles seront ajoutées prochainement.</p>
+        <ul>
+          <li><a href="contact.html">Formulaire de contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> 3aresli — Tunisie. Tous droits réservés.</p>
+      <p>Démonstration locale. Aucun paiement en ligne.</p>
+    </div>
+  </footer>
+</body>
+</html>

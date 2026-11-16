@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" width="900" height="1125" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Arche de mariage bordeaux, croissant doré et table de réception</title>
+  <desc id="hero-desc">Illustration décorative dans les tons ivoire, bordeaux et or : une grande arche, un croissant de lune, des étoiles, une table avec des bougies et des fleurs.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.75" y2="1">
+      <stop offset="0" stop-color="#F8F0E7"/>
+      <stop offset="1" stop-color="#E9D5C3"/>
+    </linearGradient>
+    <linearGradient id="arch" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5D2C3D"/>
+      <stop offset="0.6" stop-color="#4A1F2E"/>
+      <stop offset="1" stop-color="#33121F"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EAD5A6"/>
+      <stop offset="1" stop-color="#C09A52"/>
+    </linearGradient>
+    <mask id="crescent-cut">
+      <rect width="900" height="1125" fill="#ffffff"/>
+      <circle cx="512" cy="356" r="88" fill="#000000"/>
+    </mask>
+  </defs>
+
+  <rect width="900" height="1125" fill="url(#bg)"/>
+  <circle cx="770" cy="190" r="170" fill="#D9B97A" opacity="0.2"/>
+  <circle cx="100" cy="920" r="150" fill="#D9B97A" opacity="0.12"/>
+  <rect x="26" y="26" width="848" height="1073" fill="none" stroke="#D9B97A" stroke-width="1.2" opacity="0.55"/>
+
+  <path d="M150 1040V445a300 300 0 0 1 600 0v595Z" fill="url(#arch)"/>
+  <path d="M182 1040V448a268 268 0 0 1 536 0v592" fill="none" stroke="url(#gold)" stroke-width="2" opacity="0.55"/>
+
+  <circle cx="450" cy="392" r="100" fill="url(#gold)" mask="url(#crescent-cut)"/>
+  <g fill="url(#gold)">
+    <path d="M566 292l9 24 24 9-24 9-9 24-9-24-24-9 24-9z"/>
+    <path d="M354 508l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" opacity="0.9"/>
+    <path d="M604 470l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" opacity="0.75"/>
+    <circle cx="566" cy="552" r="3.2"/>
+    <circle cx="350" cy="284" r="2.8"/>
+  </g>
+
+  <g fill="none" stroke="url(#gold)" stroke-width="3">
+    <circle cx="196" cy="180" r="42"/>
+    <circle cx="259" cy="180" r="42"/>
+  </g>
+
+  <g fill="none" stroke="url(#gold)" stroke-width="2" opacity="0.9">
+    <path d="M245 896h410"/>
+    <path d="M285 896v88M615 896v88"/>
+    <path d="M225 984h450"/>
+    <path d="M360 896V808M450 896V790M540 896V808"/>
+  </g>
+  <g fill="#E9CE97">
+    <path d="M360 796c-7 8-10 14-10 19a10 10 0 0 0 20 0c0-5-3-11-10-19Z"/>
+    <path d="M450 778c-7 8-10 14-10 19a10 10 0 0 0 20 0c0-5-3-11-10-19Z"/>
+    <path d="M540 796c-7 8-10 14-10 19a10 10 0 0 0 20 0c0-5-3-11-10-19Z"/>
+  </g>
+
+  <g fill="none" stroke="#A9833F" stroke-width="2.1" opacity="0.85">
+    <path d="M96 1044c24-110 74-186 164-242"/>
+    <path d="M804 1044c-24-110-74-186-164-242"/>
+  </g>
+  <g fill="#D9B97A" fill-opacity="0.38">
+    <path d="M156 948c-37-4-62-25-70-57 35-1 59 21 70 57Z"/>
+    <path d="M210 899c-33-11-52-35-53-66 34 6 53 30 53 66Z"/>
+    <path d="M744 948c37-4 62-25 70-57-35-1-59 21-70 57Z"/>
+    <path d="M690 899c33-11 52-35 53-66-34 6-53 30-53 66Z"/>
+  </g>
+  <g fill="#C99BA3">
+    <circle cx="190" cy="960" r="12"/>
+    <circle cx="211" cy="942" r="9"/>
+    <circle cx="170" cy="937" r="8"/>
+    <circle cx="207" cy="978" r="7"/>
+    <circle cx="711" cy="960" r="12"/>
+    <circle cx="690" cy="942" r="9"/>
+    <circle cx="731" cy="937" r="8"/>
+    <circle cx="694" cy="978" r="7"/>
+  </g>
+  <g fill="#EADCCB">
+    <circle cx="248" cy="850" r="8"/>
+    <circle cx="265" cy="832" r="6"/>
+    <circle cx="652" cy="850" r="8"/>
+    <circle cx="635" cy="832" r="6"/>
+  </g>
+
+  <path d="M820 96c-72 58-104 134-96 228" fill="none" stroke="#A9833F" stroke-width="2" opacity="0.6"/>
+  <g fill="#D9B97A" fill-opacity="0.35">
+    <path d="M786 188c-29-3-48-20-54-44 27-1 46 16 54 44Z"/>
+    <path d="M770 258c-27-7-43-26-45-51 28 4 43 24 45 51Z"/>
+  </g>
+</svg>

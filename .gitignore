@@ -1,0 +1,19 @@
+# Dépendances et artefacts locaux
+node_modules/
+.vercel/
+*.log
+*.tmp
+
+# Secrets et configuration locale — ne jamais versionner de clé service_role
+.env
+.env.*
+!.env.example
+3aresli-config.local.js
+supabase/.temp/
+
+# Systèmes d’exploitation et éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

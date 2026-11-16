@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration — 3aresli</title>
+  <meta name="description" content="Espace d’administration séparé de 3aresli. Accès réservé aux comptes administrateurs configurés dans Supabase.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#4A1F2E">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="3aresli-config.js" defer></script>
+  <script src="supabase-client.js" defer></script>
+  <script src="supabase-3aresli.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="page-admin">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="3aresli — Accueil">
+        <img src="images/logo.svg" alt="3aresli" width="142" height="37">
+      </a>
+      <div class="nav-actions">
+        <a class="nav-link" href="index.html">Retour au site</a>
+        <button class="btn btn--outline btn--sm" type="button" data-admin-logout hidden>Déconnexion</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="page-hero">
+      <div class="container">
+        <div class="page-hero__inner">
+          <p class="eyebrow">Espace séparé</p>
+          <h1>Administration 3aresli</h1>
+          <p>Cette page n’est pas reliée au menu public. L’accès réel est contrôlé par les politiques RLS et les fonctions Supabase, jamais par l’interface seule.</p>
+          <div class="profile-meta">
+            <span class="badge badge--gold">Page non indexée</span>
+            <span class="badge badge--muted">Comptes administrateurs créés hors interface</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="admin-etat-titre">
+      <div class="container">
+        <h2 class="visually-hidden" id="admin-etat-titre">État de l’administration</h2>
+
+        <div class="notice detail-notice">
+          <span class="notice__icon" aria-hidden="true">i</span>
+          <p><strong>Préparation Supabase :</strong> aucun projet, aucune clé et aucun compte administrateur ne sont fournis avec cette page. Tant que la configuration est vide, l’administration reste volontairement inaccessible.</p>
+        </div>
+
+        <div class="panel" data-admin-config hidden>
+          <div class="panel__head">
+            <h2>Administration non configurée</h2>
+            <p>Trois étapes sont nécessaires avant de pouvoir utiliser cet espace.</p>
+          </div>
+          <ol class="admin-steps">
+            <li>Exécuter <code>supabase-setup.sql</code>, <code>supabase-bookings.sql</code> puis <code>supabase-admin.sql</code> dans votre projet Supabase.</li>
+            <li>Renseigner <code>supabaseUrl</code> et <code>supabaseAnonKey</code> dans <code>3aresli-config.js</code>, puis passer <code>mode</code> à <code>"supabase"</code>.</li>
+            <li>Créer l’administrateur uniquement depuis l’éditeur SQL Supabase, avec la requête indiquée dans <code>SUPABASE_VERCEL_GUIDE.md</code>. Aucun formulaire public ne permet de devenir administrateur.</li>
+          </ol>
+          <p class="small-note">La clé <code>service_role</code> ne doit jamais être placée dans ce site.</p>
+        </div>
+
+        <div class="form-card admin-auth" data-admin-login hidden>
+          <h2>Connexion administrateur</h2>
+          <p>Utilisez un compte Supabase existant, puis l’application vérifie séparément son appartenance à la table <code>admin_users</code>.</p>
+          <form class="demo-form" data-admin-auth-form novalidate>
+            <div class="field">
+              <label for="admin-email">Adresse e-mail</label>
+              <input id="admin-email" name="email" type="email" autocomplete="username" maxlength="254" required>
+            </div>
+            <div class="field">
+              <label for="admin-password">Mot de passe</label>
+              <input id="admin-password" name="password" type="password" autocomplete="current-password" minlength="8" required>
+            </div>
+            <div class="form-feedback" data-admin-feedback role="status" aria-live="polite" hidden></div>
+            <div class="form-actions">
+              <button class="btn btn--primary" type="submit">Se connecter</button>
+              <a class="btn btn--outline" href="index.html">Quitter</a>
+            </div>
+          </form>
+          <p class="small-note">Aucun mot de passe n’est enregistré par cette page. La session est gérée par Supabase Auth.</p>
+        </div>
+
+        <div data-admin-app hidden>
+          <div class="dash-header admin-head">
+            <div>
+              <p class="eyebrow">Tableau de bord</p>
+              <h2>Vue d’ensemble</h2>
+              <p data-admin-session>Session administrateur active.</p>
+            </div>
+            <button class="btn btn--outline btn--sm" type="button" data-admin-refresh>Actualiser</button>
+          </div>
+
+          <div class="form-feedback" data-admin-app-feedback role="status" aria-live="polite" hidden></div>
+
+          <div class="stat-grid admin-stats" role="group" aria-label="Compteurs de la plateforme">
+            <div class="stat-card"><strong data-admin-stat="pending_bookings">—</strong><span>Demandes en attente</span></div>
+            <div class="stat-card"><strong data-admin-stat="bookings">—</strong><span>Demandes au total</span></div>
+            <div class="stat-card"><strong data-admin-stat="providers">—</strong><span>Prestataires</span></div>
+            <div class="stat-card"><strong data-admin-stat="published_providers">—</strong><span>Prestataires publiés</span></div>
+            <div class="stat-card"><strong data-admin-stat="published_services">—</strong><span>Services publiés</span></div>
+            <div class="stat-card"><strong data-admin-stat="profiles">—</strong><span>Comptes</span></div>
+          </div>
+
+          <section class="panel admin-panel" aria-labelledby="admin-demandes-titre">
+            <div class="panel__head">
+              <h2 id="admin-demandes-titre">Dernières demandes</h2>
+              <p>Lecture seule. La modération des demandes reste volontairement absente de cette version.</p>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Référence</th>
+                    <th scope="col">Service</th>
+                    <th scope="col">Prestataire</th>
+                    <th scope="col">Client</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Statut</th>
+                  </tr>
+                </thead>
+                <tbody data-admin-bookings></tbody>
+              </table>
+            </div>
+            <p class="empty-state" data-admin-bookings-empty hidden>Aucune demande enregistrée.</p>
+          </section>
+
+          <section class="panel admin-panel" aria-labelledby="admin-prestataires-titre">
+            <div class="panel__head">
+              <h2 id="admin-prestataires-titre">Prestataires récents</h2>
+              <p>La publication peut être modifiée. Chaque action est journalisée dans <code>admin_audit_log</code>.</p>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Nom</th>
+                    <th scope="col">Localisation</th>
+                    <th scope="col">Services</th>
+                    <th scope="col">État</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody data-admin-providers></tbody>
+              </table>
+            </div>
+            <p class="empty-state" data-admin-providers-empty hidden>Aucun prestataire enregistré.</p>
+          </section>
+
+          <section class="panel admin-panel" aria-labelledby="admin-services-titre">
+            <div class="panel__head">
+              <h2 id="admin-services-titre">Services récents</h2>
+              <p>La publication peut être modifiée. Un service supprimé reste visible ici pour l’historique.</p>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Titre</th>
+                    <th scope="col">Prestataire</th>
+                    <th scope="col">Ville</th>
+                    <th scope="col">État</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody data-admin-services></tbody>
+              </table>
+            </div>
+            <p class="empty-state" data-admin-services-empty hidden>Aucun service enregistré.</p>
+          </section>
+        </div>
+
+        <noscript>
+          <p class="notice">Activez JavaScript pour utiliser l’administration. Aucun accès n’est possible sans Supabase configuré.</p>
+        </noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> 3aresli — Administration séparée.</p>
+      <p>Page non indexée. Aucun compte administrateur de démonstration.</p>
+    </div>
+  </footer>
+</body>
+</html>

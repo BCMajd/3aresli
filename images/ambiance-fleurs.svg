@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="t">
+  <title id="t">Illustration — bouquet de fleurs de mariage</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FAF6F1"/>
+      <stop offset="1" stop-color="#EFE1D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="655" cy="120" r="105" fill="#D9B97A" opacity="0.28"/>
+  <circle cx="650" cy="400" r="95" fill="none" stroke="#E4D2C2" stroke-width="1.5"/>
+  <path d="M120 530V310a195 195 0 0 1 390 0v220" fill="#FBF7F2" stroke="#E4D2C2" stroke-width="2"/>
+  <path d="M150 530V312a165 165 0 0 1 330 0v218" fill="none" stroke="#D9B97A" stroke-width="1.5" opacity="0.75"/>
+  <g fill="none" stroke="#4A1F2E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M290 448h60l10 58c1 13-15 22-40 22s-41-9-40-22z"/>
+    <path d="M320 448V330M320 410l-45-38M320 390l42-44M320 374l-20-52"/>
+    <circle cx="320" cy="318" r="23" fill="#D9B97A" fill-opacity="0.4"/>
+    <circle cx="275" cy="366" r="17" fill="#D9B97A" fill-opacity="0.4"/>
+    <circle cx="362" cy="344" r="17" fill="#D9B97A" fill-opacity="0.4"/>
+    <circle cx="300" cy="362" r="13" fill="#D9B97A" fill-opacity="0.4"/>
+    <path d="M300 398c-24-7-36-24-36-46 22 2 36 18 36 46Z"/>
+    <path d="M340 384c21-9 31-25 30-45-20 3-31 20-30 45Z"/>
+  </g>
+  <g fill="none" stroke="#A9833F" stroke-width="2.4" stroke-linecap="round">
+    <path d="M610 520c-8-78 10-136 62-182"/>
+    <path d="M633 432c-31-4-52-23-57-51 29-2 51 16 57 51Z" fill="#D9B97A" fill-opacity="0.35"/>
+    <path d="M657 394c-2-30 12-52 38-64 4 29-10 51-38 64Z" fill="#D9B97A" fill-opacity="0.35"/>
+  </g>
+  <g fill="#C9A66B" opacity="0.45">
+    <circle cx="70" cy="500" r="2.5"/><circle cx="92" cy="500" r="2.5"/><circle cx="114" cy="500" r="2.5"/>
+    <circle cx="70" cy="522" r="2.5"/><circle cx="92" cy="522" r="2.5"/><circle cx="114" cy="522" r="2.5"/>
+  </g>
+</svg>

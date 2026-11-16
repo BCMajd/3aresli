@@ -1,0 +1,28 @@
+# 3aresli — robots.txt
+# Les pages de compte et d’administration ne doivent pas être indexées.
+# Ce fichier ne remplace ni l’authentification ni les politiques RLS.
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /compte
+Disallow: /connexion
+Disallow: /inscription
+Disallow: /mes-reservations
+Disallow: /demande-reservation
+Disallow: /espace-prestataire
+Disallow: /mes-services
+Disallow: /ajouter-service
+Disallow: /demandes-recues
+
+# Les URL se terminent aussi en .html selon le serveur utilisé.
+Disallow: /admin.html
+Disallow: /compte.html
+Disallow: /connexion.html
+Disallow: /inscription.html
+Disallow: /mes-reservations.html
+Disallow: /demande-reservation.html
+Disallow: /espace-prestataire.html
+Disallow: /mes-services.html
+Disallow: /ajouter-service.html
+Disallow: /demandes-recues.html

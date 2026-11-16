@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demandes reçues — 3aresli</title>
+  <meta name="description" content="Consultez et traitez les demandes de réservation de démonstration reçues par votre profil prestataire 3aresli. Données locales fictives.">
+  <meta name="theme-color" content="#4A1F2E">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="store.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body class="page-demandes-recues">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="3aresli — Accueil">
+        <img src="images/logo.svg" alt="3aresli" width="142" height="37">
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="visually-hidden">Menu</span>
+        <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale" data-nav>
+        <ul class="nav-list">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="categories.html">Catégories</a></li>
+          <li><a href="prestataires.html">Prestataires</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="btn btn--ghost btn--sm" href="connexion.html">Connexion</a>
+          <a class="btn btn--primary btn--sm" href="inscription.html">Inscription</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="page-hero">
+      <div class="container">
+        <div class="page-hero__inner">
+          <nav class="breadcrumb" aria-label="Fil d’Ariane">
+            <ol>
+              <li><a href="index.html">Accueil</a></li>
+              <li><a href="espace-prestataire.html">Espace prestataire</a></li>
+              <li aria-current="page">Demandes reçues</li>
+            </ol>
+          </nav>
+          <p class="eyebrow">Demandes reçues</p>
+          <h1>Demandes de réservation reçues</h1>
+          <p>Consultez les demandes adressées à votre profil de démonstration. Vous pouvez accepter ou refuser uniquement les demandes encore en attente.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="notice detail-notice">
+          <span class="notice__icon" aria-hidden="true">i</span>
+          <p><strong>Démonstration pédagogique 3aresli :</strong> utilisez uniquement des informations fictives. Les comptes et réservations sont enregistrés localement dans ce navigateur.</p>
+        </div>
+        <div class="panel">
+          <div class="panel__head">
+            <div>
+              <h2>Toutes les demandes</h2>
+              <p>Une demande acceptée pour un service et une date empêche l’acceptation d’une autre demande identique.</p>
+            </div>
+            <div class="field field--inline">
+              <label for="filtre-statut">Filtrer par statut</label>
+              <select id="filtre-statut" data-booking-filter>
+                <option value="">Tous les statuts</option>
+                <option value="pending">En attente</option>
+                <option value="accepted">Acceptée</option>
+                <option value="rejected">Refusée</option>
+                <option value="cancelled">Annulée</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-feedback" data-bookings-feedback hidden></div>
+          <div aria-live="polite" data-provider-requests-full></div>
+          <div class="panel__actions" style="margin-top:1rem">
+            <a class="btn btn--outline btn--sm" href="espace-prestataire.html">Retour à l’espace</a>
+            <a class="btn btn--primary btn--sm" href="mes-services.html">Gérer mes services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="images/logo-light.svg" alt="3aresli" width="136" height="35" loading="lazy">
+        <p>La plateforme tunisienne qui met en relation les personnes organisant leur mariage avec des prestataires spécialisés.</p>
+        <p class="footer-note">Prototype de démonstration — comptes, services et demandes enregistrés dans ce navigateur.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Découvrir</h2>
+        <ul>
+          <li><a href="categories.html">Catégories</a></li>
+          <li><a href="prestataires.html">Prestataires</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Votre compte</h2>
+        <ul data-account-footer>
+          <li><a href="inscription.html">Créer un compte</a></li>
+          <li><a href="connexion.html">Se connecter</a></li>
+          <li><a href="inscription.html?type=prestataire">Devenir prestataire</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Contact</h2>
+        <p>Les coordonnées officielles seront ajoutées prochainement.</p>
+        <ul>
+          <li><a href="contact.html">Formulaire de contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> 3aresli — Tunisie. Tous droits réservés.</p>
+      <p>Démonstration locale. Aucun paiement en ligne.</p>
+    </div>
+  </footer>
+</body>
+</html>

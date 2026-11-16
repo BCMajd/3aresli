@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ajouter un service — 3aresli</title>
+  <meta name="description" content="Ajoutez ou modifiez un service de démonstration dans votre espace prestataire 3aresli : catégorie, description, tarif indicatif et statut.">
+  <meta name="theme-color" content="#4A1F2E">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="store.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body class="page-service-form">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="3aresli — Accueil">
+        <img src="images/logo.svg" alt="3aresli" width="142" height="37">
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="visually-hidden">Menu</span>
+        <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale" data-nav>
+        <ul class="nav-list">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="categories.html">Catégories</a></li>
+          <li><a href="prestataires.html">Prestataires</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="btn btn--ghost btn--sm" href="connexion.html">Connexion</a>
+          <a class="btn btn--primary btn--sm" href="inscription.html">Inscription</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="page-hero">
+      <div class="container">
+        <div class="page-hero__inner">
+          <nav class="breadcrumb" aria-label="Fil d’Ariane">
+            <ol>
+              <li><a href="index.html">Accueil</a></li>
+              <li><a href="espace-prestataire.html">Espace prestataire</a></li>
+              <li><a href="mes-services.html">Mes services</a></li>
+              <li aria-current="page">Ajouter un service</li>
+            </ol>
+          </nav>
+          <p class="eyebrow">Nouvelle offre</p>
+          <h1 data-service-form-title>Ajouter un service</h1>
+          <p data-service-form-intro>Présentez une prestation de démonstration. Le tarif et la disponibilité sont facultatifs : ne les inventez pas s’ils ne sont pas connus.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" data-service-form-section>
+      <div class="container">
+        <h2 class="visually-hidden">Formulaire du service</h2>
+        <div class="notice detail-notice">
+          <span class="notice__icon" aria-hidden="true">i</span>
+          <p><strong>Démonstration pédagogique 3aresli :</strong> utilisez uniquement des informations fictives. Les comptes et réservations sont enregistrés localement dans ce navigateur.</p>
+        </div>
+        <div class="form-card" style="max-width:900px">
+          <form class="demo-form" data-service-form novalidate>
+            <div class="form-grid">
+              <div class="field field--full">
+                <label for="service-titre">Titre du service</label>
+                <input id="service-titre" name="title" type="text" maxlength="120" required>
+              </div>
+              <div class="field">
+                <label for="service-categorie">Catégorie</label>
+                <select id="service-categorie" name="category" required>
+                  <option value="">Choisir une catégorie</option>
+                <option value="salles-de-mariage">Salles de mariage</option>
+                <option value="traiteurs">Traiteurs</option>
+                <option value="musique-dj">Musique et DJ</option>
+                <option value="photographes">Photographes</option>
+                <option value="decoration">Décoration</option>
+                <option value="maquillage-beaute">Maquillage et beauté</option>
+                <option value="videastes">Vidéastes</option>
+                <option value="voitures-de-mariage">Voitures de mariage</option>
+                <option value="patisseries-gateaux">Pâtisseries et gâteaux</option>
+                <option value="robes-de-mariee">Robes de mariée</option>
+                <option value="coiffeurs">Coiffeurs</option>
+                <option value="autres-services">Autres services</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="service-image">Illustration</label>
+                <select id="service-image" name="image">
+                  <option value="">Illustration de la catégorie</option>
+                </select>
+              </div>
+              <div class="field field--full">
+                <label for="service-description">Description détaillée</label>
+                <textarea id="service-description" name="description" rows="5" maxlength="3000" required></textarea>
+              </div>
+              <div class="field">
+                <label for="service-gouvernorat">Gouvernorat</label>
+                <select id="service-gouvernorat" name="governorate" required>
+                  <option value="">Choisir un gouvernorat</option>
+                <option value="Ariana">Ariana</option>
+                <option value="Béja">Béja</option>
+                <option value="Ben Arous">Ben Arous</option>
+                <option value="Bizerte">Bizerte</option>
+                <option value="Gabès">Gabès</option>
+                <option value="Gafsa">Gafsa</option>
+                <option value="Jendouba">Jendouba</option>
+                <option value="Kairouan">Kairouan</option>
+                <option value="Kasserine">Kasserine</option>
+                <option value="Kébili">Kébili</option>
+                <option value="Le Kef">Le Kef</option>
+                <option value="Mahdia">Mahdia</option>
+                <option value="La Manouba">La Manouba</option>
+                <option value="Médenine">Médenine</option>
+                <option value="Monastir">Monastir</option>
+                <option value="Nabeul">Nabeul</option>
+                <option value="Sfax">Sfax</option>
+                <option value="Sidi Bouzid">Sidi Bouzid</option>
+                <option value="Siliana">Siliana</option>
+                <option value="Sousse">Sousse</option>
+                <option value="Tataouine">Tataouine</option>
+                <option value="Tozeur">Tozeur</option>
+                <option value="Tunis">Tunis</option>
+                <option value="Zaghouan">Zaghouan</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="service-ville">Ville</label>
+                <input id="service-ville" name="city" type="text" maxlength="80" required>
+              </div>
+              <div class="field">
+                <label for="service-zone">Zone d’intervention <span class="hint">facultatif</span></label>
+                <input id="service-zone" name="zone" type="text" maxlength="160">
+              </div>
+              <div class="field">
+                <label for="service-prix">Tarif indicatif en TND <span class="hint">facultatif</span></label>
+                <input id="service-prix" name="price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Laisser vide si non communiqué">
+              </div>
+              <div class="field">
+                <label for="service-unite">Mode de tarification</label>
+                <select id="service-unite" name="pricingUnit">
+                  <option value="forfait">Forfait</option>
+                  <option value="personne">Par personne</option>
+                  <option value="heure">Par heure</option>
+                  <option value="journee">Par journée</option>
+                  <option value="autre">Autre / sur devis</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="service-disponibilite">Disponibilité indicative <span class="hint">facultatif</span></label>
+                <textarea id="service-disponibilite" name="availabilityNote" rows="2" maxlength="300" placeholder="Exemple : disponibilité à confirmer pour 2027."></textarea>
+              </div>
+              <fieldset class="field field--full">
+                <legend>Statut de publication</legend>
+                <label class="check-field" for="service-statut-brouillon">
+                  <input id="service-statut-brouillon" name="status" type="radio" value="draft" checked>
+                  <span><strong>Brouillon</strong> — visible uniquement dans mon espace.</span>
+                </label>
+                <label class="check-field" for="service-statut-publie">
+                  <input id="service-statut-publie" name="status" type="radio" value="published">
+                  <span><strong>Publié</strong> — visible dans le catalogue de démonstration si mon profil est publié.</span>
+                </label>
+              </fieldset>
+            </div>
+            <div class="form-feedback" data-form-feedback hidden></div>
+            <div class="form-actions">
+              <button class="btn btn--primary" type="submit">Enregistrer le service</button>
+              <a class="text-link" href="mes-services.html">Annuler et revenir à mes services</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="images/logo-light.svg" alt="3aresli" width="136" height="35" loading="lazy">
+        <p>La plateforme tunisienne qui met en relation les personnes organisant leur mariage avec des prestataires spécialisés.</p>
+        <p class="footer-note">Prototype de démonstration — comptes, services et demandes enregistrés dans ce navigateur.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Découvrir</h2>
+        <ul>
+          <li><a href="categories.html">Catégories</a></li>
+          <li><a href="prestataires.html">Prestataires</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Votre compte</h2>
+        <ul data-account-footer>
+          <li><a href="inscription.html">Créer un compte</a></li>
+          <li><a href="connexion.html">Se connecter</a></li>
+          <li><a href="inscription.html?type=prestataire">Devenir prestataire</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Contact</h2>
+        <p>Les coordonnées officielles seront ajoutées prochainement.</p>
+        <ul>
+          <li><a href="contact.html">Formulaire de contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> 3aresli — Tunisie. Tous droits réservés.</p>
+      <p>Démonstration locale. Aucun paiement en ligne.</p>
+    </div>
+  </footer>
+</body>
+</html>
