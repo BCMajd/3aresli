@@ -25,5 +25,5 @@ window.THREE_ARESLI_CONFIG = {
 
   /* URL publique du site, utilisée pour les redirections d’authentification.
      Laissez vide pour utiliser l’origine courante. */
-  siteUrl: ""
+  siteUrl: "https://3aresli.vercel.app"
 };
