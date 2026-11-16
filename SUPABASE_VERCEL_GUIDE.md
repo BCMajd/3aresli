@@ -1,15 +1,16 @@
 # 3aresli — guide Supabase et Vercel
 
-## Statut de cette préparation
+## Statut actuel (vérifié)
 
-Ce dépôt contient une **préparation** Supabase et Vercel, pas une mise en production.
+Le site est **déployé**. La préparation Supabase est **partiellement activée**.
 
-- Aucun projet Supabase n’est créé.
-- Aucune clé publique ou secrète n’est renseignée.
-- Aucun dépôt GitHub ni compte Vercel n’est connecté.
-- Aucun déploiement n’a été effectué.
-- Les pages publiques continuent de fonctionner avec `localStorage` et `store.js`.
-- La page `admin.html` est volontairement inerte tant que la configuration est vide.
+- Projet Supabase créé : `laycynphhpndqprvdyqs` (région `eu-west-1`).
+- URL du projet et clé publique `publishable` renseignées dans `3aresli-config.js`.
+- Tables créées et RLS actives : `categories`, `services`, `bookings`, `admin_users`. L’accès anonyme à `bookings` et `admin_users` renvoie bien `401`.
+- URL d’authentification configurées : Site URL `https://3aresli.vercel.app/`, redirections Vercel, GitHub Pages et `127.0.0.1:8000`.
+- Déploiements : <https://3aresli.vercel.app/> et <https://bcmajd.github.io/3aresli/>.
+- **Non fait :** aucun utilisateur Supabase, aucune entrée dans `admin_users`, donc l’administration refuse toute connexion ; `mode` vaut encore `"local"`.
+- **Non fait :** `app.js` n’utilise pas encore Supabase. Les pages publiques, comptes, services, favoris et demandes restent dans `localStorage`.
 
 La bascule complète demandera encore d’adapter les écrans à des appels asynchrones. Les fichiers `supabase-client.js` et `supabase-3aresli.js` fournissent la couche technique, mais `app.js` n’est pas encore branché dessus. Ne passez pas `mode` à `"supabase"` en croyant que tout le site va automatiquement changer de base.
 
@@ -224,7 +225,7 @@ Les liens internes en `.html` continuent de fonctionner : Vercel les redirige ve
 
 - Ouvrir le site en HTTPS et vérifier qu’aucune requête mixte n’apparaît.
 - Vérifier que `admin.html` n’est lié depuis aucune navigation publique.
-- Vérifier que `admin.html` affiche « Administration non configurée » tant que la configuration est vide.
+- Vérifier que `admin.html` refuse la connexion tant qu’aucun utilisateur n’est présent dans `admin_users`.
 - Tester la connexion, la déconnexion et l’expiration de session.
 - Tester les deux rôles avec des comptes distincts.
 - Vérifier les en-têtes avec `curl -I https://votre-domaine/`.

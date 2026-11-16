@@ -1,6 +1,6 @@
 # 3aresli — site vitrine et démonstration
 
-**3aresli** est une plateforme tunisienne de mise en relation entre les personnes qui organisent leur mariage et les prestataires spécialisés. Ce dépôt contient un site statique en **HTML, CSS et JavaScript natifs**, sans framework, sans dépendance npm et sans service externe activé.
+**3aresli** est une plateforme tunisienne de mise en relation entre les personnes qui organisent leur mariage et les prestataires spécialisés. Ce dépôt contient un site statique en **HTML, CSS et JavaScript natifs**, sans framework ni dépendance npm.
 
 Le site est en français, centré sur la Tunisie, et présente uniquement des **données fictives clairement signalées**. Il ne constitue ni une place de marché réelle, ni un système de réservation confirmée.
 
@@ -8,13 +8,14 @@ Le site est en français, centré sur la Tunisie, et présente uniquement des **
 
 | Élément | État |
 | --- | --- |
-| Site vitrine public | Fonctionnel en local |
+| Site vitrine public | Fonctionnel et **déployé** |
 | Comptes client / prestataire | Fonctionnels en local, stockés dans le navigateur |
 | Demandes de réservation | Fonctionnelles en local, sans paiement ni confirmation automatique |
 | Données | Fictives, recréées à la première visite ou après réinitialisation |
-| Supabase | **Préparé, non configuré** : aucun projet ni aucune clé |
-| Vercel | **Préparé, non déployé** : `vercel.json` fourni, aucun compte connecté |
-| Administration | Page séparée, volontairement inerte sans Supabase |
+| Vercel | **Déployé** : <https://3aresli.vercel.app/> (déploiement automatique depuis `main`) |
+| GitHub Pages | **Déployé** : <https://bcmajd.github.io/3aresli/> |
+| Supabase | **Projet créé et configuré** : URL et clé publique renseignées, tables et RLS en place |
+| Administration | Page séparée, **non activée** : aucun utilisateur Supabase ni entrée `admin_users` |
 
 ## Lancer le site
 
@@ -158,9 +159,9 @@ Utiliser le bouton **« Réinitialiser la démonstration »** sur `compte.html` 
 
 ## Supabase et Vercel
 
-La préparation est documentée dans **`SUPABASE_VERCEL_GUIDE.md`**. Elle comprend :
+La préparation Supabase et Vercel est documentée dans **`SUPABASE_VERCEL_GUIDE.md`**. Elle comprend :
 
-- `3aresli-config.js` : configuration publique, vide par défaut, `mode: "local"` ;
+- `3aresli-config.js` : configuration publique avec l’URL du projet et la clé `publishable` ; `mode` est encore `"local"` ;
 - `supabase-client.js` : client Auth/PostgREST/RPC sans dépendance ;
 - `supabase-3aresli.js` : adaptateur asynchrone des comptes, du catalogue, des services, des favoris, des réservations et de l’administration ;
 - `supabase-setup.sql` : profils, prestataires, services, favoris, référentiels, RLS et garde-fous ;
@@ -169,7 +170,7 @@ La préparation est documentée dans **`SUPABASE_VERCEL_GUIDE.md`**. Elle compre
 - `admin.html` et `admin.js` : interface d’administration non indexée ;
 - `vercel.json` et `.gitignore`.
 
-**Important :** ces fichiers ne sont pas activés. `app.js` utilise toujours `store.js` et `localStorage`. Passer `mode` à `"supabase"` ne bascule pas automatiquement les pages publiques : l’adaptation asynchrone des écrans reste à faire. Aucun projet Supabase, aucune clé et aucun déploiement Vercel ne sont fournis.
+**État réel :** le projet Supabase existe, les tables et les politiques RLS sont créées, et le site est déployé sur Vercel et GitHub Pages. En revanche, `app.js` utilise toujours `store.js` et `localStorage`, et aucun compte administrateur n’a été créé. Passer `mode` à `"supabase"` active seulement l’administration : elle refusera la connexion tant qu’un utilisateur Supabase n’est pas ajouté à `admin_users`. L’adaptation asynchrone des pages publiques reste à faire.
 
 La clé publique `anon` / `publishable` peut être exposée dans le navigateur, mais sa sécurité dépend entièrement des politiques RLS. La clé `service_role` ne doit **jamais** être placée dans le site ni dans un fichier versionné.
 
