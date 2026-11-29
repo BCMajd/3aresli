@@ -3,12 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>À propos — 3aresli</title>
-  <meta name="description" content="Découvrez la mission de 3aresli : simplifier la recherche et la mise en relation entre les personnes qui organisent un mariage en Tunisie et les professionnels du secteur.">
+  <title>À propos de 3aresli — Plateforme mariage en Tunisie</title>
+  <meta name="description" content="Découvrez la mission de 3aresli : simplifier la recherche de prestataires et la mise en relation pour les mariages dans les 24 gouvernorats de Tunisie.">
+  <link rel="canonical" href="https://3aresli.vercel.app/a-propos">
   <meta name="theme-color" content="#4A1F2E">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_TN">
+  <meta property="og:site_name" content="3aresli">
+  <meta property="og:title" content="À propos de 3aresli — Mariages en Tunisie">
+  <meta property="og:description" content="Clarté, proximité et confiance pour organiser sereinement votre mariage en Tunisie.">
+  <meta property="og:url" content="https://3aresli.vercel.app/a-propos">
+  <meta property="og:image" content="https://3aresli.vercel.app/images/about-atelier.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="À propos de 3aresli">
+  <meta name="twitter:description" content="Notre mission : rapprocher futurs mariés et professionnels du mariage en Tunisie.">
+  <meta name="twitter:image" content="https://3aresli.vercel.app/images/about-atelier.jpg">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="style.css">
-    <script src="data.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://3aresli.vercel.app/" },
+      { "@type": "ListItem", "position": 2, "name": "À propos", "item": "https://3aresli.vercel.app/a-propos" }
+    ]
+  }
+  </script>
+  <script src="data.js" defer></script>
   <script src="store.js" defer></script>
   <script src="app.js" defer></script>
   <script src="site-content.js" defer></script>
@@ -19,7 +45,7 @@
 
   <header class="site-header" data-header>
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="3aresli — Accueil">
+      <a class="brand" href="./" aria-label="3aresli — Accueil">
         <img src="images/logo.svg" alt="3aresli" width="142" height="37">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
@@ -28,15 +54,16 @@
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Navigation principale" data-nav>
         <ul class="nav-list">
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="categories.html">Catégories</a></li>
-          <li><a href="prestataires.html">Prestataires</a></li>
-          <li><a href="a-propos.html" aria-current="page">À propos</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="./">Accueil</a></li>
+          <li><a href="categories">Catégories</a></li>
+          <li><a href="prestataires">Prestataires</a></li>
+          <li><a href="organiser-mariage">Guide mariage</a></li>
+          <li><a href="destinations-mariage">Destinations</a></li>
+          <li><a href="contact">Contact</a></li>
         </ul>
         <div class="nav-actions">
-          <a class="btn btn--ghost btn--sm" href="connexion.html">Connexion</a>
-          <a class="btn btn--primary btn--sm" href="inscription.html">Inscription</a>
+          <a class="btn btn--ghost btn--sm" href="connexion">Connexion</a>
+          <a class="btn btn--primary btn--sm" href="inscription">Inscription</a>
         </div>
       </nav>
     </div>
@@ -48,13 +75,13 @@
         <div class="page-hero__inner">
           <nav class="breadcrumb" aria-label="Fil d’Ariane">
             <ol>
-              <li><a href="index.html">Accueil</a></li>
+              <li><a href="./">Accueil</a></li>
               <li aria-current="page">À propos</li>
             </ol>
           </nav>
           <p class="eyebrow">À propos de 3aresli</p>
-          <h1>Un mariage serein commence par une recherche simple.</h1>
-          <p>3aresli est une plateforme tunisienne pensée pour rapprocher les personnes qui organisent un mariage des professionnels qui savent rendre cette journée unique.</p>
+          <h1>Un mariage serein commence par une recherche claire.</h1>
+          <p>3aresli est une plateforme tunisienne dédiée à la découverte et à la mise en relation entre les futurs mariés et les artisans et prestataires qui donnent vie à cette journée.</p>
         </div>
       </div>
     </div>
@@ -64,21 +91,21 @@
         <div class="mission-grid">
           <div class="prose">
             <p class="eyebrow">Notre mission</p>
-            <h2 id="mission-titre">Rendre la mise en relation plus claire et plus humaine</h2>
-            <p>Préparer un mariage demande du temps, de l’organisation et beaucoup de comparaisons. Entre les recommandations, les recherches sur les réseaux et les appels, il n’est pas toujours simple de savoir à qui s’adresser.</p>
-            <p>3aresli rassemble au même endroit les catégories de services dont un mariage a besoin : salles, traiteurs, photographes, musique, décoration, beauté et bien d’autres. L’objectif est de permettre aux futurs mariés de découvrir des professionnels, de consulter leurs offres et d’envoyer une demande de réservation en quelques étapes.</p>
-            <h3>Ce que nous voulons simplifier</h3>
+            <h2 id="mission-titre">Rendre la mise en relation plus lisible et plus humaine</h2>
+            <p>Préparer un mariage en Tunisie mobilise du temps, des repérages et de nombreux échanges. Entre les messages dispersés sur les réseaux et les appels sans réponse, il est souvent difficile de comparer objectivement les offres et les disponibilités.</p>
+            <p>3aresli réunit en un seul lieu les 12 familles de métiers indispensables à une réception : lieux de fête, traiteurs, photographes, vidéastes, décoration florale, orchestres, robes et mise en beauté.</p>
+            <h3>Ce que nous apportons aux futurs mariés</h3>
             <ul>
-              <li>La découverte de prestataires classés par catégorie et par localisation en Tunisie.</li>
-              <li>La comparaison des descriptions, des photos, des tarifs et des disponibilités lorsqu’ils sont renseignés.</li>
-              <li>L’envoi d’une demande claire, avec une date de mariage, un service et un message.</li>
-              <li>Le suivi de la réponse du prestataire, sans fausse confirmation de réservation.</li>
+              <li>Une recherche structurée par catégorie et par gouvernorat dans toute la Tunisie.</li>
+              <li>Des fiches transparentes indiquant zone d’intervention, formules et fourchettes de prix en DT.</li>
+              <li>Un système de demande ciblée précisant la date, le lieu et le nombre d’invités.</li>
+              <li>Un suivi clair des réponses : en attente, acceptée, refusée ou annulée.</li>
             </ul>
           </div>
 
           <figure class="image-frame">
-            <img src="images/ambiance-fleurs.svg" alt="Illustration d’un bouquet de fleurs dans un vase, dans les tons ivoire, bordeaux et or" width="800" height="600" loading="lazy">
-            <figcaption>Illustration décorative — l’univers 3aresli : élégant, chaleureux et sans surcharge.</figcaption>
+            <img src="images/about-atelier.jpg" alt="Bouquet de mariage composé de roses ivoire et roses poudrées tenu par les mariés" width="800" height="600" loading="lazy" decoding="async">
+            <figcaption>L’univers 3aresli : élégance intemporelle, ancrage tunisien et clarté dans les échanges.</figcaption>
           </figure>
         </div>
       </div>
@@ -89,24 +116,24 @@
         <div class="section-head section-head--center">
           <p class="eyebrow">Nos valeurs</p>
           <h2 id="valeurs-titre">Trois principes pour un parcours de confiance</h2>
-          <p>La plateforme est un prototype en construction. Ces principes guident la manière de présenter les informations et les étapes de réservation.</p>
+          <p>Chaque fonctionnalité de 3aresli repose sur l’équilibre entre les attentes des couples et la réalité du métier des prestataires.</p>
         </div>
 
         <div class="value-grid">
           <article class="value-card">
             <span class="value-card__num" aria-hidden="true">01</span>
             <h3>Clarté</h3>
-            <p>Des fiches lisibles, des catégories précises et des demandes qui ne promettent que ce qui peut l’être. Une réservation n’est confirmée qu’après l’accord du prestataire.</p>
+            <p>Des fiches lisibles, des catégories précises et aucune fausse promesse : une date n’est confirmée qu’après validation explicite du professionnel.</p>
           </article>
           <article class="value-card">
             <span class="value-card__num" aria-hidden="true">02</span>
             <h3>Proximité</h3>
-            <p>Une plateforme centrée sur la Tunisie, ses villes et ses gouvernorats, avec des prestataires proches des lieux où se préparent les mariages.</p>
+            <p>Une plateforme ancrée dans les 24 gouvernorats tunisiens, respectueuse des traditions locales de Tunis à Djerba.</p>
           </article>
           <article class="value-card">
             <span class="value-card__num" aria-hidden="true">03</span>
             <h3>Confiance</h3>
-            <p>Pas de réservation instantanée ni de paiement en ligne dans cette version. Les prestataires reçoivent les demandes et choisissent d’accepter ou de refuser.</p>
+            <p>Des parcours séparés pour les clients et les prestataires, sans paiement forcé ni frais cachés dans la prise de contact.</p>
           </article>
         </div>
       </div>
@@ -116,33 +143,32 @@
       <div class="container">
         <div class="mission-grid">
           <div class="prose">
-            <p class="eyebrow">Le projet</p>
-            <h2 id="projet-titre">Une première version fonctionnelle et en ligne</h2>
-            <p>3aresli permet de parcourir les catégories, de créer un compte client ou prestataire, de publier des services et d’envoyer des demandes de réservation. Le site est déployé sur Vercel et GitHub Pages, et les données de démonstration restent dans le navigateur.</p>
-            <p>La base Supabase est prête pour la prochaine étape : les comptes, les services et les demandes pourront alors être partagés entre plusieurs appareils. Aujourd’hui, aucune information n’est envoyée à un professionnel réel.</p>
+            <p class="eyebrow">Écosystème</p>
+            <h2 id="projet-titre">Une plateforme pensée pour les couples comme pour les pros</h2>
+            <p>Que vous organisiez un mariage intime ou une grande réception familiale, 3aresli vous accompagne avec un catalogue filtrable, un <a href="organiser-mariage">guide d’organisation complet</a> et un <a href="destinations-mariage">panorama des régions tunisiennes</a>.</p>
+            <p>Côté professionnels, notre <a href="devenir-prestataire">espace prestataire</a> permet de centraliser les fiches de services, d’ajuster ses disponibilités et de traiter les demandes reçues depuis une interface claire.</p>
             <div class="form-actions">
-              <a class="btn btn--primary" href="categories.html">Découvrir les catégories</a>
-              <a class="btn btn--outline" href="contact.html">Poser une question</a>
+              <a class="btn btn--primary" href="categories">Découvrir les catégories</a>
+              <a class="btn btn--outline" href="contact">Poser une question</a>
             </div>
           </div>
 
           <aside class="info-card" aria-labelledby="etat-titre">
-            <h2 id="etat-titre">Ce qui est disponible aujourd’hui</h2>
+            <h2 id="etat-titre">Les espaces disponibles</h2>
             <ul>
               <li>
-                <strong>Les pages publiques</strong>
-                <span>Accueil, catégories, catalogue, fiche prestataire, à propos et contact.</span>
+                <strong>Exploration publique</strong>
+                <span>Accueil, 12 pages catégories, catalogue multi-critères, fiches prestataires et guides éditoriaux.</span>
               </li>
               <li>
-                <strong>La recherche</strong>
-                <span>Des filtres par catégorie, localisation, budget et disponibilité sur des services fictifs.</span>
+                <strong>Espace client</strong>
+                <span>Liste de favoris, envoi de demandes de réservation et suivi des statuts en temps réel.</span>
               </li>
               <li>
-                <strong>Les espaces de compte</strong>
-                <span>Deux parcours distincts pour les clients et les prestataires, avec stockage local dans le navigateur.</span>
+                <strong>Espace prestataire</strong>
+                <span>Gestion du profil d’entreprise, publication d’offres et validation des demandes reçues.</span>
               </li>
             </ul>
-            <p class="small-note"><strong>Simulé dans cette version :</strong> les inscriptions, la connexion, les services, les demandes de réservation et l’envoi du formulaire de contact.</p>
           </aside>
         </div>
       </div>
@@ -159,18 +185,19 @@
       <div class="footer-col">
         <h2>Découvrir</h2>
         <ul>
-          <li><a href="categories.html">Catégories</a></li>
-          <li><a href="prestataires.html">Prestataires</a></li>
-          <li><a href="a-propos.html">À propos</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="categories">Catégories</a></li>
+          <li><a href="prestataires">Prestataires</a></li>
+          <li><a href="organiser-mariage">Guide mariage</a></li>
+          <li><a href="destinations-mariage">Destinations</a></li>
+          <li><a href="a-propos">À propos</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h2>Votre compte</h2>
         <ul data-account-footer>
-          <li><a href="inscription.html">Créer un compte</a></li>
-          <li><a href="connexion.html">Se connecter</a></li>
-          <li><a href="inscription.html?type=prestataire">Devenir prestataire</a></li>
+          <li><a href="inscription">Créer un compte</a></li>
+          <li><a href="connexion">Se connecter</a></li>
+          <li><a href="devenir-prestataire">Devenir prestataire</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -178,7 +205,7 @@
         <ul>
           <li><a href="mailto:contact@3aresli.tn" data-content="contactEmail" data-content-href="mailto">contact@3aresli.tn</a></li>
           <li data-content="contactCity">Tunis, Tunisie</li>
-          <li><a href="contact.html">Formulaire de contact</a></li>
+          <li><a href="contact">Formulaire de contact</a></li>
         </ul>
       </div>
     </div>
@@ -189,4 +216,3 @@
   </footer>
 </body>
 </html>
-

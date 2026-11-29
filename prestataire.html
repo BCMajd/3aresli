@@ -1,12 +1,17 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fiche prestataire — 3aresli</title>
   <meta name="description" content="Profil prestataire 3aresli : services, tarifs indicatifs et demandes de réservation. Les fiches présentées sont des exemples.">
-  <meta name="theme-color" content="#4A1F2E">
+    <meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#4A1F2E">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="style.css">
   <script src="data.js" defer></script>
   <script src="store.js" defer></script>
@@ -19,7 +24,7 @@
 
   <header class="site-header" data-header>
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="3aresli — Accueil">
+      <a class="brand" href="./" aria-label="3aresli — Accueil">
         <img src="images/logo.svg" alt="3aresli" width="142" height="37">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
@@ -28,15 +33,16 @@
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Navigation principale" data-nav>
         <ul class="nav-list">
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="categories.html">Catégories</a></li>
-          <li><a href="prestataires.html" aria-current="page">Prestataires</a></li>
-          <li><a href="a-propos.html">À propos</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="./">Accueil</a></li>
+          <li><a href="categories">Catégories</a></li>
+          <li><a href="prestataires" aria-current="page">Prestataires</a></li>
+          <li><a href="organiser-mariage">Guide mariage</a></li>
+          <li><a href="destinations-mariage">Destinations</a></li>
+          <li><a href="contact">Contact</a></li>
         </ul>
         <div class="nav-actions">
-          <a class="btn btn--ghost btn--sm" href="connexion.html">Connexion</a>
-          <a class="btn btn--primary btn--sm" href="inscription.html">Inscription</a>
+          <a class="btn btn--ghost btn--sm" href="connexion">Connexion</a>
+          <a class="btn btn--primary btn--sm" href="inscription">Inscription</a>
         </div>
       </nav>
     </div>
@@ -48,8 +54,8 @@
         <div class="page-hero__inner">
           <nav class="breadcrumb" aria-label="Fil d’Ariane">
             <ol>
-              <li><a href="index.html">Accueil</a></li>
-              <li><a href="prestataires.html">Prestataires</a></li>
+              <li><a href="./">Accueil</a></li>
+              <li><a href="prestataires">Prestataires</a></li>
               <li aria-current="page">Fiche prestataire</li>
             </ol>
           </nav>
@@ -79,18 +85,19 @@
       <div class="footer-col">
         <h2>Découvrir</h2>
         <ul>
-          <li><a href="categories.html">Catégories</a></li>
-          <li><a href="prestataires.html">Prestataires</a></li>
-          <li><a href="a-propos.html">À propos</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="categories">Catégories</a></li>
+          <li><a href="prestataires">Prestataires</a></li>
+          <li><a href="organiser-mariage">Guide mariage</a></li>
+          <li><a href="destinations-mariage">Destinations</a></li>
+          <li><a href="a-propos">À propos</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h2>Votre compte</h2>
         <ul data-account-footer>
-          <li><a href="inscription.html">Créer un compte</a></li>
-          <li><a href="connexion.html">Se connecter</a></li>
-          <li><a href="inscription.html?type=prestataire">Devenir prestataire</a></li>
+          <li><a href="inscription">Créer un compte</a></li>
+          <li><a href="connexion">Se connecter</a></li>
+          <li><a href="devenir-prestataire">Devenir prestataire</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -98,7 +105,7 @@
         <ul>
           <li><a href="mailto:contact@3aresli.tn" data-content="contactEmail" data-content-href="mailto">contact@3aresli.tn</a></li>
           <li data-content="contactCity">Tunis, Tunisie</li>
-          <li><a href="contact.html">Formulaire de contact</a></li>
+          <li><a href="contact">Formulaire de contact</a></li>
         </ul>
       </div>
     </div>

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr" class="no-js">
 <head>
   <meta charset="utf-8">
@@ -8,6 +8,10 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#4A1F2E">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="style.css">
   <script src="3aresli-config.js" defer></script>
   <script src="site-content.js" defer></script>
@@ -20,11 +24,11 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="3aresli — Accueil">
+      <a class="brand" href="./" aria-label="3aresli — Accueil">
         <img src="images/logo.svg" alt="3aresli" width="142" height="37">
       </a>
       <div class="nav-actions">
-        <a class="nav-link" href="index.html">Retour au site</a>
+        <a class="nav-link" href="./">Retour au site</a>
         <button class="btn btn--outline btn--sm" type="button" data-admin-logout hidden>Déconnexion</button>
       </div>
     </div>
@@ -82,7 +86,7 @@
             <div class="form-feedback" data-admin-feedback role="status" aria-live="polite" hidden></div>
             <div class="form-actions">
               <button class="btn btn--primary" type="submit">Se connecter</button>
-              <a class="btn btn--outline" href="index.html">Quitter</a>
+              <a class="btn btn--outline" href="./">Quitter</a>
             </div>
           </form>
           <p class="small-note">Aucun mot de passe n’est enregistré par cette page. La session est gérée par Supabase Auth.</p>

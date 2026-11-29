@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    3aresli — données de démonstration partagées
    Toutes les catégories sont réelles. Les prestataires, services, tarifs et
    disponibilités ci-dessous sont FICTIFS et servent uniquement à illustrer
@@ -15,7 +15,7 @@ window.ThreeAresliData = (function () {
       short: "Espaces de réception, domaine ou salle à privatiser.",
       description:
         "Salles de réception, domaines et espaces à privatiser pour la cérémonie et la fête. Capacité, cadre et formules sont renseignés par chaque professionnel.",
-      image: "images/illustration-salles-de-mariage.svg",
+      image: "images/cat-salles-de-mariage.jpg",
       alt: "Illustration d’une salle de réception, arche et lumière dorée"
     },
     {
@@ -24,7 +24,7 @@ window.ThreeAresliData = (function () {
       short: "Menus, buffets et service pour vos invités.",
       description:
         "Menus, buffets, service à table et options pour les invités. Chaque prestataire précise sa formule et son mode de tarification.",
-      image: "images/illustration-traiteurs.svg",
+      image: "images/cat-traiteurs.jpg",
       alt: "Illustration d’un service traiteur avec cloche de présentation"
     },
     {
@@ -33,7 +33,7 @@ window.ThreeAresliData = (function () {
       short: "Animation, orchestre et ambiance musicale.",
       description:
         "Groupes, DJ, sonorisation et animation de soirée. Le répertoire, le matériel et la durée sont présentés par le professionnel.",
-      image: "images/illustration-musique-dj.svg",
+      image: "images/cat-musique-dj.jpg",
       alt: "Illustration de notes de musique et d’ondes sonores"
     },
     {
@@ -42,7 +42,7 @@ window.ThreeAresliData = (function () {
       short: "Reportage photo de votre journée.",
       description:
         "Reportages, portraits et souvenirs de la journée. Les formules et les livrables sont indiqués lorsque le prestataire les a renseignés.",
-      image: "images/illustration-photographes.svg",
+      image: "images/cat-photographes.jpg",
       alt: "Illustration d’un appareil photo entouré de motifs décoratifs"
     },
     {
@@ -51,7 +51,7 @@ window.ThreeAresliData = (function () {
       short: "Fleurs, arches et mise en scène des espaces.",
       description:
         "Fleurs, arches, éclairage et mise en scène des espaces. Chaque projet de décoration est présenté selon l’univers du prestataire.",
-      image: "images/illustration-decoration.svg",
+      image: "images/cat-decoration.jpg",
       alt: "Illustration d’un vase et de fleurs décoratives"
     },
     {
@@ -60,7 +60,7 @@ window.ThreeAresliData = (function () {
       short: "Soins et mise en beauté des mariés.",
       description:
         "Maquillage, soins et préparation beauté des mariés. Les prestations et les essais sont détaillés par le professionnel.",
-      image: "images/illustration-maquillage-beaute.svg",
+      image: "images/cat-maquillage-beaute.jpg",
       alt: "Illustration d’un rouge à lèvres et d’un miroir de maquillage"
     },
     {
@@ -69,7 +69,7 @@ window.ThreeAresliData = (function () {
       short: "Film et souvenirs en mouvement.",
       description:
         "Films, teasers et captation des moments forts. Les formats et les durées de livraison sont précisés par le vidéaste.",
-      image: "images/illustration-videastes.svg",
+      image: "images/cat-videastes.jpg",
       alt: "Illustration d’une caméra vidéo"
     },
     {
@@ -78,7 +78,7 @@ window.ThreeAresliData = (function () {
       short: "Véhicules pour les déplacements du grand jour.",
       description:
         "Véhicules décorés et transport pour le grand jour. Le modèle, les trajets et les options sont renseignés par le prestataire.",
-      image: "images/illustration-voitures-de-mariage.svg",
+      image: "images/cat-voitures-de-mariage.jpg",
       alt: "Illustration d’une voiture de mariage ornée d’un cœur"
     },
     {
@@ -87,7 +87,7 @@ window.ThreeAresliData = (function () {
       short: "Pièces montées et douceurs pour la réception.",
       description:
         "Pièces montées, gâteaux et douceurs pour la réception. Les saveurs, les portions et les délais sont précisés par le prestataire.",
-      image: "images/illustration-patisseries-gateaux.svg",
+      image: "images/cat-patisseries-gateaux.jpg",
       alt: "Illustration d’un gâteau de mariage à étages"
     },
     {
@@ -96,7 +96,7 @@ window.ThreeAresliData = (function () {
       short: "Robes, essayages et accompagnement.",
       description:
         "Robes de mariée, essayages et accompagnement. Les collections et les services de retouche sont indiqués par le professionnel.",
-      image: "images/illustration-robes-de-mariee.svg",
+      image: "images/cat-robes-de-mariee.jpg",
       alt: "Illustration d’une robe de mariée à la silhouette évasée"
     },
     {
@@ -105,7 +105,7 @@ window.ThreeAresliData = (function () {
       short: "Coiffure, chignon et finitions.",
       description:
         "Coiffure, chignon et finitions pour les mariés. Les essais et les prestations le jour J sont présentés par le professionnel.",
-      image: "images/illustration-coiffeurs.svg",
+      image: "images/cat-coiffeurs.jpg",
       alt: "Illustration de ciseaux de coiffure et de motifs dorés"
     },
     {
@@ -114,7 +114,7 @@ window.ThreeAresliData = (function () {
       short: "Faire-part, cérémonie et services complémentaires.",
       description:
         "Faire-part, cérémonie, animation et services complémentaires. Cette catégorie accueille les prestations qui complètent l’organisation du mariage.",
-      image: "images/illustration-autres-services.svg",
+      image: "images/cat-autres-services.jpg",
       alt: "Illustration d’étoiles décoratives dorées"
     }
   ];
@@ -155,18 +155,18 @@ window.ThreeAresliData = (function () {
   ];
 
   var ILLUSTRATIONS = [
-    { value: "images/illustration-salles-de-mariage.svg", label: "Salle de réception" },
-    { value: "images/illustration-traiteurs.svg", label: "Traiteur" },
-    { value: "images/illustration-musique-dj.svg", label: "Musique et DJ" },
-    { value: "images/illustration-photographes.svg", label: "Photographe" },
-    { value: "images/illustration-decoration.svg", label: "Décoration" },
-    { value: "images/illustration-maquillage-beaute.svg", label: "Maquillage et beauté" },
-    { value: "images/illustration-videastes.svg", label: "Vidéaste" },
-    { value: "images/illustration-voitures-de-mariage.svg", label: "Voiture de mariage" },
-    { value: "images/illustration-patisseries-gateaux.svg", label: "Pâtisserie et gâteau" },
-    { value: "images/illustration-robes-de-mariee.svg", label: "Robe de mariée" },
-    { value: "images/illustration-coiffeurs.svg", label: "Coiffeur" },
-    { value: "images/illustration-autres-services.svg", label: "Autres services" }
+    { value: "images/cat-salles-de-mariage.jpg", label: "Salle de réception" },
+    { value: "images/cat-traiteurs.jpg", label: "Traiteur" },
+    { value: "images/cat-musique-dj.jpg", label: "Musique et DJ" },
+    { value: "images/cat-photographes.jpg", label: "Photographe" },
+    { value: "images/cat-decoration.jpg", label: "Décoration" },
+    { value: "images/cat-maquillage-beaute.jpg", label: "Maquillage et beauté" },
+    { value: "images/cat-videastes.jpg", label: "Vidéaste" },
+    { value: "images/cat-voitures-de-mariage.jpg", label: "Voiture de mariage" },
+    { value: "images/cat-patisseries-gateaux.jpg", label: "Pâtisserie et gâteau" },
+    { value: "images/cat-robes-de-mariee.jpg", label: "Robe de mariée" },
+    { value: "images/cat-coiffeurs.jpg", label: "Coiffeur" },
+    { value: "images/cat-autres-services.jpg", label: "Autres services" }
   ];
 
   /* Mot de passe commun aux comptes de démonstration documentés.
@@ -517,7 +517,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "Disponibilité indicative : nous consulter pour 2027.",
-      image: "images/illustration-salles-de-mariage.svg",
+      image: "images/cat-salles-de-mariage.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
@@ -561,7 +561,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "",
-      image: "images/illustration-salles-de-mariage-2.svg",
+      image: "images/gallery-reception-lights.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
@@ -605,7 +605,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "Disponibilité indicative : printemps 2027.",
-      image: "images/illustration-salles-de-mariage-3.svg",
+      image: "images/gallery-sidi-bou-said.jpg",
       rating: 4.3,
       reviewCount: 3,
       reviews: [
@@ -649,7 +649,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "personne",
       availabilityNote: "Dates à confirmer directement avec le prestataire.",
-      image: "images/illustration-traiteurs.svg",
+      image: "images/cat-traiteurs.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
@@ -693,7 +693,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "personne",
       availabilityNote: "",
-      image: "images/illustration-traiteurs-2.svg",
+      image: "images/landing-vendors.jpg",
       rating: 4.3,
       reviewCount: 3,
       reviews: [
@@ -737,7 +737,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "personne",
       availabilityNote: "Disponibilité indicative : automne 2027.",
-      image: "images/illustration-traiteurs-3.svg",
+      image: "images/gallery-reception-lights.jpg",
       rating: 4.3,
       reviewCount: 3,
       reviews: [
@@ -781,7 +781,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "Disponibilité indicative : août 2027.",
-      image: "images/illustration-musique-dj.svg",
+      image: "images/cat-musique-dj.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
@@ -825,7 +825,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "",
-      image: "images/illustration-musique-dj-2.svg",
+      image: "images/gallery-reception-lights.jpg",
       rating: 4.3,
       reviewCount: 3,
       reviews: [
@@ -869,7 +869,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "",
-      image: "images/illustration-musique-dj-3.svg",
+      image: "images/landing-destinations.jpg",
       rating: 4.3,
       reviewCount: 3,
       reviews: [
@@ -913,7 +913,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "Disponibilité indicative : mai 2027.",
-      image: "images/illustration-photographes.svg",
+      image: "images/cat-photographes.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
@@ -957,7 +957,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "",
-      image: "images/illustration-photographes-2.svg",
+      image: "images/gallery-sunset-couple.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
@@ -1001,7 +1001,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "",
-      image: "images/illustration-photographes-3.svg",
+      image: "images/about-atelier.jpg",
       rating: 4.3,
       reviewCount: 3,
       reviews: [
@@ -1045,7 +1045,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "",
-      image: "images/illustration-decoration.svg",
+      image: "images/cat-decoration.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
@@ -1089,7 +1089,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "Disponibilité indicative : juin 2027.",
-      image: "images/illustration-decoration-2.svg",
+      image: "images/about-atelier.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
@@ -1133,7 +1133,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "",
-      image: "images/illustration-decoration-3.svg",
+      image: "images/landing-vendors.jpg",
       rating: 4.3,
       reviewCount: 3,
       reviews: [
@@ -1177,7 +1177,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "Disponibilité indicative : juin 2027.",
-      image: "images/illustration-maquillage-beaute.svg",
+      image: "images/cat-maquillage-beaute.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
@@ -1221,7 +1221,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "",
-      image: "images/illustration-maquillage-beaute-2.svg",
+      image: "images/cat-coiffeurs.jpg",
       rating: 4.3,
       reviewCount: 3,
       reviews: [
@@ -1265,7 +1265,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "",
-      image: "images/illustration-maquillage-beaute-3.svg",
+      image: "images/cat-robes-de-mariee.jpg",
       rating: 4.3,
       reviewCount: 3,
       reviews: [
@@ -1309,7 +1309,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "",
-      image: "images/illustration-videastes.svg",
+      image: "images/cat-videastes.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
@@ -1353,7 +1353,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "Disponibilité indicative : septembre 2027.",
-      image: "images/illustration-videastes-2.svg",
+      image: "images/gallery-sunset-couple.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
@@ -1397,7 +1397,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "",
-      image: "images/illustration-videastes-3.svg",
+      image: "images/landing-destinations.jpg",
       rating: 4.3,
       reviewCount: 3,
       reviews: [
@@ -1441,7 +1441,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "",
-      image: "images/illustration-voitures-de-mariage.svg",
+      image: "images/cat-voitures-de-mariage.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
@@ -1485,7 +1485,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "Disponibilité indicative : juillet 2027.",
-      image: "images/illustration-voitures-de-mariage-2.svg",
+      image: "images/gallery-sidi-bou-said.jpg",
       rating: 4.3,
       reviewCount: 3,
       reviews: [
@@ -1529,7 +1529,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "",
-      image: "images/illustration-voitures-de-mariage-3.svg",
+      image: "images/landing-destinations.jpg",
       rating: 4.3,
       reviewCount: 3,
       reviews: [
@@ -1573,7 +1573,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "",
-      image: "images/illustration-patisseries-gateaux.svg",
+      image: "images/cat-patisseries-gateaux.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
@@ -1617,7 +1617,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "Disponibilité indicative : mai 2027.",
-      image: "images/illustration-patisseries-gateaux-2.svg",
+      image: "images/landing-vendors.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
@@ -1661,7 +1661,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "personne",
       availabilityNote: "",
-      image: "images/illustration-patisseries-gateaux-3.svg",
+      image: "images/about-atelier.jpg",
       rating: 4.3,
       reviewCount: 3,
       reviews: [
@@ -1705,7 +1705,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "Essayages sur rendez-vous — disponibilité à confirmer.",
-      image: "images/illustration-robes-de-mariee.svg",
+      image: "images/cat-robes-de-mariee.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
@@ -1749,7 +1749,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "",
-      image: "images/illustration-robes-de-mariee-2.svg",
+      image: "images/gallery-bridal-gowns.jpg",
       rating: 4.3,
       reviewCount: 3,
       reviews: [
@@ -1793,7 +1793,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "",
-      image: "images/illustration-robes-de-mariee-3.svg",
+      image: "images/hero-wedding.jpg",
       rating: 4.3,
       reviewCount: 3,
       reviews: [
@@ -1837,7 +1837,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "Disponibilité indicative : juillet 2027.",
-      image: "images/illustration-coiffeurs.svg",
+      image: "images/cat-coiffeurs.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
@@ -1881,7 +1881,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "",
-      image: "images/illustration-coiffeurs-2.svg",
+      image: "images/cat-maquillage-beaute.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
@@ -1925,7 +1925,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "",
-      image: "images/illustration-coiffeurs-3.svg",
+      image: "images/gallery-bridal-gowns.jpg",
       rating: 4.3,
       reviewCount: 3,
       reviews: [
@@ -1969,7 +1969,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "",
-      image: "images/illustration-autres-services.svg",
+      image: "images/cat-autres-services.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
@@ -2013,7 +2013,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "Disponibilité indicative : avril 2027.",
-      image: "images/illustration-autres-services-2.svg",
+      image: "images/landing-planning.jpg",
       rating: 4.3,
       reviewCount: 3,
       reviews: [
@@ -2057,7 +2057,7 @@ window.ThreeAresliData = (function () {
       currency: "TND",
       pricingUnit: "forfait",
       availabilityNote: "",
-      image: "images/illustration-autres-services-3.svg",
+      image: "images/about-atelier.jpg",
       rating: 4.3,
       reviewCount: 3,
       reviews: [
@@ -2106,6 +2106,6 @@ window.ThreeAresliData = (function () {
     DEMO_USERS: DEMO_USERS,
     DEMO_PROVIDERS: DEMO_PROVIDERS,
     DEMO_SERVICES: DEMO_SERVICES,
-    DEMO_SEED_VERSION: "2026-11-16-v2"
+    DEMO_SEED_VERSION: "2026-11-29-v3"
   };
 })();

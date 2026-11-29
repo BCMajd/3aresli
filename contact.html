@@ -3,12 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact — 3aresli</title>
-  <meta name="description" content="Contactez l’équipe 3aresli pour toute question sur la plateforme ou pour devenir prestataire en Tunisie.">
+  <title>Contact — Équipe 3aresli Tunisie</title>
+  <meta name="description" content="Contactez l’équipe 3aresli pour toute question sur l’organisation de votre mariage en Tunisie ou pour référencer votre activité de prestataire.">
+  <link rel="canonical" href="https://3aresli.vercel.app/contact">
   <meta name="theme-color" content="#4A1F2E">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_TN">
+  <meta property="og:site_name" content="3aresli">
+  <meta property="og:title" content="Contact — 3aresli">
+  <meta property="og:description" content="Écrivez à l’équipe 3aresli pour vos questions ou demandes de partenariat prestataire.">
+  <meta property="og:url" content="https://3aresli.vercel.app/contact">
+  <meta property="og:image" content="https://3aresli.vercel.app/images/og-3aresli.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contact — 3aresli">
+  <meta name="twitter:description" content="Joindre l’équipe 3aresli en Tunisie.">
+  <meta name="twitter:image" content="https://3aresli.vercel.app/images/og-3aresli.jpg">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="style.css">
-    <script src="data.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://3aresli.vercel.app/" },
+      { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://3aresli.vercel.app/contact" }
+    ]
+  }
+  </script>
+  <script src="data.js" defer></script>
   <script src="store.js" defer></script>
   <script src="app.js" defer></script>
   <script src="site-content.js" defer></script>
@@ -19,7 +45,7 @@
 
   <header class="site-header" data-header>
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="3aresli — Accueil">
+      <a class="brand" href="./" aria-label="3aresli — Accueil">
         <img src="images/logo.svg" alt="3aresli" width="142" height="37">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
@@ -28,15 +54,16 @@
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Navigation principale" data-nav>
         <ul class="nav-list">
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="categories.html">Catégories</a></li>
-          <li><a href="prestataires.html">Prestataires</a></li>
-          <li><a href="a-propos.html">À propos</a></li>
-          <li><a href="contact.html" aria-current="page">Contact</a></li>
+          <li><a href="./">Accueil</a></li>
+          <li><a href="categories">Catégories</a></li>
+          <li><a href="prestataires">Prestataires</a></li>
+          <li><a href="organiser-mariage">Guide mariage</a></li>
+          <li><a href="destinations-mariage">Destinations</a></li>
+          <li><a href="contact" aria-current="page">Contact</a></li>
         </ul>
         <div class="nav-actions">
-          <a class="btn btn--ghost btn--sm" href="connexion.html">Connexion</a>
-          <a class="btn btn--primary btn--sm" href="inscription.html">Inscription</a>
+          <a class="btn btn--ghost btn--sm" href="connexion">Connexion</a>
+          <a class="btn btn--primary btn--sm" href="inscription">Inscription</a>
         </div>
       </nav>
     </div>
@@ -48,13 +75,13 @@
         <div class="page-hero__inner">
           <nav class="breadcrumb" aria-label="Fil d’Ariane">
             <ol>
-              <li><a href="index.html">Accueil</a></li>
+              <li><a href="./">Accueil</a></li>
               <li aria-current="page">Contact</li>
             </ol>
           </nav>
           <p class="eyebrow">Nous écrire</p>
-          <h1>Contacter 3aresli</h1>
-          <p>Une question sur la plateforme, une remarque ou une envie de devenir prestataire ? Écrivez-nous : l’équipe 3aresli répond sous 48 heures ouvrées.</p>
+          <h1>Contacter l’équipe 3aresli</h1>
+          <p>Une question sur l’utilisation de la plateforme, une suggestion ou une envie de référencer votre activité en Tunisie ? Nous sommes à votre écoute.</p>
         </div>
       </div>
     </div>
@@ -66,13 +93,13 @@
         <div class="contact-layout">
           <aside class="contact-aside" aria-labelledby="coordonnees-titre">
             <h2 id="coordonnees-titre">Coordonnées</h2>
-            <p>Nous répondons du lundi au vendredi, de 9 h à 17 h.</p>
+            <p>Notre équipe répond du lundi au vendredi, de 9 h à 17 h (heure de Tunis).</p>
 
             <div class="contact-list">
               <div class="contact-item">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s6-5.4 6-10a6 6 0 1 0-12 0c0 4.6 6 10 6 10Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
                 <div>
-                  <strong>Adresse</strong>
+                  <strong>Localisation</strong>
                   <span data-content="contactCity">Tunis, Tunisie</span>
                 </div>
               </div>
@@ -86,15 +113,15 @@
               <div class="contact-item">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h3l1.5 4-2 1.5a13 13 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 5 6.7 2 2 0 0 1 7 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
                 <div>
-                  <strong>Téléphone</strong>
-                  <span>Rendez-vous par e-mail</span>
+                  <strong>Rendez-vous</strong>
+                  <span>Échange par e-mail sous 48 h ouvrées</span>
                 </div>
               </div>
             </div>
 
             <div class="notice notice--inline">
               <span class="notice__icon" aria-hidden="true">i</span>
-              <p>Le formulaire ci-contre fonctionne en mode démonstration : le message n’est pas transmis.</p>
+              <p>Pour un contact direct par messagerie, utilisez l’adresse <a href="mailto:contact@3aresli.tn">contact@3aresli.tn</a>.</p>
             </div>
           </aside>
 
@@ -102,7 +129,7 @@
             <h2>Écrire à l’équipe</h2>
             <p class="form-intro">Présentez votre question ou votre projet. Les champs marqués comme obligatoires doivent être complétés.</p>
 
-            <form class="demo-form" data-demo-form="contact" action="contact.html" method="post">
+            <form class="demo-form" data-demo-form="contact" action="contact" method="post">
               <div class="form-grid">
                 <div class="field">
                   <label for="contact-nom">Nom complet</label>
@@ -151,18 +178,19 @@
       <div class="footer-col">
         <h2>Découvrir</h2>
         <ul>
-          <li><a href="categories.html">Catégories</a></li>
-          <li><a href="prestataires.html">Prestataires</a></li>
-          <li><a href="a-propos.html">À propos</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="categories">Catégories</a></li>
+          <li><a href="prestataires">Prestataires</a></li>
+          <li><a href="organiser-mariage">Guide mariage</a></li>
+          <li><a href="destinations-mariage">Destinations</a></li>
+          <li><a href="a-propos">À propos</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h2>Votre compte</h2>
         <ul data-account-footer>
-          <li><a href="inscription.html">Créer un compte</a></li>
-          <li><a href="connexion.html">Se connecter</a></li>
-          <li><a href="inscription.html?type=prestataire">Devenir prestataire</a></li>
+          <li><a href="inscription">Créer un compte</a></li>
+          <li><a href="connexion">Se connecter</a></li>
+          <li><a href="devenir-prestataire">Devenir prestataire</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -170,7 +198,7 @@
         <ul>
           <li><a href="mailto:contact@3aresli.tn" data-content="contactEmail" data-content-href="mailto">contact@3aresli.tn</a></li>
           <li data-content="contactCity">Tunis, Tunisie</li>
-          <li><a href="contact.html">Formulaire de contact</a></li>
+          <li><a href="contact">Formulaire de contact</a></li>
         </ul>
       </div>
     </div>
@@ -181,4 +209,3 @@
   </footer>
 </body>
 </html>
-

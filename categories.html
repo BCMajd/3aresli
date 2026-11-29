@@ -3,11 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Catégories de prestataires — 3aresli</title>
-  <meta name="description" content="Découvrez les 12 catégories de prestataires de mariage proposées par 3aresli en Tunisie : salles, traiteurs, musique, photo, décoration, beauté et plus encore.">
+  <title>Catégories de prestataires de mariage en Tunisie — 3aresli</title>
+  <meta name="description" content="Explorez les 12 catégories de prestataires de mariage en Tunisie sur 3aresli : salles de réception, traiteurs, musique, photographes, décoration, robes et beauté.">
+  <link rel="canonical" href="https://3aresli.vercel.app/categories">
   <meta name="theme-color" content="#4A1F2E">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_TN">
+  <meta property="og:site_name" content="3aresli">
+  <meta property="og:title" content="Catégories de prestataires de mariage — 3aresli">
+  <meta property="og:description" content="Les 12 univers de services pour organiser votre mariage partout en Tunisie.">
+  <meta property="og:url" content="https://3aresli.vercel.app/categories">
+  <meta property="og:image" content="https://3aresli.vercel.app/images/og-3aresli.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Catégories de prestataires de mariage — 3aresli">
+  <meta name="twitter:description" content="Découvrez les 12 familles de métiers du mariage en Tunisie.">
+  <meta name="twitter:image" content="https://3aresli.vercel.app/images/og-3aresli.jpg">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://3aresli.vercel.app/" },
+      { "@type": "ListItem", "position": 2, "name": "Catégories", "item": "https://3aresli.vercel.app/categories" }
+    ]
+  }
+  </script>
   <script src="data.js" defer></script>
   <script src="store.js" defer></script>
   <script src="app.js" defer></script>
@@ -19,7 +45,7 @@
 
   <header class="site-header" data-header>
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="3aresli — Accueil">
+      <a class="brand" href="./" aria-label="3aresli — Accueil">
         <img src="images/logo.svg" alt="3aresli" width="142" height="37">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
@@ -28,15 +54,16 @@
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Navigation principale" data-nav>
         <ul class="nav-list">
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="categories.html" aria-current="page">Catégories</a></li>
-          <li><a href="prestataires.html">Prestataires</a></li>
-          <li><a href="a-propos.html">À propos</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="./">Accueil</a></li>
+          <li><a href="categories" aria-current="page">Catégories</a></li>
+          <li><a href="prestataires">Prestataires</a></li>
+          <li><a href="organiser-mariage">Guide mariage</a></li>
+          <li><a href="destinations-mariage">Destinations</a></li>
+          <li><a href="contact">Contact</a></li>
         </ul>
         <div class="nav-actions">
-          <a class="btn btn--ghost btn--sm" href="connexion.html">Connexion</a>
-          <a class="btn btn--primary btn--sm" href="inscription.html">Inscription</a>
+          <a class="btn btn--ghost btn--sm" href="connexion">Connexion</a>
+          <a class="btn btn--primary btn--sm" href="inscription">Inscription</a>
         </div>
       </nav>
     </div>
@@ -48,13 +75,13 @@
         <div class="page-hero__inner">
           <nav class="breadcrumb" aria-label="Fil d’Ariane">
             <ol>
-              <li><a href="index.html">Accueil</a></li>
+              <li><a href="./">Accueil</a></li>
               <li aria-current="page">Catégories</li>
             </ol>
           </nav>
           <p class="eyebrow">Explorer les services</p>
           <h1>Toutes les catégories de prestataires</h1>
-          <p>Un mariage se compose de nombreux détails. Parcourez les douze familles de services proposées sur 3aresli et ouvrez la catégorie qui correspond à votre projet.</p>
+          <p>Chaque étape d’un mariage tunisien mérite des professionnels qualifiés. Parcourez nos 12 univers de services et filtrez par gouvernorat, budget et disponibilité.</p>
         </div>
       </div>
     </div>
@@ -63,162 +90,157 @@
       <div class="container">
         <div class="section-head section-head--split">
           <div>
-            <p class="eyebrow">12 catégories</p>
-            <h2 id="liste-categories">Trouver le bon professionnel</h2>
-            <p>Chaque catégorie possède sa propre page, ses filtres et ses services de démonstration. Aucun professionnel réel n’est présenté dans cette version.</p>
+            <p class="eyebrow">12 univers dédiés</p>
+            <h2 id="liste-categories">Trouver les bons professionnels</h2>
+            <p>Chaque catégorie dispose d’une page dédiée avec ses filtres, ses repères de budget et nos conseils pratiques pour bien choisir.</p>
           </div>
-          <a class="text-link" href="prestataires.html">Voir toutes les fiches <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="prestataires">Voir tout le catalogue <span aria-hidden="true">→</span></a>
         </div>
 
         <div class="category-grid">
-          <a class="category-card" href="salles-mariage.html">
+          <a class="category-card" href="salles-mariage">
             <div class="category-card__media">
-              <img src="images/illustration-salles-de-mariage.svg" alt="Illustration d’une salle de réception, arche et lumière dorée" width="800" height="600" loading="lazy">
-              <span class="media-tag">Illustration</span>
+              <img src="images/cat-salles-de-mariage.jpg" alt="Salle de réception de mariage avec tables dressées et lustres" width="800" height="600" loading="lazy" decoding="async">
+              <span class="media-tag">Réception</span>
             </div>
             <div class="category-card__body">
-              <h2>Salles de mariage</h2>
-              <p>Lieux de réception, capacité d’accueil et cadre de la fête.</p>
+              <h3>Salles de mariage</h3>
+              <p>Lieux de réception, palais, jardins et domaines à privatiser.</p>
               <span class="link-arrow">Découvrir <span aria-hidden="true">→</span></span>
             </div>
           </a>
 
-          <a class="category-card" href="traiteurs.html">
+          <a class="category-card" href="traiteurs">
             <div class="category-card__media">
-              <img src="images/illustration-traiteurs.svg" alt="Illustration d’un service traiteur avec cloche de présentation" width="800" height="600" loading="lazy">
-              <span class="media-tag">Illustration</span>
+              <img src="images/cat-traiteurs.jpg" alt="Banquet de mariage éclairé aux chandelles pour un dîner de réception" width="800" height="600" loading="lazy" decoding="async">
+              <span class="media-tag">Gastronomie</span>
             </div>
             <div class="category-card__body">
-              <h2>Traiteurs</h2>
-              <p>Menus, buffets et service pour vos invités.</p>
+              <h3>Traiteurs</h3>
+              <p>Menus sur mesure, buffets et service attentionné en salle.</p>
               <span class="link-arrow">Découvrir <span aria-hidden="true">→</span></span>
             </div>
           </a>
 
-          <a class="category-card" href="musique-dj.html">
+          <a class="category-card" href="musique-dj">
             <div class="category-card__media">
-              <img src="images/illustration-musique-dj.svg" alt="Illustration de notes de musique et d’ondes sonores" width="800" height="600" loading="lazy">
-              <span class="media-tag">Illustration</span>
+              <img src="images/cat-musique-dj.jpg" alt="Platines DJ et consoles d’animation musicale pour mariage" width="800" height="600" loading="lazy" decoding="async">
+              <span class="media-tag">Animation</span>
             </div>
             <div class="category-card__body">
-              <h2>Musique et DJ</h2>
-              <p>Animation, orchestre et ambiance musicale.</p>
+              <h3>Musique et DJ</h3>
+              <p>Orchestres, DJ, troupes traditionnelles et sonorisation.</p>
               <span class="link-arrow">Découvrir <span aria-hidden="true">→</span></span>
             </div>
           </a>
 
-          <a class="category-card" href="photographes.html">
+          <a class="category-card" href="photographes">
             <div class="category-card__media">
-              <img src="images/illustration-photographes.svg" alt="Illustration d’un appareil photo entouré de motifs décoratifs" width="800" height="600" loading="lazy">
-              <span class="media-tag">Illustration</span>
+              <img src="images/cat-photographes.jpg" alt="Couple de mariés photographié au coucher du soleil" width="800" height="600" loading="lazy" decoding="async">
+              <span class="media-tag">Souvenirs</span>
             </div>
             <div class="category-card__body">
-              <h2>Photographes</h2>
-              <p>Reportage photo de votre journée.</p>
+              <h3>Photographes</h3>
+              <p>Reportages photo, portraits de couple et albums d’art.</p>
               <span class="link-arrow">Découvrir <span aria-hidden="true">→</span></span>
             </div>
           </a>
 
-          <a class="category-card" href="decoration.html">
+          <a class="category-card" href="decoration">
             <div class="category-card__media">
-              <img src="images/illustration-decoration.svg" alt="Illustration d’un vase et de fleurs décoratives" width="800" height="600" loading="lazy">
-              <span class="media-tag">Illustration</span>
+              <img src="images/cat-decoration.jpg" alt="Allée de mariage en plein air ornée de compositions florales" width="800" height="600" loading="lazy" decoding="async">
+              <span class="media-tag">Scénographie</span>
             </div>
             <div class="category-card__body">
-              <h2>Décoration</h2>
-              <p>Fleurs, arches et mise en scène des espaces.</p>
+              <h3>Décoration</h3>
+              <p>Fleurs, arches, koucha et mise en scène des espaces.</p>
               <span class="link-arrow">Découvrir <span aria-hidden="true">→</span></span>
             </div>
           </a>
 
-          <a class="category-card" href="maquillage-beaute.html">
+          <a class="category-card" href="maquillage-beaute">
             <div class="category-card__media">
-              <img src="images/illustration-maquillage-beaute.svg" alt="Illustration d’un rouge à lèvres et d’un miroir de maquillage" width="800" height="600" loading="lazy">
-              <span class="media-tag">Illustration</span>
+              <img src="images/cat-maquillage-beaute.jpg" alt="Séance de maquillage lumineux de mariée" width="800" height="600" loading="lazy" decoding="async">
+              <span class="media-tag">Beauté</span>
             </div>
             <div class="category-card__body">
-              <h2>Maquillage et beauté</h2>
-              <p>Soins et mise en beauté des mariés.</p>
+              <h3>Maquillage et beauté</h3>
+              <p>Soins, essais préalables et mise en beauté des mariés.</p>
               <span class="link-arrow">Découvrir <span aria-hidden="true">→</span></span>
             </div>
           </a>
 
-          <a class="category-card" href="videastes.html">
+          <a class="category-card" href="videastes">
             <div class="category-card__media">
-              <img src="images/illustration-videastes.svg" alt="Illustration d’une caméra vidéo" width="800" height="600" loading="lazy">
-              <span class="media-tag">Illustration</span>
+              <img src="images/cat-videastes.jpg" alt="Vidéaste muni d’une caméra cinéma stabilisée" width="800" height="600" loading="lazy" decoding="async">
+              <span class="media-tag">Cinéma</span>
             </div>
             <div class="category-card__body">
-              <h2>Vidéastes</h2>
-              <p>Film et souvenirs en mouvement.</p>
+              <h3>Vidéastes</h3>
+              <p>Films de mariage, teasers et souvenirs en mouvement.</p>
               <span class="link-arrow">Découvrir <span aria-hidden="true">→</span></span>
             </div>
           </a>
 
-          <a class="category-card" href="voitures-mariage.html">
+          <a class="category-card" href="voitures-mariage">
             <div class="category-card__media">
-              <img src="images/illustration-voitures-de-mariage.svg" alt="Illustration d’une voiture de mariage ornée d’un cœur" width="800" height="600" loading="lazy">
-              <span class="media-tag">Illustration</span>
+              <img src="images/cat-voitures-de-mariage.jpg" alt="Voiture de mariage blanche classique décorée de tulle" width="800" height="600" loading="lazy" decoding="async">
+              <span class="media-tag">Cortège</span>
             </div>
             <div class="category-card__body">
-              <h2>Voitures de mariage</h2>
-              <p>Véhicules pour les déplacements du grand jour.</p>
+              <h3>Voitures de mariage</h3>
+              <p>Véhicules de prestige ou vintage pour votre cortège.</p>
               <span class="link-arrow">Découvrir <span aria-hidden="true">→</span></span>
             </div>
           </a>
 
-          <a class="category-card" href="patisseries-gateaux.html">
+          <a class="category-card" href="patisseries-gateaux">
             <div class="category-card__media">
-              <img src="images/illustration-patisseries-gateaux.svg" alt="Illustration d’un gâteau de mariage à étages" width="800" height="600" loading="lazy">
-              <span class="media-tag">Illustration</span>
+              <img src="images/cat-patisseries-gateaux.jpg" alt="Pièce montée et gâteau de mariage à étages fleuri" width="800" height="600" loading="lazy" decoding="async">
+              <span class="media-tag">Douceurs</span>
             </div>
             <div class="category-card__body">
-              <h2>Pâtisseries et gâteaux</h2>
-              <p>Pièces montées et douceurs pour la réception.</p>
+              <h3>Pâtisseries et gâteaux</h3>
+              <p>Pièces montées, wedding cakes et pâtisseries fines.</p>
               <span class="link-arrow">Découvrir <span aria-hidden="true">→</span></span>
             </div>
           </a>
 
-          <a class="category-card" href="robes-mariee.html">
+          <a class="category-card" href="robes-mariee">
             <div class="category-card__media">
-              <img src="images/illustration-robes-de-mariee.svg" alt="Illustration d’une robe de mariée à la silhouette évasée" width="800" height="600" loading="lazy">
-              <span class="media-tag">Illustration</span>
+              <img src="images/cat-robes-de-mariee.jpg" alt="Robe de mariée en dentelle dans un atelier de couture" width="800" height="600" loading="lazy" decoding="async">
+              <span class="media-tag">Couture</span>
             </div>
             <div class="category-card__body">
-              <h2>Robes de mariée</h2>
-              <p>Robes, essayages et accompagnement.</p>
+              <h3>Robes de mariée</h3>
+              <p>Robes sur mesure, essayages et tenues traditionnelles.</p>
               <span class="link-arrow">Découvrir <span aria-hidden="true">→</span></span>
             </div>
           </a>
 
-          <a class="category-card" href="coiffeurs.html">
+          <a class="category-card" href="coiffeurs">
             <div class="category-card__media">
-              <img src="images/illustration-coiffeurs.svg" alt="Illustration de ciseaux de coiffure et de motifs dorés" width="800" height="600" loading="lazy">
-              <span class="media-tag">Illustration</span>
+              <img src="images/cat-coiffeurs.jpg" alt="Coiffure de mariée tressée et ornée de fleurs" width="800" height="600" loading="lazy" decoding="async">
+              <span class="media-tag">Coiffure</span>
             </div>
             <div class="category-card__body">
-              <h2>Coiffeurs</h2>
-              <p>Coiffure, chignon et finitions.</p>
+              <h3>Coiffeurs</h3>
+              <p>Chignons élégants, coiffage et pose de voile ou diadème.</p>
               <span class="link-arrow">Découvrir <span aria-hidden="true">→</span></span>
             </div>
           </a>
 
-          <a class="category-card" href="autres-services.html">
+          <a class="category-card" href="autres-services">
             <div class="category-card__media">
-              <img src="images/illustration-autres-services.svg" alt="Illustration d’étoiles décoratives dorées" width="800" height="600" loading="lazy">
-              <span class="media-tag">Illustration</span>
+              <img src="images/cat-autres-services.jpg" alt="Écrin rouge contenant une alliance de mariage" width="800" height="600" loading="lazy" decoding="async">
+              <span class="media-tag">Sur mesure</span>
             </div>
             <div class="category-card__body">
-              <h2>Autres services</h2>
-              <p>Faire-part, cérémonie et services complémentaires.</p>
+              <h3>Autres services</h3>
+              <p>Faire-part, outia, henné et coordination du jour J.</p>
               <span class="link-arrow">Découvrir <span aria-hidden="true">→</span></span>
             </div>
           </a>
-        </div>
-
-        <div class="notice detail-notice notice--spaced">
-          <span class="notice__icon" aria-hidden="true">i</span>
-          <p><strong>Données de démonstration.</strong> Les catégories sont réelles, mais les prestataires et les offres affichés sont des fiches d’exemple clairement identifiées. Aucun professionnel réel n’est présenté.</p>
         </div>
       </div>
     </section>
@@ -229,10 +251,11 @@
           <div>
             <p class="eyebrow eyebrow--light">Professionnels du mariage</p>
             <h2 id="cta-prestataire">Vous proposez l’un de ces services ? Rejoignez 3aresli</h2>
-            <p>Créez un compte prestataire de démonstration et publiez vos offres dans une ou plusieurs catégories.</p>
+            <p>Créez votre profil professionnel et publiez vos offres dans une ou plusieurs catégories partout en Tunisie.</p>
           </div>
           <div class="cta-actions">
-            <a class="btn btn--gold btn--lg" href="inscription.html?type=prestataire">Créer un compte prestataire</a>
+            <a class="btn btn--ghost-light btn--lg" href="devenir-prestataire">En savoir plus</a>
+            <a class="btn btn--gold btn--lg" href="inscription?type=prestataire">Créer un compte prestataire</a>
           </div>
         </div>
       </div>
@@ -249,18 +272,19 @@
       <div class="footer-col">
         <h2>Découvrir</h2>
         <ul>
-          <li><a href="categories.html">Catégories</a></li>
-          <li><a href="prestataires.html">Prestataires</a></li>
-          <li><a href="a-propos.html">À propos</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="categories">Catégories</a></li>
+          <li><a href="prestataires">Prestataires</a></li>
+          <li><a href="organiser-mariage">Guide mariage</a></li>
+          <li><a href="destinations-mariage">Destinations</a></li>
+          <li><a href="a-propos">À propos</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h2>Votre compte</h2>
         <ul data-account-footer>
-          <li><a href="inscription.html">Créer un compte</a></li>
-          <li><a href="connexion.html">Se connecter</a></li>
-          <li><a href="inscription.html?type=prestataire">Devenir prestataire</a></li>
+          <li><a href="inscription">Créer un compte</a></li>
+          <li><a href="connexion">Se connecter</a></li>
+          <li><a href="devenir-prestataire">Devenir prestataire</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -268,7 +292,7 @@
         <ul>
           <li><a href="mailto:contact@3aresli.tn" data-content="contactEmail" data-content-href="mailto">contact@3aresli.tn</a></li>
           <li data-content="contactCity">Tunis, Tunisie</li>
-          <li><a href="contact.html">Formulaire de contact</a></li>
+          <li><a href="contact">Formulaire de contact</a></li>
         </ul>
       </div>
     </div>

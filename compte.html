@@ -1,12 +1,17 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mon compte client — 3aresli</title>
   <meta name="description" content="Espace client de démonstration 3aresli : suivi des demandes de réservation, favoris et profil local. Aucune donnée réelle n’est demandée.">
-  <meta name="theme-color" content="#4A1F2E">
+    <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#4A1F2E">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="style.css">
   <script src="data.js" defer></script>
   <script src="store.js" defer></script>
@@ -19,7 +24,7 @@
 
   <header class="site-header" data-header>
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="3aresli — Accueil">
+      <a class="brand" href="./" aria-label="3aresli — Accueil">
         <img src="images/logo.svg" alt="3aresli" width="142" height="37">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
@@ -28,15 +33,16 @@
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Navigation principale" data-nav>
         <ul class="nav-list">
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="categories.html">Catégories</a></li>
-          <li><a href="prestataires.html">Prestataires</a></li>
-          <li><a href="a-propos.html">À propos</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="./">Accueil</a></li>
+          <li><a href="categories">Catégories</a></li>
+          <li><a href="prestataires">Prestataires</a></li>
+          <li><a href="organiser-mariage">Guide mariage</a></li>
+          <li><a href="destinations-mariage">Destinations</a></li>
+          <li><a href="contact">Contact</a></li>
         </ul>
         <div class="nav-actions">
-          <a class="btn btn--ghost btn--sm" href="connexion.html">Connexion</a>
-          <a class="btn btn--primary btn--sm" href="inscription.html">Inscription</a>
+          <a class="btn btn--ghost btn--sm" href="connexion">Connexion</a>
+          <a class="btn btn--primary btn--sm" href="inscription">Inscription</a>
         </div>
       </nav>
     </div>
@@ -48,7 +54,7 @@
         <div class="page-hero__inner">
           <nav class="breadcrumb" aria-label="Fil d’Ariane">
             <ol>
-              <li><a href="index.html">Accueil</a></li>
+              <li><a href="./">Accueil</a></li>
               <li aria-current="page">Mon compte client</li>
             </ol>
           </nav>
@@ -65,10 +71,10 @@
       <aside class="dash-aside" aria-label="Espace client">
         <p class="dash-aside__label">Espace client</p>
         <nav class="dash-nav" aria-label="Navigation de l’espace">
-          <a href="compte.html" aria-current="page">Vue d’ensemble</a>
-          <a href="mes-reservations.html">Mes demandes</a>
-          <a href="prestataires.html">Explorer les services</a>
-          <a href="inscription.html#client">Créer un autre compte</a>
+          <a href="compte" aria-current="page">Vue d’ensemble</a>
+          <a href="mes-reservations">Mes demandes</a>
+          <a href="prestataires">Explorer les services</a>
+          <a href="inscription#client">Créer un autre compte</a>
         </nav>
       </aside>
 
@@ -79,7 +85,7 @@
                 <h2>Bonjour <span data-user-firstname>…</span></h2>
                 <p>Connecté en tant que <strong data-user-name>…</strong> — <span data-user-email>…</span></p>
               </div>
-              <a class="btn btn--primary btn--sm" href="prestataires.html">Découvrir des services</a>
+              <a class="btn btn--primary btn--sm" href="prestataires">Découvrir des services</a>
             </div>
 
             <div class="stat-grid">
@@ -95,7 +101,7 @@
                   <h2 id="demandes-recentes">Mes demandes récentes</h2>
                   <p>Statuts possibles : en attente, acceptée, refusée ou annulée.</p>
                 </div>
-                <a class="text-link" href="mes-reservations.html">Tout voir <span aria-hidden="true">→</span></a>
+                <a class="text-link" href="mes-reservations">Tout voir <span aria-hidden="true">→</span></a>
               </div>
               <div aria-live="polite" data-dashboard-bookings></div>
             </section>
@@ -167,18 +173,19 @@
       <div class="footer-col">
         <h2>Découvrir</h2>
         <ul>
-          <li><a href="categories.html">Catégories</a></li>
-          <li><a href="prestataires.html">Prestataires</a></li>
-          <li><a href="a-propos.html">À propos</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="categories">Catégories</a></li>
+          <li><a href="prestataires">Prestataires</a></li>
+          <li><a href="organiser-mariage">Guide mariage</a></li>
+          <li><a href="destinations-mariage">Destinations</a></li>
+          <li><a href="a-propos">À propos</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h2>Votre compte</h2>
         <ul data-account-footer>
-          <li><a href="inscription.html">Créer un compte</a></li>
-          <li><a href="connexion.html">Se connecter</a></li>
-          <li><a href="inscription.html?type=prestataire">Devenir prestataire</a></li>
+          <li><a href="inscription">Créer un compte</a></li>
+          <li><a href="connexion">Se connecter</a></li>
+          <li><a href="devenir-prestataire">Devenir prestataire</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -186,7 +193,7 @@
         <ul>
           <li><a href="mailto:contact@3aresli.tn" data-content="contactEmail" data-content-href="mailto">contact@3aresli.tn</a></li>
           <li data-content="contactCity">Tunis, Tunisie</li>
-          <li><a href="contact.html">Formulaire de contact</a></li>
+          <li><a href="contact">Formulaire de contact</a></li>
         </ul>
       </div>
     </div>

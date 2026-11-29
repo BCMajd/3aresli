@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    3aresli — logique applicative de la démonstration locale
    Comptes, catalogue dynamique, profils, favoris, gestion des services et
    demandes de réservation. Les données sont simulées dans localStorage.
@@ -205,7 +205,8 @@
   }
 
   function pageName() {
-    return window.location.pathname.split("/").pop() || "index.html";
+    var seg = window.location.pathname.split("/").pop() || "index";
+    return seg.replace(/\.html$/i, "") || "index";
   }
 
   function safeNext() {
@@ -213,15 +214,15 @@
     if (!next) {
       return "";
     }
-    if (/^[a-z0-9][a-z0-9-]*\.html(\?[^#]*)?$/i.test(next)) {
-      return next;
+    if (/^[a-z0-9][a-z0-9-]*(\.html)?(\?[^#]*)?$/i.test(next)) {
+      return next.replace(/\.html(?=\?|$)/i, "");
     }
     return "";
   }
 
   function redirectToLogin() {
     var target = pageName() + window.location.search;
-    window.location.replace("connexion.html?next=" + encodeURIComponent(target));
+    window.location.replace("connexion?next=" + encodeURIComponent(target));
     return null;
   }
 
@@ -238,7 +239,7 @@
         "info"
       );
       window.location.replace(
-        user.role === "prestataire" ? "espace-prestataire.html" : "compte.html"
+        user.role === "prestataire" ? "espace-prestataire" : "compte"
       );
       return null;
     }
@@ -326,7 +327,7 @@
      ------------------------------------------------------------------------ */
 
   function dashboardHref(user) {
-    return user.role === "prestataire" ? "espace-prestataire.html" : "compte.html";
+    return user.role === "prestataire" ? "espace-prestataire" : "compte";
   }
 
   function setupAccountNav() {
@@ -340,8 +341,8 @@
           currentUser.role === "prestataire" ? "Espace prestataire" : "Mon compte"
         );
         if (
-          (currentUser.role === "client" && pageName() === "compte.html") ||
-          (currentUser.role === "prestataire" && pageName() === "espace-prestataire.html")
+          (currentUser.role === "client" && pageName() === "compte") ||
+          (currentUser.role === "prestataire" && pageName() === "espace-prestataire")
         ) {
           account.setAttribute("aria-current", "page");
         }
@@ -351,8 +352,8 @@
         nav.appendChild(account);
         nav.appendChild(logout);
       } else {
-        nav.appendChild(link("btn btn--ghost btn--sm", "connexion.html", "Connexion"));
-        nav.appendChild(link("btn btn--primary btn--sm", "inscription.html", "Inscription"));
+        nav.appendChild(link("btn btn--ghost btn--sm", "connexion", "Connexion"));
+        nav.appendChild(link("btn btn--primary btn--sm", "inscription", "Inscription"));
       }
     }
 
@@ -363,7 +364,7 @@
         var items = [
           [dashboardHref(currentUser), currentUser.role === "prestataire" ? "Espace prestataire" : "Mon compte"],
           [
-            currentUser.role === "prestataire" ? "mes-services.html" : "mes-reservations.html",
+            currentUser.role === "prestataire" ? "mes-services" : "mes-reservations",
             currentUser.role === "prestataire" ? "Mes services" : "Mes demandes"
           ]
         ];
@@ -380,9 +381,9 @@
         footerList.appendChild(logoutItem);
       } else {
         [
-          ["inscription.html", "Créer un compte"],
-          ["connexion.html", "Se connecter"],
-          ["inscription.html?type=prestataire", "Devenir prestataire"]
+          ["inscription", "Créer un compte"],
+          ["connexion", "Se connecter"],
+          ["inscription?type=prestataire", "Devenir prestataire"]
         ].forEach(function (item) {
           var li = document.createElement("li");
           li.appendChild(link(null, item[0], item[1]));
@@ -417,7 +418,7 @@
       event.preventDefault();
       S.logout();
       S.flash("Vous êtes déconnecté de la démonstration. Les données restent dans ce navigateur.", "info");
-      window.location.href = "index.html";
+      window.location.href = "./";
       return;
     }
 
@@ -432,7 +433,7 @@
       }
       S.resetDemo().then(function () {
         S.flash("La démonstration a été réinitialisée. Les données d’exemple ont été recréées.", "success");
-        window.location.href = "index.html";
+        window.location.href = "./";
       });
     }
   });
@@ -485,15 +486,16 @@
     var media = el("div", "provider-card__media");
     var image = document.createElement("img");
     image.src = service.image || D.CATEGORY_BY_SLUG[service.category].image;
-    image.alt = "Illustration de démonstration — " + S.categoryName(service.category);
+    image.alt = service.title + " — " + S.categoryName(service.category) + " à " + service.city;
     image.width = 800;
     image.height = 600;
     image.loading = "lazy";
+    image.decoding = "async";
     media.appendChild(image);
     var tag = el(
       "span",
       "media-tag",
-      service.demo ? "Exemple de démonstration" : "Donnée locale de démonstration"
+      S.categoryName(service.category)
     );
     media.appendChild(tag);
     card.appendChild(media);
@@ -509,14 +511,14 @@
     body.appendChild(meta);
 
     var title = el("h3");
-    var titleLink = link(null, "prestataire.html?id=" + encodeURIComponent(provider.id), service.title);
+    var titleLink = link(null, "prestataire?id=" + encodeURIComponent(provider.id), service.title);
     title.appendChild(titleLink);
     body.appendChild(title);
 
     var providerLine = el("p", "provider-card__provider");
     providerLine.appendChild(document.createTextNode("Proposé par "));
     providerLine.appendChild(
-      link(null, "prestataire.html?id=" + encodeURIComponent(provider.id), provider.businessName)
+      link(null, "prestataire?id=" + encodeURIComponent(provider.id), provider.businessName)
     );
     body.appendChild(providerLine);
 
@@ -545,7 +547,7 @@
     footer.appendChild(
       link(
         "btn btn--outline btn--sm",
-        "prestataire.html?id=" + encodeURIComponent(provider.id),
+        "prestataire?id=" + encodeURIComponent(provider.id),
         "Voir le profil"
       )
     );
@@ -748,7 +750,7 @@
         emptyPanel(
           "Fiche introuvable",
           "Choisissez un profil dans la liste des prestataires de démonstration ou explorez une catégorie.",
-          "prestataires.html",
+          "prestataires",
           "Voir les profils disponibles"
         )
       );
@@ -853,9 +855,10 @@
     var galleryMain = el("div", "gallery-main");
     var mainImage = document.createElement("img");
     mainImage.src = galleryImages[0];
-    mainImage.alt = "Illustration de démonstration du profil " + provider.businessName;
+    mainImage.alt = provider.businessName + " — " + provider.city;
     mainImage.width = 800;
     mainImage.height = 600;
+    mainImage.decoding = "async";
     mainImage.setAttribute("data-profile-gallery-main", "");
     galleryMain.appendChild(mainImage);
     gallery.appendChild(galleryMain);
@@ -866,17 +869,18 @@
         var button = el("button", "gallery-thumb");
         button.type = "button";
         button.setAttribute("aria-pressed", index === 0 ? "true" : "false");
-        button.setAttribute("aria-label", "Afficher l’illustration " + (index + 1));
+        button.setAttribute("aria-label", "Afficher la photo " + (index + 1));
         var image = document.createElement("img");
         image.src = source;
         image.alt = "";
         image.width = 800;
         image.height = 600;
         image.loading = "lazy";
+        image.decoding = "async";
         button.appendChild(image);
         button.addEventListener("click", function () {
           mainImage.src = source;
-          mainImage.alt = "Illustration de démonstration du profil " + provider.businessName;
+          mainImage.alt = provider.businessName + " — photo " + (index + 1);
           Array.prototype.forEach.call(thumbs.children, function (other) {
             other.setAttribute("aria-pressed", String(other === button));
           });
@@ -885,34 +889,31 @@
       });
       gallery.appendChild(thumbs);
     }
-    gallery.appendChild(
-      el("p", "small-note", "Illustrations décoratives de démonstration — elles ne représentent pas un lieu réel.")
-    );
     main.appendChild(gallery);
 
     var mobileCta;
     if (currentUser && currentUser.id === provider.userId) {
       mobileCta = link(
         "btn btn--primary btn--block detail-mobile-cta",
-        "espace-prestataire.html",
+        "espace-prestataire",
         "Gérer mon espace prestataire"
       );
     } else if (currentUser && currentUser.role === "client" && services.length) {
       mobileCta = link(
         "btn btn--primary btn--block detail-mobile-cta",
-        "demande-reservation.html?service=" + encodeURIComponent(services[0].id),
+        "demande-reservation?service=" + encodeURIComponent(services[0].id),
         "Demander une réservation"
       );
     } else if (!currentUser && services.length) {
       mobileCta = link(
         "btn btn--primary btn--block detail-mobile-cta",
-        "connexion.html?next=" + encodeURIComponent("prestataire.html?id=" + provider.id),
+        "connexion?next=" + encodeURIComponent("prestataire?id=" + provider.id),
         "Se connecter pour demander une réservation"
       );
     } else {
       mobileCta = link(
         "btn btn--primary btn--block detail-mobile-cta",
-        "prestataires.html",
+        "prestataires",
         "Explorer les services"
       );
     }
@@ -969,7 +970,7 @@
         emptyPanel(
           "Aucun service publié",
           "Ce profil de démonstration ne propose actuellement aucune offre publique.",
-          "prestataires.html",
+          "prestataires",
           "Voir d’autres profils"
         )
       );
@@ -979,7 +980,7 @@
         var content = el("div", "service-item__content");
         var heading = el("h3");
         heading.appendChild(
-          link(null, "prestataire.html?id=" + encodeURIComponent(provider.id), service.title)
+          link(null, "prestataire?id=" + encodeURIComponent(provider.id), service.title)
         );
         content.appendChild(heading);
         content.appendChild(el("p", "service-item__category", S.categoryName(service.category)));
@@ -997,13 +998,13 @@
         action.appendChild(el("p", "service-price", S.formatPrice(service)));
         if (currentUser && currentUser.id === provider.userId) {
           action.appendChild(
-            link("btn btn--outline btn--sm", "ajouter-service.html?id=" + encodeURIComponent(service.id), "Modifier")
+            link("btn btn--outline btn--sm", "ajouter-service?id=" + encodeURIComponent(service.id), "Modifier")
           );
         } else if (currentUser && currentUser.role === "client") {
           action.appendChild(
             link(
               "btn btn--primary btn--sm",
-              "demande-reservation.html?service=" + encodeURIComponent(service.id),
+              "demande-reservation?service=" + encodeURIComponent(service.id),
               "Demander une réservation"
             )
           );
@@ -1011,8 +1012,8 @@
           action.appendChild(
             link(
               "btn btn--outline btn--sm",
-              "connexion.html?next=" +
-                encodeURIComponent("demande-reservation.html?service=" + service.id),
+              "connexion?next=" +
+                encodeURIComponent("demande-reservation?service=" + service.id),
               "Se connecter pour demander"
             )
           );
@@ -1147,7 +1148,7 @@
       bookingCard.appendChild(
         link(
           "btn btn--primary btn--block",
-          "demande-reservation.html?service=" + encodeURIComponent(services[0].id),
+          "demande-reservation?service=" + encodeURIComponent(services[0].id),
           "Demander une réservation"
         )
       );
@@ -1155,7 +1156,7 @@
       bookingCard.appendChild(
         link(
           "btn btn--primary btn--block",
-          "connexion.html?next=" + encodeURIComponent("prestataire.html?id=" + provider.id),
+          "connexion?next=" + encodeURIComponent("prestataire?id=" + provider.id),
           "Se connecter pour demander"
         )
       );
@@ -1167,7 +1168,7 @@
 
     if (currentUser && currentUser.id === provider.userId) {
       bookingCard.appendChild(
-        link("btn btn--outline btn--block", "espace-prestataire.html", "Gérer mon espace prestataire")
+        link("btn btn--outline btn--block", "espace-prestataire", "Gérer mon espace prestataire")
       );
     }
 
@@ -1205,7 +1206,7 @@
           );
           var existingLink = link(
             null,
-            currentUser.role === "prestataire" ? "espace-prestataire.html" : "compte.html",
+            currentUser.role === "prestataire" ? "espace-prestataire" : "compte",
             " Ouvrir mon espace."
           );
           existing.appendChild(existingLink);
@@ -1257,7 +1258,7 @@
               "success"
             );
             window.location.href =
-              kind === "prestataire" ? "espace-prestataire.html" : "compte.html";
+              kind === "prestataire" ? "espace-prestataire" : "compte";
           })
           .catch(function () {
             setFormBusy(form, false);
@@ -1272,7 +1273,7 @@
   }
 
   function focusRequestedSignup() {
-    if (pageName() !== "inscription.html") {
+    if (pageName() !== "inscription") {
       return;
     }
     var type = params.get("type");
@@ -1346,8 +1347,8 @@
           window.location.href =
             next ||
             (result.user.role === "prestataire"
-              ? "espace-prestataire.html"
-              : "compte.html");
+              ? "espace-prestataire"
+              : "compte");
         })
         .catch(function () {
           setFormBusy(form, false);
@@ -1395,14 +1396,14 @@
       facts.appendChild(wrap);
     }
     if (context === "client") {
-      fact("Prestataire", booking.providerName, "prestataire.html?id=" + encodeURIComponent(booking.providerId));
+      fact("Prestataire", booking.providerName, "prestataire?id=" + encodeURIComponent(booking.providerId));
     } else {
       fact("Client", booking.clientName);
       fact("E-mail de contact", booking.clientEmail);
       if (booking.contactPhone) {
         fact("Téléphone", booking.contactPhone);
       }
-      fact("Service", booking.serviceTitle, "prestataire.html?id=" + encodeURIComponent(booking.providerId));
+      fact("Service", booking.serviceTitle, "prestataire?id=" + encodeURIComponent(booking.providerId));
     }
     fact("Date de l’événement", S.formatDate(booking.eventDate));
     fact("Lieu", booking.eventCity + ", " + booking.eventGovernorate);
@@ -1436,7 +1437,7 @@
         actions.appendChild(cancel);
       }
       actions.appendChild(
-        link("text-link", "prestataire.html?id=" + encodeURIComponent(booking.providerId), "Voir le profil du prestataire")
+        link("text-link", "prestataire?id=" + encodeURIComponent(booking.providerId), "Voir le profil du prestataire")
       );
     } else if (booking.status === "pending") {
       var responseWrap = el("div", "response-field");
@@ -1528,7 +1529,7 @@
         emptyPanel(
           "Aucune demande de réservation",
           "Explorez les services publiés puis envoyez une demande à un prestataire de démonstration.",
-          "prestataires.html",
+          "prestataires",
           "Découvrir les prestataires"
         )
       );
@@ -1684,7 +1685,7 @@
           emptyPanel(
             "Aucun favori",
             "Ouvrez un profil prestataire de démonstration et utilisez le bouton « Ajouter aux favoris ».",
-            "prestataires.html",
+            "prestataires",
             "Parcourir les profils"
           )
         );
@@ -1710,7 +1711,7 @@
           item.appendChild(image);
           var content = el("div", "favorite-item__content");
           content.appendChild(
-            link("favorite-item__title", "prestataire.html?id=" + encodeURIComponent(provider.id), provider.businessName)
+            link("favorite-item__title", "prestataire?id=" + encodeURIComponent(provider.id), provider.businessName)
           );
           content.appendChild(el("span", null, provider.city + ", " + provider.governorate));
           item.appendChild(content);
@@ -1764,7 +1765,7 @@
           emptyPanel(
             "Aucune demande pour ce statut",
             "Choisissez un autre filtre ou consultez toutes les demandes.",
-            "mes-reservations.html",
+            "mes-reservations",
             "Voir toutes les demandes"
           )
         );
@@ -1795,7 +1796,7 @@
         emptyPanel(
           "Aucune demande reçue",
           "Les demandes envoyées par les clients de démonstration apparaîtront ici. Vous pourrez les accepter ou les refuser.",
-          "mes-services.html",
+          "mes-services",
           "Gérer mes services"
         )
       );
@@ -1875,7 +1876,7 @@
           emptyPanel(
             "Profil professionnel introuvable",
             "Ce compte de démonstration n’a pas de profil prestataire associé. Réinitialisez la démonstration ou créez un nouveau compte prestataire.",
-            "inscription.html?type=prestataire",
+            "inscription?type=prestataire",
             "Créer un compte prestataire"
           )
         );
@@ -1929,7 +1930,7 @@
     var publicLink = dashboard.querySelector("[data-provider-public-link]");
     if (publicLink) {
       if (provider.published && stats.services > 0) {
-        publicLink.href = "prestataire.html?id=" + encodeURIComponent(provider.id);
+        publicLink.href = "prestataire?id=" + encodeURIComponent(provider.id);
         publicLink.hidden = false;
       } else {
         publicLink.hidden = true;
@@ -2004,7 +2005,7 @@
             }
           );
           publicLink.hidden = !(provider.published && currentPublished > 0);
-          publicLink.href = "prestataire.html?id=" + encodeURIComponent(provider.id);
+          publicLink.href = "prestataire?id=" + encodeURIComponent(provider.id);
         }
       });
     }
@@ -2066,7 +2067,7 @@
           emptyPanel(
             "Profil prestataire introuvable",
             "Réinitialisez la démonstration ou créez un nouveau compte prestataire.",
-            "inscription.html?type=prestataire",
+            "inscription?type=prestataire",
             "Créer un compte"
           )
         );
@@ -2086,7 +2087,7 @@
           emptyPanel(
             "Aucun service pour le moment",
             "Créez un premier service, enregistrez-le en brouillon ou publiez-le pour le rendre visible dans le catalogue.",
-            "ajouter-service.html",
+            "ajouter-service",
             "Ajouter un service"
           )
         );
@@ -2130,7 +2131,7 @@
           );
           var actions = el("div", "service-manage-item__actions");
           actions.appendChild(
-            link("btn btn--outline btn--sm", "ajouter-service.html?id=" + encodeURIComponent(service.id), "Modifier")
+            link("btn btn--outline btn--sm", "ajouter-service?id=" + encodeURIComponent(service.id), "Modifier")
           );
           var toggle = el(
             "button",
@@ -2235,7 +2236,7 @@
         emptyPanel(
           "Service introuvable",
           "Ce service n’existe pas, a été supprimé ou appartient à un autre prestataire.",
-          "mes-services.html",
+          "mes-services",
           "Retour à mes services"
         )
       );
@@ -2353,7 +2354,7 @@
               (result.service.status === "published" ? "publié." : "brouillon."),
         "success"
       );
-      window.location.href = "mes-services.html";
+      window.location.href = "mes-services";
     });
   }
 
@@ -2390,7 +2391,7 @@
             value
               ? "Choisissez un autre filtre pour consulter les autres demandes."
               : "Les demandes adressées à votre profil de démonstration apparaîtront ici.",
-            value ? "demandes-recues.html" : "mes-services.html",
+            value ? "demandes-recues" : "mes-services",
             value ? "Voir toutes les demandes" : "Gérer mes services"
           )
         );
@@ -2439,7 +2440,7 @@
           emptyPanel(
             "Service indisponible",
             "Ce service n’est pas publié ou n’existe plus. Choisissez une autre offre dans le catalogue de démonstration.",
-            "prestataires.html",
+            "prestataires",
             "Voir les services disponibles"
           )
         );
@@ -2629,6 +2630,45 @@
     main.insertBefore(wrap, main.firstChild);
   }
 
+  function initFeaturedServices() {
+    var grid = document.querySelector("[data-featured-services]");
+    if (!grid) {
+      return;
+    }
+    var desiredCategories = [
+      "salles-de-mariage",
+      "traiteurs",
+      "photographes",
+      "decoration",
+      "musique-dj",
+      "robes-de-mariee"
+    ];
+    var services = S.publicServices();
+    var picked = [];
+    desiredCategories.forEach(function (slug) {
+      var match = services.find(function (service) {
+        return service.category === slug && S.getProviderById(service.providerId);
+      });
+      if (match) {
+        picked.push({ service: match, provider: S.getProviderById(match.providerId) });
+      }
+    });
+    if (!picked.length) {
+      picked = services
+        .slice(0, 6)
+        .map(function (service) {
+          return { service: service, provider: S.getProviderById(service.providerId) };
+        })
+        .filter(function (entry) {
+          return Boolean(entry.provider);
+        });
+    }
+    grid.textContent = "";
+    picked.forEach(function (entry) {
+      grid.appendChild(createServiceCard(entry));
+    });
+  }
+
   function init() {
     if (!S.storageAvailable) {
       showStorageError();
@@ -2637,6 +2677,7 @@
     currentUser = S.getSessionUser();
     setupFlash();
     setupAccountNav();
+    initFeaturedServices();
     initCatalog();
     initProfile();
     initSignup();

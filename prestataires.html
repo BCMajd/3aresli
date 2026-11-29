@@ -3,11 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prestataires de mariage en Tunisie — 3aresli</title>
-  <meta name="description" content="Parcourez les services de démonstration de prestataires de mariage en Tunisie et testez les filtres par catégorie, ville, budget et disponibilité.">
+  <title>Catalogue des prestataires de mariage en Tunisie — 3aresli</title>
+  <meta name="description" content="Parcourez et filtrez tous les prestataires de mariage en Tunisie sur 3aresli par catégorie, gouvernorat, budget en dinars tunisiens et disponibilité.">
+  <link rel="canonical" href="https://3aresli.vercel.app/prestataires">
   <meta name="theme-color" content="#4A1F2E">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_TN">
+  <meta property="og:site_name" content="3aresli">
+  <meta property="og:title" content="Catalogue des prestataires de mariage en Tunisie — 3aresli">
+  <meta property="og:description" content="Filtrez les prestataires de mariage en Tunisie par métier, ville, budget et disponibilité.">
+  <meta property="og:url" content="https://3aresli.vercel.app/prestataires">
+  <meta property="og:image" content="https://3aresli.vercel.app/images/og-3aresli.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Prestataires de mariage en Tunisie — 3aresli">
+  <meta name="twitter:description" content="Comparez les services de mariage partout en Tunisie.">
+  <meta name="twitter:image" content="https://3aresli.vercel.app/images/og-3aresli.jpg">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://3aresli.vercel.app/" },
+      { "@type": "ListItem", "position": 2, "name": "Prestataires", "item": "https://3aresli.vercel.app/prestataires" }
+    ]
+  }
+  </script>
   <script src="data.js" defer></script>
   <script src="store.js" defer></script>
   <script src="app.js" defer></script>
@@ -19,7 +45,7 @@
 
   <header class="site-header" data-header>
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="3aresli — Accueil">
+      <a class="brand" href="./" aria-label="3aresli — Accueil">
         <img src="images/logo.svg" alt="3aresli" width="142" height="37">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
@@ -28,15 +54,16 @@
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Navigation principale" data-nav>
         <ul class="nav-list">
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="categories.html">Catégories</a></li>
-          <li><a href="prestataires.html" aria-current="page">Prestataires</a></li>
-          <li><a href="a-propos.html">À propos</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="./">Accueil</a></li>
+          <li><a href="categories">Catégories</a></li>
+          <li><a href="prestataires" aria-current="page">Prestataires</a></li>
+          <li><a href="organiser-mariage">Guide mariage</a></li>
+          <li><a href="destinations-mariage">Destinations</a></li>
+          <li><a href="contact">Contact</a></li>
         </ul>
         <div class="nav-actions">
-          <a class="btn btn--ghost btn--sm" href="connexion.html">Connexion</a>
-          <a class="btn btn--primary btn--sm" href="inscription.html">Inscription</a>
+          <a class="btn btn--ghost btn--sm" href="connexion">Connexion</a>
+          <a class="btn btn--primary btn--sm" href="inscription">Inscription</a>
         </div>
       </nav>
     </div>
@@ -48,13 +75,13 @@
         <div class="page-hero__inner">
           <nav class="breadcrumb" aria-label="Fil d’Ariane">
             <ol>
-              <li><a href="index.html">Accueil</a></li>
+              <li><a href="./">Accueil</a></li>
               <li aria-current="page">Prestataires</li>
             </ol>
           </nav>
           <p class="eyebrow">Catalogue</p>
           <h1>Prestataires de mariage en Tunisie</h1>
-          <p>Parcourez les services de démonstration par catégorie, ville, budget ou disponibilité indicative. Les profils et les tarifs sont fictifs et clairement identifiés.</p>
+          <p>Affinez votre recherche par mot-clé, catégorie de service, gouvernorat, budget indicatif et disponibilité. Ouvrez chaque profil pour découvrir les formules détaillées.</p>
         </div>
       </div>
     </div>
@@ -62,11 +89,11 @@
     <section class="section" aria-labelledby="resultats-titre">
       <div class="container">
         <h2 id="resultats-titre" class="visually-hidden">Filtrer et consulter les prestataires</h2>
-        <form class="filter-panel catalog-filter-panel" data-catalog-filters aria-label="Filtrer et rechercher les services de démonstration">
+        <form class="filter-panel catalog-filter-panel" data-catalog-filters aria-label="Filtrer et rechercher les prestataires">
           <div class="filter-form">
             <div class="field search-field">
-              <label for="filtre-q">Recherche</label>
-              <input id="filtre-q" name="q" type="search" placeholder="Titre, description, ville…" autocomplete="off">
+              <label for="filtre-q">Recherche par mot-clé</label>
+              <input id="filtre-q" name="q" type="search" placeholder="Nom du prestataire, service, ville…" autocomplete="off">
             </div>
             <div class="field">
               <label for="filtre-categorie">Catégorie</label>
@@ -139,24 +166,23 @@
           <div class="filter-foot">
             <p class="filter-note">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5M12 8h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-              Filtres appliqués aux services de démonstration. Les tarifs et disponibilités ne sont jamais inventés.
+              Les tarifs et disponibilités sont affichés uniquement lorsqu’ils ont été renseignés par le prestataire.
             </p>
             <button class="filter-reset" type="button" data-reset-filters>Réinitialiser les filtres</button>
           </div>
         </form>
         <div class="results-bar">
-          <p class="results-count" aria-live="polite" data-catalog-count>Chargement des services de démonstration…</p>
-          <p>Tarifs et disponibilités affichés uniquement lorsqu’ils sont renseignés.</p>
+          <p class="results-count" aria-live="polite" data-catalog-count>Chargement des prestataires…</p>
+          <p>Comparez les prestations et envoyez votre demande en toute transparence.</p>
         </div>
         <div class="provider-grid" data-catalog-grid role="region" aria-label="Services disponibles">
-          <noscript><p>Activez JavaScript pour afficher le catalogue de démonstration.</p></noscript>
+          <noscript><p>Activez JavaScript pour filtrer et afficher dynamiquement les prestataires, ou parcourez nos <a href="categories">12 catégories</a>.</p></noscript>
         </div>
         <div class="empty-state" data-catalog-empty hidden>
           <h3>Aucun service ne correspond à ces filtres</h3>
-          <p>Élargissez la recherche ou réinitialisez les filtres. De nouvelles offres de démonstration peuvent aussi être publiées par un compte prestataire.</p>
+          <p>Élargissez votre recherche ou réinitialisez les filtres pour consulter toutes les offres disponibles.</p>
           <button class="btn btn--outline" type="button" data-catalog-empty-reset>Réinitialiser les filtres</button>
         </div>
-        <p class="small-note">Chaque carte renvoie à un profil de démonstration. Une demande de réservation doit être acceptée par le prestataire ; elle n’est jamais confirmée automatiquement.</p>
       </div>
     </section>
 
@@ -166,10 +192,11 @@
           <div>
             <p class="eyebrow eyebrow--light">Professionnels du mariage</p>
             <h2 id="cta-prestataire">Vous proposez un service de mariage ? Rejoignez 3aresli</h2>
-            <p>Créez un compte prestataire pour gérer votre profil et vos offres dans la démonstration locale.</p>
+            <p>Créez votre profil prestataire, publiez vos prestations et recevez des demandes structurées par date et gouvernorat.</p>
           </div>
           <div class="cta-actions">
-            <a class="btn btn--gold btn--lg" href="inscription.html?type=prestataire">Devenir prestataire</a>
+            <a class="btn btn--ghost-light btn--lg" href="devenir-prestataire">Découvrir l’espace pro</a>
+            <a class="btn btn--gold btn--lg" href="inscription?type=prestataire">Devenir prestataire</a>
           </div>
         </div>
       </div>
@@ -186,18 +213,19 @@
       <div class="footer-col">
         <h2>Découvrir</h2>
         <ul>
-          <li><a href="categories.html">Catégories</a></li>
-          <li><a href="prestataires.html">Prestataires</a></li>
-          <li><a href="a-propos.html">À propos</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="categories">Catégories</a></li>
+          <li><a href="prestataires">Prestataires</a></li>
+          <li><a href="organiser-mariage">Guide mariage</a></li>
+          <li><a href="destinations-mariage">Destinations</a></li>
+          <li><a href="a-propos">À propos</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h2>Votre compte</h2>
         <ul data-account-footer>
-          <li><a href="inscription.html">Créer un compte</a></li>
-          <li><a href="connexion.html">Se connecter</a></li>
-          <li><a href="inscription.html?type=prestataire">Devenir prestataire</a></li>
+          <li><a href="inscription">Créer un compte</a></li>
+          <li><a href="connexion">Se connecter</a></li>
+          <li><a href="devenir-prestataire">Devenir prestataire</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -205,7 +233,7 @@
         <ul>
           <li><a href="mailto:contact@3aresli.tn" data-content="contactEmail" data-content-href="mailto">contact@3aresli.tn</a></li>
           <li data-content="contactCity">Tunis, Tunisie</li>
-          <li><a href="contact.html">Formulaire de contact</a></li>
+          <li><a href="contact">Formulaire de contact</a></li>
         </ul>
       </div>
     </div>

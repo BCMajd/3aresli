@@ -1,13 +1,51 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Voitures de mariage — Prestataires de mariage en Tunisie — 3aresli</title>
-  <meta name="description" content="Découvrez la catégorie Voitures de mariage sur 3aresli : véhicules et cortège en Tunisie, filtres par ville et budget. Les offres affichées sont des exemples de démonstration.">
+  <title>Location de voitures de mariage en Tunisie — Cortège — 3aresli</title>
+  <meta name="description" content="Louez une voiture de mariage avec chauffeur en Tunisie sur 3aresli : berlines de prestige, modèles vintage et véhicules décorés pour votre cortège.">
+  <link rel="canonical" href="https://3aresli.vercel.app/voitures-mariage">
   <meta name="theme-color" content="#4A1F2E">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_TN">
+  <meta property="og:site_name" content="3aresli">
+  <meta property="og:title" content="Location de voitures de mariage en Tunisie — Cortège — 3aresli">
+  <meta property="og:description" content="Louez une voiture de mariage avec chauffeur en Tunisie sur 3aresli : berlines de prestige, modèles vintage et véhicules décorés pour votre cortège.">
+  <meta property="og:url" content="https://3aresli.vercel.app/voitures-mariage">
+  <meta property="og:image" content="https://3aresli.vercel.app/images/cat-voitures-de-mariage.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Location de voitures de mariage en Tunisie — Cortège — 3aresli">
+  <meta name="twitter:description" content="Louez une voiture de mariage avec chauffeur en Tunisie sur 3aresli : berlines de prestige, modèles vintage et véhicules décorés pour votre cortège.">
+  <meta name="twitter:image" content="https://3aresli.vercel.app/images/cat-voitures-de-mariage.jpg">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://3aresli.vercel.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Catégories", "item": "https://3aresli.vercel.app/categories" },
+          { "@type": "ListItem", "position": 3, "name": "Voitures de mariage", "item": "https://3aresli.vercel.app/voitures-mariage" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "La location inclut-elle toujours un chauffeur ?", "acceptedAnswer": { "@type": "Answer", "text": "Pour les véhicules de prestige et de collection en Tunisie, la prestation s’effectue quasi systématiquement avec chauffeur en tenue soignée afin de garantir ponctualité et sérénité." } },
+          { "@type": "Question", "name": "Que se passe-t-il si la cérémonie prend du retard ?", "acceptedAnswer": { "@type": "Answer", "text": "Renseignez-vous dès la réservation sur la souplesse horaire et le tarif applicable en cas de dépassement." } }
+        ]
+      }
+    ]
+  }
+  </script>
   <script src="data.js" defer></script>
   <script src="store.js" defer></script>
   <script src="app.js" defer></script>
@@ -19,7 +57,7 @@
 
   <header class="site-header" data-header>
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="3aresli — Accueil">
+      <a class="brand" href="./" aria-label="3aresli — Accueil">
         <img src="images/logo.svg" alt="3aresli" width="142" height="37">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
@@ -28,41 +66,45 @@
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Navigation principale" data-nav>
         <ul class="nav-list">
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="categories.html" aria-current="page">Catégories</a></li>
-          <li><a href="prestataires.html">Prestataires</a></li>
-          <li><a href="a-propos.html">À propos</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="./">Accueil</a></li>
+          <li><a href="categories" aria-current="page">Catégories</a></li>
+          <li><a href="prestataires">Prestataires</a></li>
+          <li><a href="organiser-mariage">Guide mariage</a></li>
+          <li><a href="destinations-mariage">Destinations</a></li>
+          <li><a href="contact">Contact</a></li>
         </ul>
         <div class="nav-actions">
-          <a class="btn btn--ghost btn--sm" href="connexion.html">Connexion</a>
-          <a class="btn btn--primary btn--sm" href="inscription.html">Inscription</a>
+          <a class="btn btn--ghost btn--sm" href="connexion">Connexion</a>
+          <a class="btn btn--primary btn--sm" href="inscription">Inscription</a>
         </div>
       </nav>
     </div>
   </header>
 
   <main id="contenu">
-    <div class="page-hero">
+    <div class="page-hero page-hero--with-media">
       <div class="container">
         <div class="page-hero__inner">
           <nav class="breadcrumb" aria-label="Fil d’Ariane">
             <ol>
-              <li><a href="index.html">Accueil</a></li>
-              <li><a href="categories.html">Catégories</a></li>
+              <li><a href="./">Accueil</a></li>
+              <li><a href="categories">Catégories</a></li>
               <li aria-current="page">Voitures de mariage</li>
             </ol>
           </nav>
           <p class="eyebrow">Catégorie de services</p>
-          <h1>Voitures de mariage en Tunisie</h1>
-          <p>Découvrez des véhicules décorés pour les déplacements du mariage. Le modèle, la durée, les trajets et les options sont renseignés par le prestataire lorsqu’ils sont disponibles.</p>
+          <h1>Voitures de mariage et cortèges en Tunisie</h1>
+          <p>Arrivez avec élégance à la mairie et sur votre lieu de réception à bord d’une berline de prestige ou d’une voiture de collection préparée pour l’occasion.</p>
           <ul class="category-intro-list" aria-label="Types de prestations de cette catégorie">
-            <li>Voiture décorée</li>
-            <li>Cortège</li>
-            <li>Transport</li>
-            <li>Cérémonie</li>
-            <li>Photo</li>
+            <li>Avec chauffeur</li>
+            <li>Berline prestige</li>
+            <li>Voiture vintage</li>
+            <li>Décoration florale</li>
+            <li>Trajets sur mesure</li>
           </ul>
+        </div>
+        <div class="page-hero__media">
+          <img src="images/cat-voitures-de-mariage.jpg" alt="Voiture de mariage blanche classique décorée de tulle pour le cortège" width="800" height="600" fetchpriority="high" decoding="async">
         </div>
       </div>
     </div>
@@ -125,54 +167,115 @@
           <div class="filter-foot">
             <p class="filter-note">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5M12 8h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-              Filtres appliqués aux services de démonstration. Les tarifs et disponibilités ne sont jamais inventés.
+              Les tarifs et disponibilités affichés proviennent directement des fiches prestataires.
             </p>
             <button class="filter-reset" type="button" data-reset-filters>Réinitialiser les filtres</button>
           </div>
         </form>
         <div class="results-bar">
-          <p class="results-count" aria-live="polite" data-catalog-count>Chargement des services de démonstration…</p>
-          <p>Tarifs et disponibilités affichés uniquement lorsqu’ils sont renseignés.</p>
+          <p class="results-count" aria-live="polite" data-catalog-count>Chargement des offres…</p>
+          <p>Comparez les prestations et envoyez votre demande directement.</p>
         </div>
         <div class="provider-grid" data-catalog-grid data-category-fixed="voitures-de-mariage" role="region" aria-label="Services de la catégorie Voitures de mariage">
-          <noscript><p>Activez JavaScript pour afficher les services de démonstration de cette catégorie.</p></noscript>
+          <noscript><p>Activez JavaScript pour afficher et filtrer la liste complète de cette catégorie.</p></noscript>
         </div>
         <div class="empty-state" data-catalog-empty hidden>
           <h3>Aucun service ne correspond à ces filtres</h3>
-          <p>Élargissez la recherche ou réinitialisez les filtres. De nouvelles offres de démonstration peuvent aussi être publiées par un compte prestataire.</p>
+          <p>Élargissez la recherche ou réinitialisez les filtres pour découvrir toutes les offres disponibles.</p>
           <button class="btn btn--outline" type="button" data-catalog-empty-reset>Réinitialiser les filtres</button>
         </div>
-        <p class="small-note">Les fiches, les tarifs et les avis affichés sont des exemples de démonstration, clairement identifiés.</p>
+      </div>
+    </section>
+
+    <section class="section section--surface" aria-labelledby="guide-categorie-titre">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Votre arrivée</p>
+          <h2 id="guide-categorie-titre">Organiser le transport des mariés le jour J</h2>
+          <p>Entre les trajets du salon de coiffure, de la séance photo et de l’entrée à la salle, une voiture ponctuelle et confortable assure une transition paisible.</p>
+        </div>
+        <div class="category-editorial">
+          <article class="editorial-card">
+            <h3>Modèles et confort à bord</h3>
+            <p>Choisissez un véhicule adapté au volume de votre robe de mariée et à la saison.</p>
+            <ul>
+              <li>Berlines modernes climatisées pour les longues distances en été</li>
+              <li>Voitures rétro de collection pour des photos au charme intemporel</li>
+              <li>Habitacle spacieux à l’arrière pour préserver traîne et voile</li>
+            </ul>
+          </article>
+          <article class="editorial-card">
+            <h3>Chauffeur et itinéraire</h3>
+            <p>Optez idéalement pour un service avec chauffeur expérimenté habitué aux horaires de mariage.</p>
+            <ul>
+              <li>Définissez les adresses et horaires exacts de prise en charge</li>
+              <li>Prévoyez une marge face au trafic en fin d’après-midi à Tunis</li>
+              <li>Vérifiez le nombre d’heures et le kilométrage inclus</li>
+            </ul>
+          </article>
+          <article class="editorial-card">
+            <h3>Décoration du véhicule</h3>
+            <p>Rubans de satin, tulle ou composition florale de capot complètent l’esthétique du cortège.</p>
+            <ul>
+              <li>Confirmez si le décor floral est posé par le loueur ou votre fleuriste</li>
+              <li>Utilisez des fixations sans trace pour protéger la carrosserie</li>
+              <li>Envisagez des navettes pour vos invités venant d’autres villes</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-categorie-titre">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <p class="eyebrow">Questions fréquentes</p>
+          <h2 id="faq-categorie-titre">Conseils pratiques — Voitures de mariage</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>La location inclut-elle toujours un chauffeur ?</summary>
+            <div class="faq-item__body">
+              <p>Pour les véhicules de prestige et de collection en Tunisie, la prestation s’effectue quasi systématiquement avec chauffeur en tenue soignée afin de garantir ponctualité et sérénité.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Que se passe-t-il si la cérémonie prend du retard ?</summary>
+            <div class="faq-item__body">
+              <p>Renseignez-vous dès la réservation sur la souplesse horaire et le tarif applicable en cas de dépassement.</p>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
 
     <section class="section section--surface" aria-labelledby="decouvrez-aussi">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Découvrez aussi</p>
-          <h2 id="decouvrez-aussi">D’autres services pour votre mariage</h2>
-          <p>Complétez votre recherche avec d’autres catégories de prestataires en Tunisie.</p>
+          <p class="eyebrow">Complétez votre organisation</p>
+          <h2 id="decouvrez-aussi">Autres catégories complémentaires</h2>
+          <p>Associez vos prestataires pour une coordination harmonieuse de votre mariage en Tunisie.</p>
         </div>
         <div class="related-grid">
-          <a class="related-card" href="salles-mariage.html">
-            <img src="images/illustration-salles-de-mariage.svg" alt="" width="800" height="600" loading="lazy">
+          <a class="related-card" href="robes-mariee">
+            <img src="images/cat-robes-de-mariee.jpg" alt="Robes de mariée" width="800" height="600" loading="lazy" decoding="async">
             <div>
-              <strong>Salles de mariage</strong>
-              <span>Lieux de réception, capacité d’accueil et cadre de la fête.</span>
+              <strong>Robes de mariée</strong>
+              <span>Pensez au volume de la robe à bord.</span>
             </div>
           </a>
-          <a class="related-card" href="photographes.html">
-            <img src="images/illustration-photographes.svg" alt="" width="800" height="600" loading="lazy">
+          <a class="related-card" href="photographes">
+            <img src="images/cat-photographes.jpg" alt="Photographes" width="800" height="600" loading="lazy" decoding="async">
             <div>
               <strong>Photographes</strong>
-              <span>Reportage photo de votre journée.</span>
+              <span>De superbes clichés lors de l’arrivée du cortège.</span>
             </div>
           </a>
-          <a class="related-card" href="decoration.html">
-            <img src="images/illustration-decoration.svg" alt="" width="800" height="600" loading="lazy">
+          <a class="related-card" href="decoration">
+            <img src="images/cat-decoration.jpg" alt="Décoration" width="800" height="600" loading="lazy" decoding="async">
             <div>
               <strong>Décoration</strong>
-              <span>Fleurs, arches et mise en scène des espaces.</span>
+              <span>Composition florale assortie pour le véhicule.</span>
             </div>
           </a>
         </div>
@@ -184,11 +287,12 @@
         <div class="cta-panel">
           <div>
             <p class="eyebrow eyebrow--light">Professionnels du mariage</p>
-            <h2 id="cta-prestataire">Vous proposez ce service ? Rejoignez 3aresli</h2>
-            <p>Créez un compte prestataire de démonstration, présentez votre activité et publiez vos offres. Les demandes reçues restent dans ce navigateur et ne sont jamais transmises à un professionnel réel.</p>
+            <h2 id="cta-prestataire">Vous exercez dans la catégorie Voitures de mariage ?</h2>
+            <p>Créez votre profil prestataire sur 3aresli, présentez vos prestations avec photos et tarifs, et recevez des demandes ciblées.</p>
           </div>
           <div class="cta-actions">
-            <a class="btn btn--gold btn--lg" href="inscription.html?type=prestataire">Créer un compte prestataire</a>
+            <a class="btn btn--ghost-light btn--lg" href="devenir-prestataire">Découvrir l’espace pro</a>
+            <a class="btn btn--gold btn--lg" href="inscription?type=prestataire">Créer un compte prestataire</a>
           </div>
         </div>
       </div>
@@ -205,18 +309,19 @@
       <div class="footer-col">
         <h2>Découvrir</h2>
         <ul>
-          <li><a href="categories.html">Catégories</a></li>
-          <li><a href="prestataires.html">Prestataires</a></li>
-          <li><a href="a-propos.html">À propos</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="categories">Catégories</a></li>
+          <li><a href="prestataires">Prestataires</a></li>
+          <li><a href="organiser-mariage">Guide mariage</a></li>
+          <li><a href="destinations-mariage">Destinations</a></li>
+          <li><a href="a-propos">À propos</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h2>Votre compte</h2>
         <ul data-account-footer>
-          <li><a href="inscription.html">Créer un compte</a></li>
-          <li><a href="connexion.html">Se connecter</a></li>
-          <li><a href="inscription.html?type=prestataire">Devenir prestataire</a></li>
+          <li><a href="inscription">Créer un compte</a></li>
+          <li><a href="connexion">Se connecter</a></li>
+          <li><a href="devenir-prestataire">Devenir prestataire</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -224,7 +329,7 @@
         <ul>
           <li><a href="mailto:contact@3aresli.tn" data-content="contactEmail" data-content-href="mailto">contact@3aresli.tn</a></li>
           <li data-content="contactCity">Tunis, Tunisie</li>
-          <li><a href="contact.html">Formulaire de contact</a></li>
+          <li><a href="contact">Formulaire de contact</a></li>
         </ul>
       </div>
     </div>
