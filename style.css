@@ -4508,7 +4508,7 @@ fieldset.field .check-field + .check-field {
   line-height: 1.25;
 }
 
-.trust-item span {
+.trust-item div span {
   display: block;
   color: var(--muted);
   font-size: 0.8rem;
