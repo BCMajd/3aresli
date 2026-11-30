@@ -1,0 +1,5 @@
+# Fichiers utilitaires locaux : jamais déployés sur Vercel
+*.py
+_photo_candidates/
+*.md
+.env*

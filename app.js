@@ -485,8 +485,12 @@
 
     var media = el("div", "provider-card__media");
     var image = document.createElement("img");
-    image.src = service.image || D.CATEGORY_BY_SLUG[service.category].image;
+    image.src =
+      provider.coverImage ||
+      service.image ||
+      D.CATEGORY_BY_SLUG[service.category].image;
     image.alt = service.title + " — " + S.categoryName(service.category) + " à " + service.city;
+    image.title = service.title + " — " + provider.businessName;
     image.width = 800;
     image.height = 600;
     image.loading = "lazy";
@@ -498,6 +502,7 @@
       S.categoryName(service.category)
     );
     media.appendChild(tag);
+    media.appendChild(el("span", "demo-tag", "Exemple de démonstration"));
     card.appendChild(media);
 
     var body = el("div", "provider-card__body");
@@ -596,6 +601,10 @@
       });
     }
 
+    function governorateName(value) {
+      return D.GOVERNORATE_BY_SLUG[value] || value;
+    }
+
     if (form) {
       if (selectHasValue(categorySelect, params.get("categorie"))) {
         categorySelect.value = params.get("categorie");
@@ -617,7 +626,8 @@
     function apply(updateUrl) {
       var query = searchInput ? searchInput.value.trim().toLowerCase() : "";
       var category = categorySelect ? categorySelect.value : "";
-      var city = citySelect ? citySelect.value : "";
+      var cityValue = citySelect ? citySelect.value : "";
+      var city = governorateName(cityValue);
       var budget = budgetSelect ? budgetSelect.value : "";
       var availability = availabilitySelect ? availabilitySelect.value : "";
       var visible = 0;
@@ -663,8 +673,8 @@
         if (category) {
           next.set("categorie", category);
         }
-        if (city) {
-          next.set("ville", city);
+        if (cityValue) {
+          next.set("ville", cityValue);
         }
         if (budget) {
           next.set("budget", budget);
@@ -758,6 +768,24 @@
     }
 
     document.title = provider.businessName + " — 3aresli";
+    var canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.setAttribute(
+        "href",
+        "https://3aresli.vercel.app/prestataire?id=" + encodeURIComponent(provider.id)
+      );
+    }
+    var ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) {
+      ogTitle.setAttribute("content", provider.businessName + " — 3aresli");
+    }
+    var ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) {
+      ogUrl.setAttribute(
+        "content",
+        "https://3aresli.vercel.app/prestataire?id=" + encodeURIComponent(provider.id)
+      );
+    }
     var metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
       metaDescription.setAttribute(
@@ -837,8 +865,18 @@
     var aside = el("aside", "detail-aside");
     aside.setAttribute("aria-label", "Demande de réservation");
 
-    /* Galerie construite à partir des illustrations des services publiés. */
+    /* Galerie construite à partir des visuels du profil et des services publiés. */
     var galleryImages = [];
+    if (Array.isArray(provider.gallery)) {
+      provider.gallery.forEach(function (image) {
+        if (image && galleryImages.indexOf(image) === -1) {
+          galleryImages.push(image);
+        }
+      });
+    }
+    if (provider.coverImage && galleryImages.indexOf(provider.coverImage) === -1) {
+      galleryImages.unshift(provider.coverImage);
+    }
     services.forEach(function (service) {
       var image = service.image || D.CATEGORY_BY_SLUG[service.category].image;
       if (galleryImages.indexOf(image) === -1) {
@@ -854,8 +892,9 @@
     var gallery = el("div", "detail-gallery");
     var galleryMain = el("div", "gallery-main");
     var mainImage = document.createElement("img");
-    mainImage.src = galleryImages[0];
+    mainImage.src = provider.coverImage || galleryImages[0];
     mainImage.alt = provider.businessName + " — " + provider.city;
+    mainImage.title = provider.businessName + " — " + S.categoryName(services[0] ? services[0].category : "autres-services");
     mainImage.width = 800;
     mainImage.height = 600;
     mainImage.decoding = "async";
@@ -865,14 +904,15 @@
 
     if (galleryImages.length > 1) {
       var thumbs = el("div", "gallery-thumbs");
-      galleryImages.forEach(function (source, index) {
+      galleryImages.slice(1).forEach(function (source, index) {
         var button = el("button", "gallery-thumb");
         button.type = "button";
-        button.setAttribute("aria-pressed", index === 0 ? "true" : "false");
-        button.setAttribute("aria-label", "Afficher la photo " + (index + 1));
+        button.setAttribute("aria-pressed", "false");
+        button.setAttribute("aria-label", "Afficher la photo " + (index + 2));
         var image = document.createElement("img");
         image.src = source;
         image.alt = "";
+        image.title = provider.businessName + " — photo " + (index + 2);
         image.width = 800;
         image.height = 600;
         image.loading = "lazy";
@@ -880,7 +920,7 @@
         button.appendChild(image);
         button.addEventListener("click", function () {
           mainImage.src = source;
-          mainImage.alt = provider.businessName + " — photo " + (index + 1);
+          mainImage.alt = provider.businessName + " — photo " + (index + 2);
           Array.prototype.forEach.call(thumbs.children, function (other) {
             other.setAttribute("aria-pressed", String(other === button));
           });

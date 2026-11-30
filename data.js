@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    3aresli — données de démonstration partagées
    Toutes les catégories sont réelles. Les prestataires, services, tarifs et
    disponibilités ci-dessous sont FICTIFS et servent uniquement à illustrer
@@ -185,14 +185,14 @@ window.ThreeAresliData = (function () {
       role: "prestataire",
       label: "Prestataire — salles",
       email: "demo.salles@3aresli.tn",
-      name: "Salle Exemple — Les Jardins de Carthage",
+      name: "Dar El Firdaws — Salle de réception",
       note: "Pour gérer un profil, des services et les demandes reçues."
     },
     {
       role: "prestataire",
       label: "Prestataire — décoration",
       email: "demo.celebrations@3aresli.tn",
-      name: "Atelier Exemple — Célébrations",
+      name: "Atelier Célébrations — Décoration",
       note: "Pour gérer un profil, des services et les demandes reçues."
     }
   ];
@@ -334,168 +334,576 @@ window.ThreeAresliData = (function () {
 
   var DEMO_PROVIDERS = [
     {
-      id: "prov-demo-salle",
+      id: "prov-demo-salles-1",
       userId: "usr-demo-salle",
-      businessName: "Salle Exemple — Les Jardins de Carthage",
-      description: "Fiche de démonstration d’une salle de réception. Cet espace fictif illustre la présentation d’un lieu, de sa capacité et de ses formules.",
+      businessName: "Dar El Firdaws",
+      description: "Salle de réception de 200 places au cœur de Tunis, avec patio andalou, espace cérémonie et piste de danse.",
       governorate: "Tunis",
       city: "Tunis",
       zone: "Grand Tunis",
       phone: "",
+      coverImage: "images/providers/salles-de-mariage-1.jpg",
+      gallery: ["images/providers/salles-de-mariage-1.jpg", "images/providers/salles-de-mariage-2.jpg", "images/providers/salles-de-mariage-3.jpg"],
       published: true,
       demo: true,
       createdAt: "2026-01-06T09:00:00.000Z",
       updatedAt: "2026-01-06T09:00:00.000Z"
     },
     {
-      id: "prov-demo-traiteur",
-      userId: "usr-demo-traiteur",
-      businessName: "Traiteur Exemple — Table & Saveurs",
-      description: "Fiche de démonstration d’un service traiteur. Les menus, les quantités et les prix affichés sont fictifs.",
-      governorate: "Ariana",
-      city: "Ariana",
-      zone: "Ariana et Grand Tunis",
+      id: "prov-demo-salles-2",
+      userId: "usr-demo-salles-2",
+      businessName: "Les Terrasses de Yasmine",
+      description: "Terrasse panoramique face à la baie de Hammamet, salon climatisé et hébergement pour les mariés.",
+      governorate: "Nabeul",
+      city: "Hammamet",
+      zone: "Cap Bon",
       phone: "",
+      coverImage: "images/providers/salles-de-mariage-2.jpg",
+      gallery: ["images/providers/salles-de-mariage-2.jpg", "images/providers/salles-de-mariage-3.jpg", "images/providers/salles-de-mariage-1.jpg"],
       published: true,
       demo: true,
       createdAt: "2026-01-06T09:00:00.000Z",
       updatedAt: "2026-01-06T09:00:00.000Z"
     },
     {
-      id: "prov-demo-musique",
-      userId: "usr-demo-musique",
-      businessName: "Studio Exemple — Nuits de Sousse",
-      description: "Fiche de démonstration d’un service de musique et d’animation. Le matériel et les répertoires décrits sont fictifs.",
+      id: "prov-demo-salles-3",
+      userId: "usr-demo-salles-3",
+      businessName: "Domaine El Bahr",
+      description: "Domaine clos avec jardin, piscine et grande tente pour recevoir jusqu’à 300 invités.",
       governorate: "Sousse",
       city: "Sousse",
-      zone: "Sousse et Sahel",
+      zone: "Sahel",
       phone: "",
+      coverImage: "images/providers/salles-de-mariage-3.jpg",
+      gallery: ["images/providers/salles-de-mariage-3.jpg", "images/providers/salles-de-mariage-1.jpg", "images/providers/salles-de-mariage-2.jpg"],
       published: true,
       demo: true,
       createdAt: "2026-01-06T09:00:00.000Z",
       updatedAt: "2026-01-06T09:00:00.000Z"
     },
     {
-      id: "prov-demo-photo",
-      userId: "usr-demo-studio",
-      businessName: "Studio Exemple — Lumière & Mouvement",
-      description: "Fiche de démonstration d’un studio photo. Les prestations et tarifs sont fictifs ; aucun reportage réel n’est proposé.",
+      id: "prov-demo-traiteurs-1",
+      userId: "usr-demo-traiteur",
+      businessName: "Table & Saveurs",
+      description: "Traiteur de quartier spécialisé dans les menus tunisiens servis à table, avec options végétariennes.",
+      governorate: "Ariana",
+      city: "Ariana",
+      zone: "Grand Tunis",
+      phone: "",
+      coverImage: "images/providers/traiteurs-1.jpg",
+      gallery: ["images/providers/traiteurs-1.jpg", "images/providers/traiteurs-2.jpg", "images/providers/traiteurs-3.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-traiteurs-2",
+      userId: "usr-demo-traiteurs-2",
+      businessName: "Dar Zitouna Traiteur",
+      description: "Cuisine méditerranéenne et buffets pour les réceptions de plus de 150 invités.",
       governorate: "Sfax",
       city: "Sfax",
-      zone: "Sfax et centre de la Tunisie",
+      zone: "Centre",
       phone: "",
+      coverImage: "images/providers/traiteurs-2.jpg",
+      gallery: ["images/providers/traiteurs-2.jpg", "images/providers/traiteurs-3.jpg", "images/providers/traiteurs-1.jpg"],
       published: true,
       demo: true,
       createdAt: "2026-01-06T09:00:00.000Z",
       updatedAt: "2026-01-06T09:00:00.000Z"
     },
     {
-      id: "prov-demo-deco",
-      userId: "usr-demo-celebrations",
-      businessName: "Atelier Exemple — Célébrations",
-      description: "Fiche de démonstration d’un atelier de décoration. Les décors et installations décrits sont fictifs.",
+      id: "prov-demo-traiteurs-3",
+      userId: "usr-demo-traiteurs-3",
+      businessName: "Cuisine de Djerba",
+      description: "Saveurs du Sud, couscous et grillades pour les mariages de Djerba et du continent.",
+      governorate: "Médenine",
+      city: "Houmt Souk",
+      zone: "Djerba",
+      phone: "",
+      coverImage: "images/providers/traiteurs-3.jpg",
+      gallery: ["images/providers/traiteurs-3.jpg", "images/providers/traiteurs-1.jpg", "images/providers/traiteurs-2.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-musique-1",
+      userId: "usr-demo-musique",
+      businessName: "Orchestre Nour",
+      description: "Formation de sept musiciens pour les soirées de mariage, du malouf à la variété.",
+      governorate: "Sousse",
+      city: "Sousse",
+      zone: "Sahel",
+      phone: "",
+      coverImage: "images/providers/musique-dj-1.jpg",
+      gallery: ["images/providers/musique-dj-1.jpg", "images/providers/musique-dj-2.jpg", "images/providers/musique-dj-3.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-musique-2",
+      userId: "usr-demo-musique-2",
+      businessName: "DJ Carthage",
+      description: "DJ et sonorisation pour les réceptions du Grand Tunis, avec éclairage de salle.",
+      governorate: "Tunis",
+      city: "Tunis",
+      zone: "Grand Tunis",
+      phone: "",
+      coverImage: "images/providers/musique-dj-2.jpg",
+      gallery: ["images/providers/musique-dj-2.jpg", "images/providers/musique-dj-3.jpg", "images/providers/musique-dj-1.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-musique-3",
+      userId: "usr-demo-musique-3",
+      businessName: "Troupe El Mezoued",
+      description: "Troupe traditionnelle de mezoued et percussion pour l’entrée des mariés.",
       governorate: "Nabeul",
       city: "Nabeul",
-      zone: "Cap Bon et Grand Tunis",
+      zone: "Cap Bon",
       phone: "",
+      coverImage: "images/providers/musique-dj-3.jpg",
+      gallery: ["images/providers/musique-dj-3.jpg", "images/providers/musique-dj-1.jpg", "images/providers/musique-dj-2.jpg"],
       published: true,
       demo: true,
       createdAt: "2026-01-06T09:00:00.000Z",
       updatedAt: "2026-01-06T09:00:00.000Z"
     },
     {
-      id: "prov-demo-beaute",
-      userId: "usr-demo-beaute",
-      businessName: "Atelier Exemple — Éclat de Tunis",
-      description: "Fiche de démonstration d’un atelier beauté. Les prestations décrites sont fictives.",
-      governorate: "Monastir",
-      city: "Monastir",
-      zone: "Monastir et Sahel",
-      phone: "",
-      published: true,
-      demo: true,
-      createdAt: "2026-01-06T09:00:00.000Z",
-      updatedAt: "2026-01-06T09:00:00.000Z"
-    },
-    {
-      id: "prov-demo-video",
-      userId: "usr-demo-video",
-      businessName: "Studio Exemple — Regard Filmé",
-      description: "Fiche de démonstration d’un service vidéo. Les formats et délais annoncés sont fictifs.",
+      id: "prov-demo-photographes-1",
+      userId: "usr-demo-studio",
+      businessName: "Studio Lumière",
+      description: "Studio photo de mariage à Sfax, spécialisé dans les reportages de cérémonie et de réception.",
       governorate: "Sfax",
       city: "Sfax",
-      zone: "Sfax et centre de la Tunisie",
+      zone: "Centre",
       phone: "",
+      coverImage: "images/providers/photographes-1.jpg",
+      gallery: ["images/providers/photographes-1.jpg", "images/providers/photographes-2.jpg", "images/providers/photographes-3.jpg"],
       published: true,
       demo: true,
       createdAt: "2026-01-06T09:00:00.000Z",
       updatedAt: "2026-01-06T09:00:00.000Z"
     },
     {
-      id: "prov-demo-voitures",
+      id: "prov-demo-photographes-2",
+      userId: "usr-demo-photographes-2",
+      businessName: "Regard de Carthage",
+      description: "Photographe de mariage à Tunis, entre reportage documentaire et portraits posés.",
+      governorate: "Tunis",
+      city: "Tunis",
+      zone: "Grand Tunis",
+      phone: "",
+      coverImage: "images/providers/photographes-2.jpg",
+      gallery: ["images/providers/photographes-2.jpg", "images/providers/photographes-3.jpg", "images/providers/photographes-1.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-photographes-3",
+      userId: "usr-demo-photographes-3",
+      businessName: "Studio Djerba",
+      description: "Reportages photo en extérieur sur les plages et dans les villages de Djerba.",
+      governorate: "Médenine",
+      city: "Houmt Souk",
+      zone: "Djerba",
+      phone: "",
+      coverImage: "images/providers/photographes-3.jpg",
+      gallery: ["images/providers/photographes-3.jpg", "images/providers/photographes-1.jpg", "images/providers/photographes-2.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-decoration-1",
+      userId: "usr-demo-celebrations",
+      businessName: "Atelier Célébrations",
+      description: "Atelier de décoration florale et de scénographie pour les cérémonies et réceptions.",
+      governorate: "Nabeul",
+      city: "Nabeul",
+      zone: "Cap Bon",
+      phone: "",
+      coverImage: "images/providers/decoration-1.jpg",
+      gallery: ["images/providers/decoration-1.jpg", "images/providers/decoration-2.jpg", "images/providers/decoration-3.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-decoration-2",
+      userId: "usr-demo-decoration-2",
+      businessName: "Maison El Warda",
+      description: "Décoratrice spécialisée dans les salles de réception et les tables d’honneur.",
+      governorate: "Tunis",
+      city: "Tunis",
+      zone: "Grand Tunis",
+      phone: "",
+      coverImage: "images/providers/decoration-2.jpg",
+      gallery: ["images/providers/decoration-2.jpg", "images/providers/decoration-3.jpg", "images/providers/decoration-1.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-decoration-3",
+      userId: "usr-demo-decoration-3",
+      businessName: "Studio Sable & Fleurs",
+      description: "Décors bohèmes et naturels pour les mariages en plein air sur la côte du Sahel.",
+      governorate: "Monastir",
+      city: "Monastir",
+      zone: "Sahel",
+      phone: "",
+      coverImage: "images/providers/decoration-3.jpg",
+      gallery: ["images/providers/decoration-3.jpg", "images/providers/decoration-1.jpg", "images/providers/decoration-2.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-beaute-1",
+      userId: "usr-demo-beaute",
+      businessName: "Atelier Éclat",
+      description: "Maquilleuse professionnelle pour les mariées, avec essai et accompagnement jusqu’au soir.",
+      governorate: "Monastir",
+      city: "Monastir",
+      zone: "Sahel",
+      phone: "",
+      coverImage: "images/providers/maquillage-beaute-1.jpg",
+      gallery: ["images/providers/maquillage-beaute-1.jpg", "images/providers/maquillage-beaute-2.jpg", "images/providers/maquillage-beaute-3.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-beaute-2",
+      userId: "usr-demo-beaute-2",
+      businessName: "Beauté by Ines",
+      description: "Studio beauté à Tunis proposant maquillage et coiffure pour les mariés.",
+      governorate: "Tunis",
+      city: "Tunis",
+      zone: "Grand Tunis",
+      phone: "",
+      coverImage: "images/providers/maquillage-beaute-2.jpg",
+      gallery: ["images/providers/maquillage-beaute-2.jpg", "images/providers/maquillage-beaute-3.jpg", "images/providers/maquillage-beaute-1.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-beaute-3",
+      userId: "usr-demo-beaute-3",
+      businessName: "Studio Rose",
+      description: "Soins du visage et maquillage naturel pour un rendu lumineux sur les photos.",
+      governorate: "Sousse",
+      city: "Sousse",
+      zone: "Sahel",
+      phone: "",
+      coverImage: "images/providers/maquillage-beaute-3.jpg",
+      gallery: ["images/providers/maquillage-beaute-3.jpg", "images/providers/maquillage-beaute-1.jpg", "images/providers/maquillage-beaute-2.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-videastes-1",
+      userId: "usr-demo-video",
+      businessName: "Regard Filmé",
+      description: "Vidéaste de mariage à Sfax, spécialisé dans les films de cérémonie et les teasers.",
+      governorate: "Sfax",
+      city: "Sfax",
+      zone: "Centre",
+      phone: "",
+      coverImage: "images/providers/videastes-1.jpg",
+      gallery: ["images/providers/videastes-1.jpg", "images/providers/videastes-2.jpg", "images/providers/videastes-3.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-videastes-2",
+      userId: "usr-demo-videastes-2",
+      businessName: "Ciné Carthage",
+      description: "Équipe de deux vidéastes et pilote de drone pour les mariages du Grand Tunis.",
+      governorate: "Ariana",
+      city: "Ariana",
+      zone: "Grand Tunis",
+      phone: "",
+      coverImage: "images/providers/videastes-2.jpg",
+      gallery: ["images/providers/videastes-2.jpg", "images/providers/videastes-3.jpg", "images/providers/videastes-1.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-videastes-3",
+      userId: "usr-demo-videastes-3",
+      businessName: "Studio Yasmine",
+      description: "Films de mariage et contenus courts pour les réseaux sociaux, à Hammamet et au Cap Bon.",
+      governorate: "Nabeul",
+      city: "Hammamet",
+      zone: "Cap Bon",
+      phone: "",
+      coverImage: "images/providers/videastes-3.jpg",
+      gallery: ["images/providers/videastes-3.jpg", "images/providers/videastes-1.jpg", "images/providers/videastes-2.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-voitures-1",
       userId: "usr-demo-voitures",
-      businessName: "Prestige Exemple — Cortèges de Tunis",
-      description: "Fiche de démonstration d’un service de voitures de mariage. Les modèles et tarifs sont fictifs.",
+      businessName: "Prestige Cortège",
+      description: "Location de berlines de prestige avec chauffeur pour les mariages du Grand Tunis.",
       governorate: "Ben Arous",
       city: "Ben Arous",
       zone: "Grand Tunis",
       phone: "",
+      coverImage: "images/providers/voitures-de-mariage-1.jpg",
+      gallery: ["images/providers/voitures-de-mariage-1.jpg", "images/providers/voitures-de-mariage-2.jpg", "images/providers/voitures-de-mariage-3.jpg"],
       published: true,
       demo: true,
       createdAt: "2026-01-06T09:00:00.000Z",
       updatedAt: "2026-01-06T09:00:00.000Z"
     },
     {
-      id: "prov-demo-patisserie",
-      userId: "usr-demo-patisserie",
-      businessName: "Pâtisserie Exemple — Douceurs de Nabeul",
-      description: "Fiche de démonstration d’une pâtisserie. Les gâteaux et quantités décrits sont fictifs.",
-      governorate: "Nabeul",
-      city: "Nabeul",
-      zone: "Cap Bon et Grand Tunis",
-      phone: "",
-      published: true,
-      demo: true,
-      createdAt: "2026-01-06T09:00:00.000Z",
-      updatedAt: "2026-01-06T09:00:00.000Z"
-    },
-    {
-      id: "prov-demo-robes",
-      userId: "usr-demo-robes",
-      businessName: "Atelier Exemple — Robes de Sfax",
-      description: "Fiche de démonstration d’un atelier de robes. Les collections et conditions sont fictives.",
-      governorate: "Sfax",
-      city: "Sfax",
-      zone: "Sfax et centre de la Tunisie",
-      phone: "",
-      published: true,
-      demo: true,
-      createdAt: "2026-01-06T09:00:00.000Z",
-      updatedAt: "2026-01-06T09:00:00.000Z"
-    },
-    {
-      id: "prov-demo-coiffure",
-      userId: "usr-demo-coiffure",
-      businessName: "Salon Exemple — Coiffure & Chignon",
-      description: "Fiche de démonstration d’un salon de coiffure. Les prestations décrites sont fictives.",
+      id: "prov-demo-voitures-2",
+      userId: "usr-demo-voitures-2",
+      businessName: "Classic Cars Tunis",
+      description: "Voitures de collection et modèles anciens pour un cortège élégant.",
       governorate: "Tunis",
       city: "Tunis",
       zone: "Grand Tunis",
       phone: "",
+      coverImage: "images/providers/voitures-de-mariage-2.jpg",
+      gallery: ["images/providers/voitures-de-mariage-2.jpg", "images/providers/voitures-de-mariage-3.jpg", "images/providers/voitures-de-mariage-1.jpg"],
       published: true,
       demo: true,
       createdAt: "2026-01-06T09:00:00.000Z",
       updatedAt: "2026-01-06T09:00:00.000Z"
     },
     {
-      id: "prov-demo-autres",
+      id: "prov-demo-voitures-3",
+      userId: "usr-demo-voitures-3",
+      businessName: "Limousine Sahel",
+      description: "Limousine et cortège de véhicules pour les mariages de Sousse et du Sahel.",
+      governorate: "Sousse",
+      city: "Sousse",
+      zone: "Sahel",
+      phone: "",
+      coverImage: "images/providers/voitures-de-mariage-3.jpg",
+      gallery: ["images/providers/voitures-de-mariage-3.jpg", "images/providers/voitures-de-mariage-1.jpg", "images/providers/voitures-de-mariage-2.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-patisseries-1",
+      userId: "usr-demo-patisserie",
+      businessName: "Douceurs de Nabeul",
+      description: "Pâtisserie artisanale spécialisée dans les pièces montées et les douceurs tunisiennes.",
+      governorate: "Nabeul",
+      city: "Nabeul",
+      zone: "Cap Bon",
+      phone: "",
+      coverImage: "images/providers/patisseries-gateaux-1.jpg",
+      gallery: ["images/providers/patisseries-gateaux-1.jpg", "images/providers/patisseries-gateaux-2.jpg", "images/providers/patisseries-gateaux-3.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-patisseries-2",
+      userId: "usr-demo-patisseries-2",
+      businessName: "Pâtisserie El Manar",
+      description: "Gâteaux de mariage personnalisés et livraison en salle à Sfax.",
+      governorate: "Sfax",
+      city: "Sfax",
+      zone: "Centre",
+      phone: "",
+      coverImage: "images/providers/patisseries-gateaux-2.jpg",
+      gallery: ["images/providers/patisseries-gateaux-2.jpg", "images/providers/patisseries-gateaux-3.jpg", "images/providers/patisseries-gateaux-1.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-patisseries-3",
+      userId: "usr-demo-patisseries-3",
+      businessName: "Maison du Sucre",
+      description: "Buffets de douceurs et pièces montées pour les grandes réceptions.",
+      governorate: "Tunis",
+      city: "Tunis",
+      zone: "Grand Tunis",
+      phone: "",
+      coverImage: "images/providers/patisseries-gateaux-3.jpg",
+      gallery: ["images/providers/patisseries-gateaux-3.jpg", "images/providers/patisseries-gateaux-1.jpg", "images/providers/patisseries-gateaux-2.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-robes-1",
+      userId: "usr-demo-robes",
+      businessName: "Atelier Sfax",
+      description: "Atelier de robes de mariée sur mesure, avec trois essayages inclus.",
+      governorate: "Sfax",
+      city: "Sfax",
+      zone: "Centre",
+      phone: "",
+      coverImage: "images/providers/robes-de-mariee-1.jpg",
+      gallery: ["images/providers/robes-de-mariee-1.jpg", "images/providers/robes-de-mariee-2.jpg", "images/providers/robes-de-mariee-3.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-robes-2",
+      userId: "usr-demo-robes-2",
+      businessName: "Maison Blanche Tunis",
+      description: "Boutique de robes de mariée en location, collections classiques et modernes.",
+      governorate: "Tunis",
+      city: "Tunis",
+      zone: "Grand Tunis",
+      phone: "",
+      coverImage: "images/providers/robes-de-mariee-2.jpg",
+      gallery: ["images/providers/robes-de-mariee-2.jpg", "images/providers/robes-de-mariee-3.jpg", "images/providers/robes-de-mariee-1.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-robes-3",
+      userId: "usr-demo-robes-3",
+      businessName: "Atelier Yasmine",
+      description: "Robes sirène et voiles brodés pour les mariées du Sahel.",
+      governorate: "Sousse",
+      city: "Sousse",
+      zone: "Sahel",
+      phone: "",
+      coverImage: "images/providers/robes-de-mariee-3.jpg",
+      gallery: ["images/providers/robes-de-mariee-3.jpg", "images/providers/robes-de-mariee-1.jpg", "images/providers/robes-de-mariee-2.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-coiffeurs-1",
+      userId: "usr-demo-coiffure",
+      businessName: "Salon Carthage",
+      description: "Salon de coiffure spécialisé dans les chignons de mariée et les coiffures de cérémonie.",
+      governorate: "Tunis",
+      city: "Tunis",
+      zone: "Grand Tunis",
+      phone: "",
+      coverImage: "images/providers/coiffeurs-1.jpg",
+      gallery: ["images/providers/coiffeurs-1.jpg", "images/providers/coiffeurs-2.jpg", "images/providers/coiffeurs-3.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-coiffeurs-2",
+      userId: "usr-demo-coiffeurs-2",
+      businessName: "Coiffure Élégance",
+      description: "Coiffeuse à domicile pour les mariées de Monastir et du Sahel.",
+      governorate: "Monastir",
+      city: "Monastir",
+      zone: "Sahel",
+      phone: "",
+      coverImage: "images/providers/coiffeurs-2.jpg",
+      gallery: ["images/providers/coiffeurs-2.jpg", "images/providers/coiffeurs-3.jpg", "images/providers/coiffeurs-1.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-coiffeurs-3",
+      userId: "usr-demo-coiffeurs-3",
+      businessName: "Salon Sfax Beauté",
+      description: "Soins capillaires et chignons souples pour les mariées de Sfax.",
+      governorate: "Sfax",
+      city: "Sfax",
+      zone: "Centre",
+      phone: "",
+      coverImage: "images/providers/coiffeurs-3.jpg",
+      gallery: ["images/providers/coiffeurs-3.jpg", "images/providers/coiffeurs-1.jpg", "images/providers/coiffeurs-2.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-autres-1",
       userId: "usr-demo-autres",
-      businessName: "Atelier Exemple — Papeterie & Détails",
-      description: "Fiche de démonstration d’un atelier de papeterie et d’animation. Les prestations sont fictives.",
+      businessName: "Papeterie & Détails",
+      description: "Atelier de papeterie et de calligraphie pour les mariages de Djerba et du Sud.",
       governorate: "Médenine",
       city: "Médenine",
-      zone: "Sud tunisien",
+      zone: "Djerba",
       phone: "",
+      coverImage: "images/providers/autres-services-1.jpg",
+      gallery: ["images/providers/autres-services-1.jpg", "images/providers/autres-services-2.jpg", "images/providers/autres-services-3.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-autres-2",
+      userId: "usr-demo-autres-2",
+      businessName: "Cérémonie El Henna",
+      description: "Organisation de cérémonies de henné traditionnelles avec décor et animation.",
+      governorate: "Tunis",
+      city: "Tunis",
+      zone: "Grand Tunis",
+      phone: "",
+      coverImage: "images/providers/autres-services-2.jpg",
+      gallery: ["images/providers/autres-services-2.jpg", "images/providers/autres-services-3.jpg", "images/providers/autres-services-1.jpg"],
+      published: true,
+      demo: true,
+      createdAt: "2026-01-06T09:00:00.000Z",
+      updatedAt: "2026-01-06T09:00:00.000Z"
+    },
+    {
+      id: "prov-demo-autres-3",
+      userId: "usr-demo-autres-3",
+      businessName: "Atelier Outia",
+      description: "Plateaux d’outia et cadeaux invités préparés à Nabeul.",
+      governorate: "Nabeul",
+      city: "Nabeul",
+      zone: "Cap Bon",
+      phone: "",
+      coverImage: "images/providers/autres-services-3.jpg",
+      gallery: ["images/providers/autres-services-3.jpg", "images/providers/autres-services-1.jpg", "images/providers/autres-services-2.jpg"],
       published: true,
       demo: true,
       createdAt: "2026-01-06T09:00:00.000Z",
@@ -505,42 +913,42 @@ window.ThreeAresliData = (function () {
 
   var DEMO_SERVICES = [
     {
-      id: "svc-demo-salle",
-      providerId: "prov-demo-salle",
+      id: "svc-demo-salles-1",
+      providerId: "prov-demo-salles-1",
       category: "salles-de-mariage",
-      title: "Salle de réception pour 200 invités",
-      description: "Exemple de prestation : location d’une salle de réception fictive de 200 places, avec espace cérémonie et piste de danse. Le plan de table et les options restent à préciser.",
+      title: "Salle de réception avec patio andalou",
+      description: "Location de la salle pour 200 invités : patio, espace cérémonie, piste de danse et loges pour les mariés.",
       governorate: "Tunis",
       city: "Tunis",
       zone: "Grand Tunis",
       price: 3200,
       currency: "TND",
       pricingUnit: "forfait",
-      availabilityNote: "Disponibilité indicative : nous consulter pour 2027.",
-      image: "images/cat-salles-de-mariage.jpg",
+      availabilityNote: "Disponibilité indicative pour 2027 : nous consulter.",
+      image: "images/providers/salles-de-mariage-1.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
         {
-          author: "Amira",
+          author: "Fares",
           city: "Tunis",
           date: "2026-01-18",
           rating: 5,
-          text: "Salle magnifique et très bien entretenue. L’équipe a préparé la réception exactement comme nous l’avions imaginée."
+          text: "La salle était lumineuse et parfaitement préparée pour la réception. L’équipe a respecté le plan de table et nos horaires."
         },
         {
-          author: "Yassine",
+          author: "Nour",
           city: "Ariana",
           date: "2026-02-07",
           rating: 5,
-          text: "Grande capacité et parking pratique pour les invités. La coordination du jour J nous a beaucoup aidés."
+          text: "Le patio a beaucoup plu aux invités. Les échanges avant le jour J ont été simples et rapides."
         },
         {
-          author: "Salma",
+          author: "Sami",
           city: "Ben Arous",
           date: "2026-03-22",
           rating: 4,
-          text: "Très belle lumière en fin de journée. Un peu d’attente à l’installation, mais le résultat était là."
+          text: "La piste de danse était très bien placée. Un peu d’attente à l’installation, mais le résultat était au rendez-vous."
         }
       ],
       status: "published",
@@ -549,1556 +957,1572 @@ window.ThreeAresliData = (function () {
       updatedAt: "2026-01-07T09:00:00.000Z"
     },
     {
-      id: "svc-demo-salle-2",
-      providerId: "prov-demo-salle",
+      id: "svc-demo-salles-2",
+      providerId: "prov-demo-salles-2",
       category: "salles-de-mariage",
-      title: "Domaine avec jardin et piscine",
-      description: "Exemple de domaine fictif pour une réception en extérieur : jardin, terrasse et piscine. La capacité exacte et les contraintes météo sont à convenir.",
-      governorate: "Tunis",
-      city: "Tunis",
-      zone: "Grand Tunis",
+      title: "Réception en terrasse face à la mer",
+      description: "Privatisation de la terrasse et du salon pour 180 invités, avec vue mer et suite pour les mariés.",
+      governorate: "Nabeul",
+      city: "Hammamet",
+      zone: "Cap Bon",
+      price: 4800,
+      currency: "TND",
+      pricingUnit: "forfait",
+      availabilityNote: "Disponibilités de mai à octobre.",
+      image: "images/providers/salles-de-mariage-2.jpg",
+      rating: 4.7,
+      reviewCount: 3,
+      reviews: [
+        {
+          author: "Hela",
+          city: "Hammamet",
+          date: "2026-04-11",
+          rating: 5,
+          text: "Le patio a beaucoup plu aux invités. Les échanges avant le jour J ont été simples et rapides."
+        },
+        {
+          author: "Oussama",
+          city: "Sousse",
+          date: "2026-05-16",
+          rating: 4,
+          text: "La piste de danse était très bien placée. Un peu d’attente à l’installation, mais le résultat était au rendez-vous."
+        },
+        {
+          author: "Meriem",
+          city: "Monastir",
+          date: "2026-06-06",
+          rating: 5,
+          text: "La salle était lumineuse et parfaitement préparée pour la réception. L’équipe a respecté le plan de table et nos horaires."
+        }
+      ],
+      status: "published",
+      demo: true,
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
+    },
+    {
+      id: "svc-demo-salles-3",
+      providerId: "prov-demo-salles-3",
+      category: "salles-de-mariage",
+      title: "Domaine privatif avec jardin et piscine",
+      description: "Location du domaine pour une journée : jardin, piscine, tente de réception et parking privé.",
+      governorate: "Sousse",
+      city: "Sousse",
+      zone: "Sahel",
       price: 5500,
       currency: "TND",
       pricingUnit: "forfait",
-      availabilityNote: "",
-      image: "images/gallery-reception-lights.jpg",
-      rating: 4.7,
-      reviewCount: 3,
-      reviews: [
-        {
-          author: "Yassine",
-          city: "Ariana",
-          date: "2026-02-07",
-          rating: 5,
-          text: "Grande capacité et parking pratique pour les invités. La coordination du jour J nous a beaucoup aidés."
-        },
-        {
-          author: "Salma",
-          city: "Ben Arous",
-          date: "2026-03-22",
-          rating: 4,
-          text: "Très belle lumière en fin de journée. Un peu d’attente à l’installation, mais le résultat était là."
-        },
-        {
-          author: "Mehdi",
-          city: "Nabeul",
-          date: "2026-04-11",
-          rating: 5,
-          text: "Espace extérieur parfait pour la cérémonie. Les délais ont été respectés du début à la fin."
-        }
-      ],
-      status: "published",
-      demo: true,
-      createdAt: "2026-01-07T09:01:00.000Z",
-      updatedAt: "2026-01-07T09:01:00.000Z"
-    },
-    {
-      id: "svc-demo-salle-3",
-      providerId: "prov-demo-salle",
-      category: "salles-de-mariage",
-      title: "Salle intimiste pour 80 invités",
-      description: "Exemple de salle fictive de 80 places, pensée pour un dîner de mariage resserré. Le mobilier et la décoration sont à confirmer avec le prestataire.",
-      governorate: "Tunis",
-      city: "Tunis",
-      zone: "Grand Tunis",
-      price: 1800,
-      currency: "TND",
-      pricingUnit: "forfait",
-      availabilityNote: "Disponibilité indicative : printemps 2027.",
-      image: "images/gallery-sidi-bou-said.jpg",
+      availabilityNote: "Visites sur rendez-vous.",
+      image: "images/providers/salles-de-mariage-3.jpg",
       rating: 4.3,
       reviewCount: 3,
       reviews: [
         {
-          author: "Salma",
-          city: "Ben Arous",
-          date: "2026-03-22",
-          rating: 4,
-          text: "Très belle lumière en fin de journée. Un peu d’attente à l’installation, mais le résultat était là."
-        },
-        {
-          author: "Mehdi",
-          city: "Nabeul",
-          date: "2026-04-11",
-          rating: 5,
-          text: "Espace extérieur parfait pour la cérémonie. Les délais ont été respectés du début à la fin."
-        },
-        {
-          author: "Rania",
+          author: "Achref",
           city: "Sousse",
-          date: "2026-05-03",
+          date: "2026-07-19",
           rating: 4,
-          text: "Bon rapport qualité-prix pour la région. Nous avons apprécié la disponibilité de l’équipe."
+          text: "La piste de danse était très bien placée. Un peu d’attente à l’installation, mais le résultat était au rendez-vous."
+        },
+        {
+          author: "Amira",
+          city: "Djerba",
+          date: "2026-08-23",
+          rating: 5,
+          text: "La salle était lumineuse et parfaitement préparée pour la réception. L’équipe a respecté le plan de table et nos horaires."
+        },
+        {
+          author: "Yassine",
+          city: "Mahdia",
+          date: "2026-09-12",
+          rating: 4,
+          text: "Le patio a beaucoup plu aux invités. Les échanges avant le jour J ont été simples et rapides."
         }
       ],
       status: "published",
       demo: true,
-      createdAt: "2026-01-07T09:02:00.000Z",
-      updatedAt: "2026-01-07T09:02:00.000Z"
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
     },
     {
-      id: "svc-demo-traiteur",
-      providerId: "prov-demo-traiteur",
+      id: "svc-demo-traiteurs-1",
+      providerId: "prov-demo-traiteurs-1",
       category: "traiteurs",
-      title: "Menu traditionnel tunisien",
-      description: "Exemple de formule traiteur fictive : entrées, plat traditionnel et dessert pour une réception de 100 personnes. Le détail des menus et les allergies restent à confirmer.",
+      title: "Menu tunisien servi à table",
+      description: "Menu complet en cinq services pour 120 invités, avec service en salle et option végétarienne.",
       governorate: "Ariana",
       city: "Ariana",
-      zone: "Ariana et Grand Tunis",
+      zone: "Grand Tunis",
+      price: 38,
+      currency: "TND",
+      pricingUnit: "personne",
+      availabilityNote: "Commande à confirmer 3 semaines avant la date.",
+      image: "images/providers/traiteurs-1.jpg",
+      rating: 4.7,
+      reviewCount: 3,
+      reviews: [
+        {
+          author: "Hatem",
+          city: "Ariana",
+          date: "2026-01-18",
+          rating: 5,
+          text: "Les plats étaient généreux et servis à bonne température. Le service en salle a été discret et efficace."
+        },
+        {
+          author: "Leila",
+          city: "Ariana",
+          date: "2026-02-07",
+          rating: 5,
+          text: "Les options végétariennes ont été appréciées. La présentation du buffet était soignée."
+        },
+        {
+          author: "Anis",
+          city: "Ben Arous",
+          date: "2026-03-22",
+          rating: 4,
+          text: "Les pâtisseries salées ont eu beaucoup de succès. Le timing entre les services mériterait d’être un peu plus souple."
+        }
+      ],
+      status: "published",
+      demo: true,
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
+    },
+    {
+      id: "svc-demo-traiteurs-2",
+      providerId: "prov-demo-traiteurs-2",
+      category: "traiteurs",
+      title: "Buffet méditerranéen pour 150 invités",
+      description: "Buffet chaud et froid, pâtisseries salées et équipe de service pour une réception de 150 personnes.",
+      governorate: "Sfax",
+      city: "Sfax",
+      zone: "Centre",
       price: 45,
       currency: "TND",
       pricingUnit: "personne",
-      availabilityNote: "Dates à confirmer directement avec le prestataire.",
-      image: "images/cat-traiteurs.jpg",
+      availabilityNote: "Devis personnalisé selon la saison.",
+      image: "images/providers/traiteurs-2.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
         {
-          author: "Karim",
-          city: "Tunis",
-          date: "2026-02-07",
-          rating: 5,
-          text: "Menu généreux et service fluide pour 180 invités. Les plats traditionnels ont beaucoup plu."
-        },
-        {
-          author: "Ines",
-          city: "Ariana",
-          date: "2026-03-22",
-          rating: 5,
-          text: "Présentation soignée et équipe discrète. Nous avons reçu des compliments toute la soirée."
-        },
-        {
-          author: "Nizar",
+          author: "Mariem",
           city: "Sfax",
           date: "2026-04-11",
-          rating: 4,
-          text: "Bonne variété de buffets, y compris des options végétariennes."
-        }
-      ],
-      status: "published",
-      demo: true,
-      createdAt: "2026-01-07T09:03:00.000Z",
-      updatedAt: "2026-01-07T09:03:00.000Z"
-    },
-    {
-      id: "svc-demo-traiteur-2",
-      providerId: "prov-demo-traiteur",
-      category: "traiteurs",
-      title: "Buffet méditerranéen",
-      description: "Exemple de buffet fictif avec mezzés, grillades et salades, servi en continu. Le nombre de pièces par personne et le service sont à préciser.",
-      governorate: "Ariana",
-      city: "Ariana",
-      zone: "Ariana et Grand Tunis",
-      price: 55,
-      currency: "TND",
-      pricingUnit: "personne",
-      availabilityNote: "",
-      image: "images/landing-vendors.jpg",
-      rating: 4.3,
-      reviewCount: 3,
-      reviews: [
-        {
-          author: "Ines",
-          city: "Ariana",
-          date: "2026-03-22",
           rating: 5,
-          text: "Présentation soignée et équipe discrète. Nous avons reçu des compliments toute la soirée."
-        },
-        {
-          author: "Nizar",
-          city: "Sfax",
-          date: "2026-04-11",
-          rating: 4,
-          text: "Bonne variété de buffets, y compris des options végétariennes."
-        },
-        {
-          author: "Farah",
-          city: "Sousse",
-          date: "2026-05-03",
-          rating: 4,
-          text: "Le service à table était bien rythmé. Une petite attente sur le dessert."
-        }
-      ],
-      status: "published",
-      demo: true,
-      createdAt: "2026-01-07T09:04:00.000Z",
-      updatedAt: "2026-01-07T09:04:00.000Z"
-    },
-    {
-      id: "svc-demo-traiteur-3",
-      providerId: "prov-demo-traiteur",
-      category: "traiteurs",
-      title: "Service gastronomique à table",
-      description: "Exemple de menu fictif en service à table, en trois plats, avec option végétarienne. La vaisselle et le personnel de salle sont inclus dans la formule indicative.",
-      governorate: "Ariana",
-      city: "Ariana",
-      zone: "Ariana et Grand Tunis",
-      price: 85,
-      currency: "TND",
-      pricingUnit: "personne",
-      availabilityNote: "Disponibilité indicative : automne 2027.",
-      image: "images/gallery-reception-lights.jpg",
-      rating: 4.3,
-      reviewCount: 3,
-      reviews: [
-        {
-          author: "Nizar",
-          city: "Sfax",
-          date: "2026-04-11",
-          rating: 4,
-          text: "Bonne variété de buffets, y compris des options végétariennes."
-        },
-        {
-          author: "Farah",
-          city: "Sousse",
-          date: "2026-05-03",
-          rating: 4,
-          text: "Le service à table était bien rythmé. Une petite attente sur le dessert."
+          text: "Les options végétariennes ont été appréciées. La présentation du buffet était soignée."
         },
         {
           author: "Bilel",
+          city: "Sousse",
+          date: "2026-05-16",
+          rating: 4,
+          text: "Les pâtisseries salées ont eu beaucoup de succès. Le timing entre les services mériterait d’être un peu plus souple."
+        },
+        {
+          author: "Sirine",
           city: "Monastir",
-          date: "2026-01-18",
+          date: "2026-06-06",
           rating: 5,
-          text: "Très bon contact dès le devis. Les quantités étaient justes, sans gaspillage."
+          text: "Les plats étaient généreux et servis à bonne température. Le service en salle a été discret et efficace."
         }
       ],
       status: "published",
       demo: true,
-      createdAt: "2026-01-07T09:05:00.000Z",
-      updatedAt: "2026-01-07T09:05:00.000Z"
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
     },
     {
-      id: "svc-demo-musique",
-      providerId: "prov-demo-musique",
+      id: "svc-demo-traiteurs-3",
+      providerId: "prov-demo-traiteurs-3",
+      category: "traiteurs",
+      title: "Dîner de mariage aux saveurs du Sud",
+      description: "Couscous, grillades et douceurs du Sud servis à table, avec thé et café.",
+      governorate: "Médenine",
+      city: "Houmt Souk",
+      zone: "Djerba",
+      price: 42,
+      currency: "TND",
+      pricingUnit: "personne",
+      availabilityNote: "Disponible à Djerba et dans le sud tunisien.",
+      image: "images/providers/traiteurs-3.jpg",
+      rating: 4.3,
+      reviewCount: 3,
+      reviews: [
+        {
+          author: "Walid",
+          city: "Houmt Souk",
+          date: "2026-07-19",
+          rating: 4,
+          text: "Les pâtisseries salées ont eu beaucoup de succès. Le timing entre les services mériterait d’être un peu plus souple."
+        },
+        {
+          author: "Ghada",
+          city: "Djerba",
+          date: "2026-08-23",
+          rating: 5,
+          text: "Les plats étaient généreux et servis à bonne température. Le service en salle a été discret et efficace."
+        },
+        {
+          author: "Fares",
+          city: "Mahdia",
+          date: "2026-09-12",
+          rating: 4,
+          text: "Les options végétariennes ont été appréciées. La présentation du buffet était soignée."
+        }
+      ],
+      status: "published",
+      demo: true,
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
+    },
+    {
+      id: "svc-demo-musique-1",
+      providerId: "prov-demo-musique-1",
       category: "musique-dj",
-      title: "DJ et sonorisation de soirée",
-      description: "Exemple d’animation fictive avec DJ, sonorisation et éclairage pour une soirée de mariage. Le répertoire et la durée exacte restent à convenir.",
+      title: "Orchestre oriental et animation de soirée",
+      description: "Prestation de sept musiciens, répertoire arabe et variété, animation des entrées et du dîner.",
       governorate: "Sousse",
       city: "Sousse",
-      zone: "Sousse et Sahel",
-      price: 1200,
+      zone: "Sahel",
+      price: 1800,
       currency: "TND",
       pricingUnit: "forfait",
-      availabilityNote: "Disponibilité indicative : août 2027.",
-      image: "images/cat-musique-dj.jpg",
+      availabilityNote: "Réservation conseillée 2 mois à l’avance.",
+      image: "images/providers/musique-dj-1.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
         {
-          author: "Mariem",
-          city: "Tunis",
-          date: "2026-03-22",
-          rating: 5,
-          text: "Ambiance parfaite du début à la fin. Le DJ a su adapter la playlist à tous les âges."
-        },
-        {
-          author: "Hatem",
+          author: "Leila",
           city: "Sousse",
-          date: "2026-04-11",
+          date: "2026-01-18",
           rating: 5,
-          text: "Sonorisation claire et matériel impeccable. La piste n’a pas désempli."
+          text: "L’orchestre a su faire danser toutes les générations. Le répertoire était varié et bien adapté à la soirée."
         },
         {
-          author: "Sirine",
-          city: "Nabeul",
-          date: "2026-05-03",
+          author: "Anis",
+          city: "Ariana",
+          date: "2026-02-07",
+          rating: 5,
+          text: "Le son était équilibré, même dans une grande salle. L’entrée des mariés était très réussie."
+        },
+        {
+          author: "Mariem",
+          city: "Ben Arous",
+          date: "2026-03-22",
           rating: 4,
-          text: "Groupe très professionnel, avec de beaux moments en live."
+          text: "Les musiciens ont répondu à nos demandes de dernière minute. La pause entre les sets a semblé un peu longue."
         }
       ],
       status: "published",
       demo: true,
-      createdAt: "2026-01-07T09:06:00.000Z",
-      updatedAt: "2026-01-07T09:06:00.000Z"
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
     },
     {
       id: "svc-demo-musique-2",
-      providerId: "prov-demo-musique",
+      providerId: "prov-demo-musique-2",
       category: "musique-dj",
-      title: "Orchestre live et animation",
-      description: "Exemple de formation fictive de six musiciens pour la réception, avec animation des danses. La composition et le répertoire sont à préciser.",
-      governorate: "Sousse",
-      city: "Sousse",
-      zone: "Sousse et Sahel",
-      price: 2200,
+      title: "DJ, sonorisation et éclairage de salle",
+      description: "Set personnalisé, sonorisation et lumières pour une salle de 200 invités.",
+      governorate: "Tunis",
+      city: "Tunis",
+      zone: "Grand Tunis",
+      price: 900,
       currency: "TND",
       pricingUnit: "forfait",
-      availabilityNote: "",
-      image: "images/gallery-reception-lights.jpg",
-      rating: 4.3,
+      availabilityNote: "Disponibilité à confirmer selon la salle.",
+      image: "images/providers/musique-dj-2.jpg",
+      rating: 4.7,
       reviewCount: 3,
       reviews: [
         {
-          author: "Hatem",
-          city: "Sousse",
+          author: "Bilel",
+          city: "Tunis",
           date: "2026-04-11",
           rating: 5,
-          text: "Sonorisation claire et matériel impeccable. La piste n’a pas désempli."
+          text: "Le son était équilibré, même dans une grande salle. L’entrée des mariés était très réussie."
         },
         {
           author: "Sirine",
-          city: "Nabeul",
-          date: "2026-05-03",
+          city: "Sousse",
+          date: "2026-05-16",
           rating: 4,
-          text: "Groupe très professionnel, avec de beaux moments en live."
+          text: "Les musiciens ont répondu à nos demandes de dernière minute. La pause entre les sets a semblé un peu longue."
         },
         {
-          author: "Aymen",
-          city: "Sfax",
-          date: "2026-01-18",
-          rating: 4,
-          text: "Bonne animation, un peu forte au début puis parfaitement dosée."
+          author: "Walid",
+          city: "Monastir",
+          date: "2026-06-06",
+          rating: 5,
+          text: "L’orchestre a su faire danser toutes les générations. Le répertoire était varié et bien adapté à la soirée."
         }
       ],
       status: "published",
       demo: true,
-      createdAt: "2026-01-07T09:07:00.000Z",
-      updatedAt: "2026-01-07T09:07:00.000Z"
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
     },
     {
       id: "svc-demo-musique-3",
-      providerId: "prov-demo-musique",
+      providerId: "prov-demo-musique-3",
       category: "musique-dj",
-      title: "Quatuor pour cérémonie",
-      description: "Exemple de quatuor fictif pour l’entrée, la cérémonie et le cocktail. Les instruments et la durée de prestation sont à confirmer.",
-      governorate: "Sousse",
-      city: "Sousse",
-      zone: "Sousse et Sahel",
-      price: 700,
+      title: "Troupe traditionnelle et mezoued",
+      description: "Animation traditionnelle avec mezoued, percussion et chants pour l’entrée des mariés.",
+      governorate: "Nabeul",
+      city: "Nabeul",
+      zone: "Cap Bon",
+      price: 1200,
       currency: "TND",
       pricingUnit: "forfait",
-      availabilityNote: "",
-      image: "images/landing-destinations.jpg",
+      availabilityNote: "Prestation en soirée, Cap Bon et Grand Tunis.",
+      image: "images/providers/musique-dj-3.jpg",
       rating: 4.3,
       reviewCount: 3,
       reviews: [
         {
-          author: "Sirine",
+          author: "Ghada",
           city: "Nabeul",
-          date: "2026-05-03",
+          date: "2026-07-19",
           rating: 4,
-          text: "Groupe très professionnel, avec de beaux moments en live."
+          text: "Les musiciens ont répondu à nos demandes de dernière minute. La pause entre les sets a semblé un peu longue."
         },
         {
-          author: "Aymen",
-          city: "Sfax",
-          date: "2026-01-18",
-          rating: 4,
-          text: "Bonne animation, un peu forte au début puis parfaitement dosée."
+          author: "Fares",
+          city: "Djerba",
+          date: "2026-08-23",
+          rating: 5,
+          text: "L’orchestre a su faire danser toutes les générations. Le répertoire était varié et bien adapté à la soirée."
         },
         {
           author: "Nour",
-          city: "Kairouan",
-          date: "2026-02-07",
-          rating: 5,
-          text: "Le quatuor a donné beaucoup d’émotion à la cérémonie."
+          city: "Mahdia",
+          date: "2026-09-12",
+          rating: 4,
+          text: "Le son était équilibré, même dans une grande salle. L’entrée des mariés était très réussie."
         }
       ],
       status: "published",
       demo: true,
-      createdAt: "2026-01-07T09:08:00.000Z",
-      updatedAt: "2026-01-07T09:08:00.000Z"
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
     },
     {
-      id: "svc-demo-photo",
-      providerId: "prov-demo-photo",
+      id: "svc-demo-photographes-1",
+      providerId: "prov-demo-photographes-1",
       category: "photographes",
-      title: "Reportage photo journée complète",
-      description: "Exemple de reportage fictif couvrant la préparation, la cérémonie et la réception. Le nombre de photos livrées et les délais restent à définir.",
+      title: "Reportage photo du jour J",
+      description: "Couverture de la cérémonie et de la réception, sélection et retouches incluses.",
       governorate: "Sfax",
       city: "Sfax",
-      zone: "Sfax et centre de la Tunisie",
-      price: 1800,
-      currency: "TND",
-      pricingUnit: "forfait",
-      availabilityNote: "Disponibilité indicative : mai 2027.",
-      image: "images/cat-photographes.jpg",
-      rating: 4.7,
-      reviewCount: 3,
-      reviews: [
-        {
-          author: "Zied",
-          city: "Tunis",
-          date: "2026-04-11",
-          rating: 5,
-          text: "Photos lumineuses et naturelles. Nous avons eu un bel album en quelques semaines."
-        },
-        {
-          author: "Amira",
-          city: "Sfax",
-          date: "2026-05-03",
-          rating: 5,
-          text: "Très à l’écoute, discret pendant la cérémonie et plein de bonnes idées."
-        },
-        {
-          author: "Yassine",
-          city: "Sousse",
-          date: "2026-01-18",
-          rating: 4,
-          text: "Bon reportage sur la journée, avec de beaux portraits de famille."
-        }
-      ],
-      status: "published",
-      demo: true,
-      createdAt: "2026-01-07T09:09:00.000Z",
-      updatedAt: "2026-01-07T09:09:00.000Z"
-    },
-    {
-      id: "svc-demo-photo-2",
-      providerId: "prov-demo-photo",
-      category: "photographes",
-      title: "Séance couple et portrait",
-      description: "Exemple de séance fictive en studio ou en extérieur, avec une sélection de portraits retouchés. La durée et le nombre de tirages sont à convenir.",
-      governorate: "Sfax",
-      city: "Sfax",
-      zone: "Sfax et centre de la Tunisie",
-      price: 900,
-      currency: "TND",
-      pricingUnit: "forfait",
-      availabilityNote: "",
-      image: "images/gallery-sunset-couple.jpg",
-      rating: 4.7,
-      reviewCount: 3,
-      reviews: [
-        {
-          author: "Amira",
-          city: "Sfax",
-          date: "2026-05-03",
-          rating: 5,
-          text: "Très à l’écoute, discret pendant la cérémonie et plein de bonnes idées."
-        },
-        {
-          author: "Yassine",
-          city: "Sousse",
-          date: "2026-01-18",
-          rating: 4,
-          text: "Bon reportage sur la journée, avec de beaux portraits de famille."
-        },
-        {
-          author: "Salma",
-          city: "Monastir",
-          date: "2026-02-07",
-          rating: 5,
-          text: "Livraison dans les délais annoncés et retouches soignées."
-        }
-      ],
-      status: "published",
-      demo: true,
-      createdAt: "2026-01-07T09:10:00.000Z",
-      updatedAt: "2026-01-07T09:10:00.000Z"
-    },
-    {
-      id: "svc-demo-photo-3",
-      providerId: "prov-demo-photo",
-      category: "photographes",
-      title: "Album premium et tirages",
-      description: "Exemple de formule fictive avec album relié, tirages et fichiers numériques. Le format de l’album et la quantité de tirages restent à préciser.",
-      governorate: "Sfax",
-      city: "Sfax",
-      zone: "Sfax et centre de la Tunisie",
-      price: 3200,
-      currency: "TND",
-      pricingUnit: "forfait",
-      availabilityNote: "",
-      image: "images/about-atelier.jpg",
-      rating: 4.3,
-      reviewCount: 3,
-      reviews: [
-        {
-          author: "Yassine",
-          city: "Sousse",
-          date: "2026-01-18",
-          rating: 4,
-          text: "Bon reportage sur la journée, avec de beaux portraits de famille."
-        },
-        {
-          author: "Salma",
-          city: "Monastir",
-          date: "2026-02-07",
-          rating: 5,
-          text: "Livraison dans les délais annoncés et retouches soignées."
-        },
-        {
-          author: "Mehdi",
-          city: "Hammamet",
-          date: "2026-03-22",
-          rating: 4,
-          text: "La séance couple était un vrai moment de détente."
-        }
-      ],
-      status: "published",
-      demo: true,
-      createdAt: "2026-01-07T09:11:00.000Z",
-      updatedAt: "2026-01-07T09:11:00.000Z"
-    },
-    {
-      id: "svc-demo-deco",
-      providerId: "prov-demo-deco",
-      category: "decoration",
-      title: "Arche florale et décoration de cérémonie",
-      description: "Exemple de décor fictif pour une cérémonie : arche florale, composition et mise en place. Les fleurs, les dimensions et l’installation restent à préciser.",
-      governorate: "Nabeul",
-      city: "Nabeul",
-      zone: "Cap Bon et Grand Tunis",
+      zone: "Centre",
       price: 1400,
       currency: "TND",
       pricingUnit: "forfait",
-      availabilityNote: "",
-      image: "images/cat-decoration.jpg",
-      rating: 4.7,
-      reviewCount: 3,
-      reviews: [
-        {
-          author: "Rania",
-          city: "Nabeul",
-          date: "2026-05-03",
-          rating: 5,
-          text: "L’arche florale était encore plus belle que sur les photos du devis."
-        },
-        {
-          author: "Karim",
-          city: "Tunis",
-          date: "2026-01-18",
-          rating: 5,
-          text: "Décor de table raffiné et couleurs exactement comme demandé."
-        },
-        {
-          author: "Ines",
-          city: "Ariana",
-          date: "2026-02-07",
-          rating: 4,
-          text: "Belle mise en lumière de la salle. Un peu de retard à l’installation."
-        }
-      ],
-      status: "published",
-      demo: true,
-      createdAt: "2026-01-07T09:12:00.000Z",
-      updatedAt: "2026-01-07T09:12:00.000Z"
-    },
-    {
-      id: "svc-demo-deco-2",
-      providerId: "prov-demo-deco",
-      category: "decoration",
-      title: "Décor de table et centres de table",
-      description: "Exemple de mise en table fictive pour dix tables, avec centres de table et marque-places. Le nombre de tables et les couleurs sont à convenir.",
-      governorate: "Nabeul",
-      city: "Nabeul",
-      zone: "Cap Bon et Grand Tunis",
-      price: 900,
-      currency: "TND",
-      pricingUnit: "forfait",
-      availabilityNote: "Disponibilité indicative : juin 2027.",
-      image: "images/about-atelier.jpg",
-      rating: 4.7,
-      reviewCount: 3,
-      reviews: [
-        {
-          author: "Karim",
-          city: "Tunis",
-          date: "2026-01-18",
-          rating: 5,
-          text: "Décor de table raffiné et couleurs exactement comme demandé."
-        },
-        {
-          author: "Ines",
-          city: "Ariana",
-          date: "2026-02-07",
-          rating: 4,
-          text: "Belle mise en lumière de la salle. Un peu de retard à l’installation."
-        },
-        {
-          author: "Nizar",
-          city: "Sousse",
-          date: "2026-03-22",
-          rating: 5,
-          text: "Installation et démontage sans souci, équipe très soigneuse."
-        }
-      ],
-      status: "published",
-      demo: true,
-      createdAt: "2026-01-07T09:13:00.000Z",
-      updatedAt: "2026-01-07T09:13:00.000Z"
-    },
-    {
-      id: "svc-demo-deco-3",
-      providerId: "prov-demo-deco",
-      category: "decoration",
-      title: "Mise en lumière de la salle",
-      description: "Exemple de prestation fictive d’éclairage : guirlandes, projecteurs et halos dorés. Le matériel et le temps d’installation restent à confirmer.",
-      governorate: "Nabeul",
-      city: "Nabeul",
-      zone: "Cap Bon et Grand Tunis",
-      price: 1800,
-      currency: "TND",
-      pricingUnit: "forfait",
-      availabilityNote: "",
-      image: "images/landing-vendors.jpg",
-      rating: 4.3,
-      reviewCount: 3,
-      reviews: [
-        {
-          author: "Ines",
-          city: "Ariana",
-          date: "2026-02-07",
-          rating: 4,
-          text: "Belle mise en lumière de la salle. Un peu de retard à l’installation."
-        },
-        {
-          author: "Nizar",
-          city: "Sousse",
-          date: "2026-03-22",
-          rating: 5,
-          text: "Installation et démontage sans souci, équipe très soigneuse."
-        },
-        {
-          author: "Farah",
-          city: "Sfax",
-          date: "2026-04-11",
-          rating: 4,
-          text: "Les compositions étaient généreuses et ont tenu toute la soirée."
-        }
-      ],
-      status: "published",
-      demo: true,
-      createdAt: "2026-01-07T09:14:00.000Z",
-      updatedAt: "2026-01-07T09:14:00.000Z"
-    },
-    {
-      id: "svc-demo-beaute",
-      providerId: "prov-demo-beaute",
-      category: "maquillage-beaute",
-      title: "Maquillage mariée et essai",
-      description: "Exemple de prestation beauté fictive : essai de maquillage et mise en beauté le jour du mariage. Les produits et le nombre d’essais ne sont pas renseignés.",
-      governorate: "Monastir",
-      city: "Monastir",
-      zone: "Monastir et Sahel",
-      price: 480,
-      currency: "TND",
-      pricingUnit: "forfait",
-      availabilityNote: "Disponibilité indicative : juin 2027.",
-      image: "images/cat-maquillage-beaute.jpg",
+      availabilityNote: "Livraison des photos sous 4 semaines.",
+      image: "images/providers/photographes-1.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
         {
           author: "Mariem",
-          city: "Tunis",
+          city: "Sfax",
           date: "2026-01-18",
           rating: 5,
-          text: "Maquillage tenu toute la nuit, avec un rendu très naturel."
+          text: "Les photos sont naturelles et lumineuses. Le photographe a su nous mettre à l’aise devant l’objectif."
         },
         {
-          author: "Hatem",
-          city: "Monastir",
+          author: "Bilel",
+          city: "Ariana",
           date: "2026-02-07",
           rating: 5,
-          text: "Essai très utile pour ajuster les couleurs. Résultat impeccable."
+          text: "Les moments forts de la cérémonie ont bien été captés. La galerie en ligne est simple à partager avec la famille."
         },
         {
           author: "Sirine",
-          city: "Sousse",
+          city: "Ben Arous",
           date: "2026-03-22",
           rating: 4,
-          text: "Soins agréables et conseils personnalisés avant le mariage."
+          text: "Les retouches sont discrètes et fidèles. La livraison a pris quelques jours de plus que prévu."
         }
       ],
       status: "published",
       demo: true,
-      createdAt: "2026-01-07T09:15:00.000Z",
-      updatedAt: "2026-01-07T09:15:00.000Z"
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
     },
     {
-      id: "svc-demo-beaute-2",
-      providerId: "prov-demo-beaute",
-      category: "maquillage-beaute",
-      title: "Soins visage avant mariage",
-      description: "Exemple de soin fictif du visage en institut, quelques semaines avant la cérémonie. Le protocole et le nombre de séances restent à définir.",
-      governorate: "Monastir",
-      city: "Monastir",
-      zone: "Monastir et Sahel",
-      price: 180,
+      id: "svc-demo-photographes-2",
+      providerId: "prov-demo-photographes-2",
+      category: "photographes",
+      title: "Séance couple et album premium",
+      description: "Séance couple, reportage du jour J et album relié de 40 pages.",
+      governorate: "Tunis",
+      city: "Tunis",
+      zone: "Grand Tunis",
+      price: 1900,
       currency: "TND",
       pricingUnit: "forfait",
-      availabilityNote: "",
-      image: "images/cat-coiffeurs.jpg",
-      rating: 4.3,
+      availabilityNote: "Album imprimé inclus.",
+      image: "images/providers/photographes-2.jpg",
+      rating: 4.7,
       reviewCount: 3,
       reviews: [
         {
-          author: "Hatem",
-          city: "Monastir",
-          date: "2026-02-07",
-          rating: 5,
-          text: "Essai très utile pour ajuster les couleurs. Résultat impeccable."
-        },
-        {
-          author: "Sirine",
-          city: "Sousse",
-          date: "2026-03-22",
-          rating: 4,
-          text: "Soins agréables et conseils personnalisés avant le mariage."
-        },
-        {
-          author: "Aymen",
-          city: "Nabeul",
+          author: "Walid",
+          city: "Tunis",
           date: "2026-04-11",
+          rating: 5,
+          text: "Les moments forts de la cérémonie ont bien été captés. La galerie en ligne est simple à partager avec la famille."
+        },
+        {
+          author: "Ghada",
+          city: "Sousse",
+          date: "2026-05-16",
           rating: 4,
-          text: "Mise en beauté des invitées bien organisée, malgré le nombre."
+          text: "Les retouches sont discrètes et fidèles. La livraison a pris quelques jours de plus que prévu."
+        },
+        {
+          author: "Fares",
+          city: "Monastir",
+          date: "2026-06-06",
+          rating: 5,
+          text: "Les photos sont naturelles et lumineuses. Le photographe a su nous mettre à l’aise devant l’objectif."
         }
       ],
       status: "published",
       demo: true,
-      createdAt: "2026-01-07T09:16:00.000Z",
-      updatedAt: "2026-01-07T09:16:00.000Z"
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
     },
     {
-      id: "svc-demo-beaute-3",
-      providerId: "prov-demo-beaute",
-      category: "maquillage-beaute",
-      title: "Mise en beauté des invitées",
-      description: "Exemple de formule fictive pour les proches : maquillage et coiffure rapide sur place. Le nombre de personnes et la durée sont à convenir.",
-      governorate: "Monastir",
-      city: "Monastir",
-      zone: "Monastir et Sahel",
-      price: 750,
+      id: "svc-demo-photographes-3",
+      providerId: "prov-demo-photographes-3",
+      category: "photographes",
+      title: "Photo de mariage en extérieur",
+      description: "Reportage en extérieur, tirages et galerie privée en ligne pour les mariés.",
+      governorate: "Médenine",
+      city: "Houmt Souk",
+      zone: "Djerba",
+      price: 1200,
       currency: "TND",
       pricingUnit: "forfait",
-      availabilityNote: "",
-      image: "images/cat-robes-de-mariee.jpg",
+      availabilityNote: "Séance à l’aube ou au coucher du soleil.",
+      image: "images/providers/photographes-3.jpg",
       rating: 4.3,
       reviewCount: 3,
       reviews: [
-        {
-          author: "Sirine",
-          city: "Sousse",
-          date: "2026-03-22",
-          rating: 4,
-          text: "Soins agréables et conseils personnalisés avant le mariage."
-        },
-        {
-          author: "Aymen",
-          city: "Nabeul",
-          date: "2026-04-11",
-          rating: 4,
-          text: "Mise en beauté des invitées bien organisée, malgré le nombre."
-        },
         {
           author: "Nour",
-          city: "Sfax",
-          date: "2026-05-03",
+          city: "Houmt Souk",
+          date: "2026-07-19",
+          rating: 4,
+          text: "Les retouches sont discrètes et fidèles. La livraison a pris quelques jours de plus que prévu."
+        },
+        {
+          author: "Sami",
+          city: "Djerba",
+          date: "2026-08-23",
           rating: 5,
-          text: "Équipe douce et rassurante, parfaite pour le jour J."
+          text: "Les photos sont naturelles et lumineuses. Le photographe a su nous mettre à l’aise devant l’objectif."
+        },
+        {
+          author: "Hela",
+          city: "Mahdia",
+          date: "2026-09-12",
+          rating: 4,
+          text: "Les moments forts de la cérémonie ont bien été captés. La galerie en ligne est simple à partager avec la famille."
         }
       ],
       status: "published",
       demo: true,
-      createdAt: "2026-01-07T09:17:00.000Z",
-      updatedAt: "2026-01-07T09:17:00.000Z"
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
     },
     {
-      id: "svc-demo-video",
-      providerId: "prov-demo-video",
-      category: "videastes",
-      title: "Film de mariage et teaser",
-      description: "Exemple de captation vidéo fictive : film de la journée et teaser court pour les réseaux. Les formats et les supports de livraison restent à préciser.",
-      governorate: "Sfax",
-      city: "Sfax",
-      zone: "Sfax et centre de la Tunisie",
+      id: "svc-demo-decoration-1",
+      providerId: "prov-demo-decoration-1",
+      category: "decoration",
+      title: "Décoration florale et arche de cérémonie",
+      description: "Arche, compositions florales et mise en scène de l’espace cérémonie.",
+      governorate: "Nabeul",
+      city: "Nabeul",
+      zone: "Cap Bon",
+      price: 1600,
+      currency: "TND",
+      pricingUnit: "forfait",
+      availabilityNote: "Installation la veille de la cérémonie.",
+      image: "images/providers/decoration-1.jpg",
+      rating: 4.7,
+      reviewCount: 3,
+      reviews: [
+        {
+          author: "Leila",
+          city: "Nabeul",
+          date: "2026-01-18",
+          rating: 5,
+          text: "Le décor était élégant et fidèle à ce que nous avions imaginé. L’arche florale a fait une très belle entrée de cérémonie."
+        },
+        {
+          author: "Anis",
+          city: "Ariana",
+          date: "2026-02-07",
+          rating: 5,
+          text: "Les couleurs s’accordaient parfaitement avec la salle. L’installation a été terminée avant l’arrivée des invités."
+        },
+        {
+          author: "Mariem",
+          city: "Ben Arous",
+          date: "2026-03-22",
+          rating: 4,
+          text: "Les centres de table étaient sobres et raffinés. Quelques fleurs ont fané en fin de soirée, sans conséquence."
+        }
+      ],
+      status: "published",
+      demo: true,
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
+    },
+    {
+      id: "svc-demo-decoration-2",
+      providerId: "prov-demo-decoration-2",
+      category: "decoration",
+      title: "Scénographie de salle et tables d’honneur",
+      description: "Décor complet de la salle, centres de table, éclairage d’ambiance et mur floral.",
+      governorate: "Tunis",
+      city: "Tunis",
+      zone: "Grand Tunis",
       price: 2200,
       currency: "TND",
       pricingUnit: "forfait",
-      availabilityNote: "",
-      image: "images/cat-videastes.jpg",
+      availabilityNote: "Devis après visite de la salle.",
+      image: "images/providers/decoration-2.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
         {
-          author: "Zied",
+          author: "Bilel",
           city: "Tunis",
-          date: "2026-02-07",
-          rating: 5,
-          text: "Film émouvant, monté avec beaucoup de goût. Le teaser est superbe."
-        },
-        {
-          author: "Amira",
-          city: "Sousse",
-          date: "2026-03-22",
-          rating: 5,
-          text: "Captation discrète et images très stables. Livraison respectée."
-        },
-        {
-          author: "Yassine",
-          city: "Sfax",
-          date: "2026-04-11",
-          rating: 4,
-          text: "Bon équilibre entre les moments officiels et les images spontanées."
-        }
-      ],
-      status: "published",
-      demo: true,
-      createdAt: "2026-01-07T09:18:00.000Z",
-      updatedAt: "2026-01-07T09:18:00.000Z"
-    },
-    {
-      id: "svc-demo-video-2",
-      providerId: "prov-demo-video",
-      category: "videastes",
-      title: "Captation multicaméra",
-      description: "Exemple de tournage fictif à deux caméras pour la cérémonie et la soirée. Le montage final et la durée du film sont à convenir.",
-      governorate: "Sfax",
-      city: "Sfax",
-      zone: "Sfax et centre de la Tunisie",
-      price: 3800,
-      currency: "TND",
-      pricingUnit: "forfait",
-      availabilityNote: "Disponibilité indicative : septembre 2027.",
-      image: "images/gallery-sunset-couple.jpg",
-      rating: 4.7,
-      reviewCount: 3,
-      reviews: [
-        {
-          author: "Amira",
-          city: "Sousse",
-          date: "2026-03-22",
-          rating: 5,
-          text: "Captation discrète et images très stables. Livraison respectée."
-        },
-        {
-          author: "Yassine",
-          city: "Sfax",
-          date: "2026-04-11",
-          rating: 4,
-          text: "Bon équilibre entre les moments officiels et les images spontanées."
-        },
-        {
-          author: "Salma",
-          city: "Monastir",
-          date: "2026-05-03",
-          rating: 5,
-          text: "Le format court pour les réseaux a beaucoup plu à la famille."
-        }
-      ],
-      status: "published",
-      demo: true,
-      createdAt: "2026-01-07T09:19:00.000Z",
-      updatedAt: "2026-01-07T09:19:00.000Z"
-    },
-    {
-      id: "svc-demo-video-3",
-      providerId: "prov-demo-video",
-      category: "videastes",
-      title: "Clip souvenirs pour les réseaux",
-      description: "Exemple de montage fictif court, vertical, pensé pour être partagé avec les proches. La musique et les extraits restent à valider.",
-      governorate: "Sfax",
-      city: "Sfax",
-      zone: "Sfax et centre de la Tunisie",
-      price: 800,
-      currency: "TND",
-      pricingUnit: "forfait",
-      availabilityNote: "",
-      image: "images/landing-destinations.jpg",
-      rating: 4.3,
-      reviewCount: 3,
-      reviews: [
-        {
-          author: "Yassine",
-          city: "Sfax",
-          date: "2026-04-11",
-          rating: 4,
-          text: "Bon équilibre entre les moments officiels et les images spontanées."
-        },
-        {
-          author: "Salma",
-          city: "Monastir",
-          date: "2026-05-03",
-          rating: 5,
-          text: "Le format court pour les réseaux a beaucoup plu à la famille."
-        },
-        {
-          author: "Mehdi",
-          city: "Nabeul",
-          date: "2026-01-18",
-          rating: 4,
-          text: "Un peu de retard sur la première version, vite corrigé."
-        }
-      ],
-      status: "published",
-      demo: true,
-      createdAt: "2026-01-07T09:20:00.000Z",
-      updatedAt: "2026-01-07T09:20:00.000Z"
-    },
-    {
-      id: "svc-demo-voitures",
-      providerId: "prov-demo-voitures",
-      category: "voitures-de-mariage",
-      title: "Voiture décorée pour le cortège",
-      description: "Exemple de location fictive d’une voiture décorée pour les déplacements du mariage. Le modèle, la durée et les trajets restent à convenir.",
-      governorate: "Ben Arous",
-      city: "Ben Arous",
-      zone: "Grand Tunis",
-      price: 600,
-      currency: "TND",
-      pricingUnit: "forfait",
-      availabilityNote: "",
-      image: "images/cat-voitures-de-mariage.jpg",
-      rating: 4.7,
-      reviewCount: 3,
-      reviews: [
-        {
-          author: "Rania",
-          city: "Tunis",
-          date: "2026-03-22",
-          rating: 5,
-          text: "Voiture impeccable et décoration élégante pour le cortège."
-        },
-        {
-          author: "Karim",
-          city: "Ariana",
           date: "2026-04-11",
           rating: 5,
-          text: "Chauffeur ponctuel et très discret, trajets bien préparés."
-        },
-        {
-          author: "Ines",
-          city: "Ben Arous",
-          date: "2026-05-03",
-          rating: 4,
-          text: "Cortège bien organisé, avec une belle harmonie de couleurs."
-        }
-      ],
-      status: "published",
-      demo: true,
-      createdAt: "2026-01-07T09:21:00.000Z",
-      updatedAt: "2026-01-07T09:21:00.000Z"
-    },
-    {
-      id: "svc-demo-voitures-2",
-      providerId: "prov-demo-voitures",
-      category: "voitures-de-mariage",
-      title: "Berline prestige avec chauffeur",
-      description: "Exemple de prestation fictive avec chauffeur pour la mairie et la salle. Le modèle exact et les horaires sont à confirmer.",
-      governorate: "Ben Arous",
-      city: "Ben Arous",
-      zone: "Grand Tunis",
-      price: 1200,
-      currency: "TND",
-      pricingUnit: "forfait",
-      availabilityNote: "Disponibilité indicative : juillet 2027.",
-      image: "images/gallery-sidi-bou-said.jpg",
-      rating: 4.3,
-      reviewCount: 3,
-      reviews: [
-        {
-          author: "Karim",
-          city: "Ariana",
-          date: "2026-04-11",
-          rating: 5,
-          text: "Chauffeur ponctuel et très discret, trajets bien préparés."
-        },
-        {
-          author: "Ines",
-          city: "Ben Arous",
-          date: "2026-05-03",
-          rating: 4,
-          text: "Cortège bien organisé, avec une belle harmonie de couleurs."
-        },
-        {
-          author: "Nizar",
-          city: "Sousse",
-          date: "2026-01-18",
-          rating: 4,
-          text: "Prestige au rendez-vous, un peu cher pour la durée proposée."
-        }
-      ],
-      status: "published",
-      demo: true,
-      createdAt: "2026-01-07T09:22:00.000Z",
-      updatedAt: "2026-01-07T09:22:00.000Z"
-    },
-    {
-      id: "svc-demo-voitures-3",
-      providerId: "prov-demo-voitures",
-      category: "voitures-de-mariage",
-      title: "Cortège de trois véhicules",
-      description: "Exemple de cortège fictif de trois voitures assorties pour la famille. Les trajets et le temps d’attente restent à définir.",
-      governorate: "Ben Arous",
-      city: "Ben Arous",
-      zone: "Grand Tunis",
-      price: 350,
-      currency: "TND",
-      pricingUnit: "forfait",
-      availabilityNote: "",
-      image: "images/landing-destinations.jpg",
-      rating: 4.3,
-      reviewCount: 3,
-      reviews: [
-        {
-          author: "Ines",
-          city: "Ben Arous",
-          date: "2026-05-03",
-          rating: 4,
-          text: "Cortège bien organisé, avec une belle harmonie de couleurs."
-        },
-        {
-          author: "Nizar",
-          city: "Sousse",
-          date: "2026-01-18",
-          rating: 4,
-          text: "Prestige au rendez-vous, un peu cher pour la durée proposée."
-        },
-        {
-          author: "Farah",
-          city: "Sfax",
-          date: "2026-02-07",
-          rating: 5,
-          text: "Très réactif pour ajuster l’heure de départ le jour même."
-        }
-      ],
-      status: "published",
-      demo: true,
-      createdAt: "2026-01-07T09:23:00.000Z",
-      updatedAt: "2026-01-07T09:23:00.000Z"
-    },
-    {
-      id: "svc-demo-patisserie",
-      providerId: "prov-demo-patisserie",
-      category: "patisseries-gateaux",
-      title: "Pièce montée et buffet de douceurs",
-      description: "Exemple de prestation pâtissière fictive : pièce montée et assortiment de douceurs pour la réception. Les saveurs et le nombre de parts ne sont pas renseignés.",
-      governorate: "Nabeul",
-      city: "Nabeul",
-      zone: "Cap Bon et Grand Tunis",
-      price: 900,
-      currency: "TND",
-      pricingUnit: "forfait",
-      availabilityNote: "",
-      image: "images/cat-patisseries-gateaux.jpg",
-      rating: 4.7,
-      reviewCount: 3,
-      reviews: [
-        {
-          author: "Mariem",
-          city: "Nabeul",
-          date: "2026-04-11",
-          rating: 5,
-          text: "Pièce montée magnifique et douceurs délicieuses."
-        },
-        {
-          author: "Hatem",
-          city: "Tunis",
-          date: "2026-05-03",
-          rating: 5,
-          text: "Gâteau à étages exactement comme sur le croquis, très bon goût."
+          text: "Les couleurs s’accordaient parfaitement avec la salle. L’installation a été terminée avant l’arrivée des invités."
         },
         {
           author: "Sirine",
           city: "Sousse",
-          date: "2026-01-18",
+          date: "2026-05-16",
           rating: 4,
-          text: "Plateaux généreux, avec un bel assortiment de pâtisseries tunisiennes."
+          text: "Les centres de table étaient sobres et raffinés. Quelques fleurs ont fané en fin de soirée, sans conséquence."
+        },
+        {
+          author: "Walid",
+          city: "Monastir",
+          date: "2026-06-06",
+          rating: 5,
+          text: "Le décor était élégant et fidèle à ce que nous avions imaginé. L’arche florale a fait une très belle entrée de cérémonie."
         }
       ],
       status: "published",
       demo: true,
-      createdAt: "2026-01-07T09:24:00.000Z",
-      updatedAt: "2026-01-07T09:24:00.000Z"
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
     },
     {
-      id: "svc-demo-patisserie-2",
-      providerId: "prov-demo-patisserie",
-      category: "patisseries-gateaux",
-      title: "Gâteau à étages personnalisé",
-      description: "Exemple de gâteau fictif à trois étages, avec décor floral et parfum au choix. Le nombre de parts et les finitions restent à préciser.",
-      governorate: "Nabeul",
-      city: "Nabeul",
-      zone: "Cap Bon et Grand Tunis",
+      id: "svc-demo-decoration-3",
+      providerId: "prov-demo-decoration-3",
+      category: "decoration",
+      title: "Décor bohème pour réception en plein air",
+      description: "Structures en bois, fleurs séchées et textiles pour un mariage en extérieur.",
+      governorate: "Monastir",
+      city: "Monastir",
+      zone: "Sahel",
+      price: 1400,
+      currency: "TND",
+      pricingUnit: "forfait",
+      availabilityNote: "Installation possible en bord de mer.",
+      image: "images/providers/decoration-3.jpg",
+      rating: 4.3,
+      reviewCount: 3,
+      reviews: [
+        {
+          author: "Ghada",
+          city: "Monastir",
+          date: "2026-07-19",
+          rating: 4,
+          text: "Les centres de table étaient sobres et raffinés. Quelques fleurs ont fané en fin de soirée, sans conséquence."
+        },
+        {
+          author: "Fares",
+          city: "Djerba",
+          date: "2026-08-23",
+          rating: 5,
+          text: "Le décor était élégant et fidèle à ce que nous avions imaginé. L’arche florale a fait une très belle entrée de cérémonie."
+        },
+        {
+          author: "Nour",
+          city: "Mahdia",
+          date: "2026-09-12",
+          rating: 4,
+          text: "Les couleurs s’accordaient parfaitement avec la salle. L’installation a été terminée avant l’arrivée des invités."
+        }
+      ],
+      status: "published",
+      demo: true,
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
+    },
+    {
+      id: "svc-demo-beaute-1",
+      providerId: "prov-demo-beaute-1",
+      category: "maquillage-beaute",
+      title: "Maquillage mariée et essai inclus",
+      description: "Mise en beauté, essai préalable et retouches jusqu’au soir du mariage.",
+      governorate: "Monastir",
+      city: "Monastir",
+      zone: "Sahel",
       price: 450,
       currency: "TND",
       pricingUnit: "forfait",
-      availabilityNote: "Disponibilité indicative : mai 2027.",
-      image: "images/landing-vendors.jpg",
+      availabilityNote: "Essai à planifier 3 semaines avant.",
+      image: "images/providers/maquillage-beaute-1.jpg",
+      rating: 4.7,
+      reviewCount: 3,
+      reviews: [
+        {
+          author: "Fares",
+          city: "Monastir",
+          date: "2026-01-18",
+          rating: 5,
+          text: "Le maquillage a tenu toute la soirée sans retouches. L’essai nous a permis d’ajuster exactement le rendu souhaité."
+        },
+        {
+          author: "Nour",
+          city: "Ariana",
+          date: "2026-02-07",
+          rating: 5,
+          text: "Le résultat était naturel et très photogénique. La mise en beauté a été ponctuelle et détendue."
+        },
+        {
+          author: "Sami",
+          city: "Ben Arous",
+          date: "2026-03-22",
+          rating: 4,
+          text: "Les produits utilisés convenaient à ma peau sensible. Le rendu était un peu plus soutenu que lors de l’essai."
+        }
+      ],
+      status: "published",
+      demo: true,
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
+    },
+    {
+      id: "svc-demo-beaute-2",
+      providerId: "prov-demo-beaute-2",
+      category: "maquillage-beaute",
+      title: "Maquillage et coiffure pour les mariés",
+      description: "Forfait mariée avec coiffure, maquillage et accompagnement le jour J.",
+      governorate: "Tunis",
+      city: "Tunis",
+      zone: "Grand Tunis",
+      price: 600,
+      currency: "TND",
+      pricingUnit: "forfait",
+      availabilityNote: "Forfait valable à domicile ou en studio.",
+      image: "images/providers/maquillage-beaute-2.jpg",
+      rating: 4.7,
+      reviewCount: 3,
+      reviews: [
+        {
+          author: "Hela",
+          city: "Tunis",
+          date: "2026-04-11",
+          rating: 5,
+          text: "Le résultat était naturel et très photogénique. La mise en beauté a été ponctuelle et détendue."
+        },
+        {
+          author: "Oussama",
+          city: "Sousse",
+          date: "2026-05-16",
+          rating: 4,
+          text: "Les produits utilisés convenaient à ma peau sensible. Le rendu était un peu plus soutenu que lors de l’essai."
+        },
+        {
+          author: "Meriem",
+          city: "Monastir",
+          date: "2026-06-06",
+          rating: 5,
+          text: "Le maquillage a tenu toute la soirée sans retouches. L’essai nous a permis d’ajuster exactement le rendu souhaité."
+        }
+      ],
+      status: "published",
+      demo: true,
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
+    },
+    {
+      id: "svc-demo-beaute-3",
+      providerId: "prov-demo-beaute-3",
+      category: "maquillage-beaute",
+      title: "Maquillage naturel et soin préparatoire",
+      description: "Soin du visage, maquillage lumineux et kit de retouches pour la journée.",
+      governorate: "Sousse",
+      city: "Sousse",
+      zone: "Sahel",
+      price: 380,
+      currency: "TND",
+      pricingUnit: "forfait",
+      availabilityNote: "Soin réalisé une semaine avant.",
+      image: "images/providers/maquillage-beaute-3.jpg",
+      rating: 4.3,
+      reviewCount: 3,
+      reviews: [
+        {
+          author: "Achref",
+          city: "Sousse",
+          date: "2026-07-19",
+          rating: 4,
+          text: "Les produits utilisés convenaient à ma peau sensible. Le rendu était un peu plus soutenu que lors de l’essai."
+        },
+        {
+          author: "Amira",
+          city: "Djerba",
+          date: "2026-08-23",
+          rating: 5,
+          text: "Le maquillage a tenu toute la soirée sans retouches. L’essai nous a permis d’ajuster exactement le rendu souhaité."
+        },
+        {
+          author: "Yassine",
+          city: "Mahdia",
+          date: "2026-09-12",
+          rating: 4,
+          text: "Le résultat était naturel et très photogénique. La mise en beauté a été ponctuelle et détendue."
+        }
+      ],
+      status: "published",
+      demo: true,
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
+    },
+    {
+      id: "svc-demo-videastes-1",
+      providerId: "prov-demo-videastes-1",
+      category: "videastes",
+      title: "Film de mariage et teaser",
+      description: "Captation multi-caméras, teaser de deux minutes et film de vingt minutes.",
+      governorate: "Sfax",
+      city: "Sfax",
+      zone: "Centre",
+      price: 1600,
+      currency: "TND",
+      pricingUnit: "forfait",
+      availabilityNote: "Livraison sous 6 semaines.",
+      image: "images/providers/videastes-1.jpg",
+      rating: 4.7,
+      reviewCount: 3,
+      reviews: [
+        {
+          author: "Hatem",
+          city: "Sfax",
+          date: "2026-01-18",
+          rating: 5,
+          text: "Le teaser résume très bien l’ambiance de la journée. Les images sont stables et le montage fluide."
+        },
+        {
+          author: "Leila",
+          city: "Ariana",
+          date: "2026-02-07",
+          rating: 5,
+          text: "Le vidéaste a su se faire oublier pendant la cérémonie. Les plans drone apportent une belle perspective."
+        },
+        {
+          author: "Anis",
+          city: "Ben Arous",
+          date: "2026-03-22",
+          rating: 4,
+          text: "Le son des discours est clair. Le film final est un peu long, mais très complet."
+        }
+      ],
+      status: "published",
+      demo: true,
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
+    },
+    {
+      id: "svc-demo-videastes-2",
+      providerId: "prov-demo-videastes-2",
+      category: "videastes",
+      title: "Reportage vidéo et drone",
+      description: "Équipe de deux vidéastes, plans drone et montage cinématique.",
+      governorate: "Ariana",
+      city: "Ariana",
+      zone: "Grand Tunis",
+      price: 2100,
+      currency: "TND",
+      pricingUnit: "forfait",
+      availabilityNote: "Autorisation drone à prévoir selon le lieu.",
+      image: "images/providers/videastes-2.jpg",
+      rating: 4.7,
+      reviewCount: 3,
+      reviews: [
+        {
+          author: "Mariem",
+          city: "Ariana",
+          date: "2026-04-11",
+          rating: 5,
+          text: "Le vidéaste a su se faire oublier pendant la cérémonie. Les plans drone apportent une belle perspective."
+        },
+        {
+          author: "Bilel",
+          city: "Sousse",
+          date: "2026-05-16",
+          rating: 4,
+          text: "Le son des discours est clair. Le film final est un peu long, mais très complet."
+        },
+        {
+          author: "Sirine",
+          city: "Monastir",
+          date: "2026-06-06",
+          rating: 5,
+          text: "Le teaser résume très bien l’ambiance de la journée. Les images sont stables et le montage fluide."
+        }
+      ],
+      status: "published",
+      demo: true,
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
+    },
+    {
+      id: "svc-demo-videastes-3",
+      providerId: "prov-demo-videastes-3",
+      category: "videastes",
+      title: "Teaser et film de cérémonie",
+      description: "Couverture de la cérémonie, interviews de proches et teaser pour les réseaux.",
+      governorate: "Nabeul",
+      city: "Hammamet",
+      zone: "Cap Bon",
+      price: 1300,
+      currency: "TND",
+      pricingUnit: "forfait",
+      availabilityNote: "Formats verticaux inclus.",
+      image: "images/providers/videastes-3.jpg",
+      rating: 4.3,
+      reviewCount: 3,
+      reviews: [
+        {
+          author: "Walid",
+          city: "Hammamet",
+          date: "2026-07-19",
+          rating: 4,
+          text: "Le son des discours est clair. Le film final est un peu long, mais très complet."
+        },
+        {
+          author: "Ghada",
+          city: "Djerba",
+          date: "2026-08-23",
+          rating: 5,
+          text: "Le teaser résume très bien l’ambiance de la journée. Les images sont stables et le montage fluide."
+        },
+        {
+          author: "Fares",
+          city: "Mahdia",
+          date: "2026-09-12",
+          rating: 4,
+          text: "Le vidéaste a su se faire oublier pendant la cérémonie. Les plans drone apportent une belle perspective."
+        }
+      ],
+      status: "published",
+      demo: true,
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
+    },
+    {
+      id: "svc-demo-voitures-1",
+      providerId: "prov-demo-voitures-1",
+      category: "voitures-de-mariage",
+      title: "Berline de prestige avec chauffeur",
+      description: "Berline décorée, chauffeur en tenue et trajet aller-retour entre domicile et salle.",
+      governorate: "Ben Arous",
+      city: "Ben Arous",
+      zone: "Grand Tunis",
+      price: 450,
+      currency: "TND",
+      pricingUnit: "forfait",
+      availabilityNote: "Décoration florale en option.",
+      image: "images/providers/voitures-de-mariage-1.jpg",
+      rating: 4.7,
+      reviewCount: 3,
+      reviews: [
+        {
+          author: "Sami",
+          city: "Ben Arous",
+          date: "2026-01-18",
+          rating: 5,
+          text: "La voiture était impeccable et décorée avec goût. Le chauffeur est arrivé à l’heure et a été très professionnel."
+        },
+        {
+          author: "Hela",
+          city: "Ariana",
+          date: "2026-02-07",
+          rating: 5,
+          text: "Le trajet entre la maison et la salle s’est fait sans stress. Le véhicule correspondait exactement aux photos."
+        },
+        {
+          author: "Oussama",
+          city: "Ben Arous",
+          date: "2026-03-22",
+          rating: 4,
+          text: "La décoration florale a tenu toute la journée. Le retour de soirée a été un peu tardif."
+        }
+      ],
+      status: "published",
+      demo: true,
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
+    },
+    {
+      id: "svc-demo-voitures-2",
+      providerId: "prov-demo-voitures-2",
+      category: "voitures-de-mariage",
+      title: "Voiture ancienne pour le cortège",
+      description: "Voiture de collection, décoration florale et chauffeur pour la journée.",
+      governorate: "Tunis",
+      city: "Tunis",
+      zone: "Grand Tunis",
+      price: 700,
+      currency: "TND",
+      pricingUnit: "forfait",
+      availabilityNote: "Véhicule disponible sur réservation.",
+      image: "images/providers/voitures-de-mariage-2.jpg",
+      rating: 4.7,
+      reviewCount: 3,
+      reviews: [
+        {
+          author: "Meriem",
+          city: "Tunis",
+          date: "2026-04-11",
+          rating: 5,
+          text: "Le trajet entre la maison et la salle s’est fait sans stress. Le véhicule correspondait exactement aux photos."
+        },
+        {
+          author: "Achref",
+          city: "Sousse",
+          date: "2026-05-16",
+          rating: 4,
+          text: "La décoration florale a tenu toute la journée. Le retour de soirée a été un peu tardif."
+        },
+        {
+          author: "Amira",
+          city: "Monastir",
+          date: "2026-06-06",
+          rating: 5,
+          text: "La voiture était impeccable et décorée avec goût. Le chauffeur est arrivé à l’heure et a été très professionnel."
+        }
+      ],
+      status: "published",
+      demo: true,
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
+    },
+    {
+      id: "svc-demo-voitures-3",
+      providerId: "prov-demo-voitures-3",
+      category: "voitures-de-mariage",
+      title: "Limousine et cortège de 3 véhicules",
+      description: "Limousine pour les mariés et deux voitures pour la famille.",
+      governorate: "Sousse",
+      city: "Sousse",
+      zone: "Sahel",
+      price: 1200,
+      currency: "TND",
+      pricingUnit: "forfait",
+      availabilityNote: "Cortège disponible en soirée.",
+      image: "images/providers/voitures-de-mariage-3.jpg",
+      rating: 4.3,
+      reviewCount: 3,
+      reviews: [
+        {
+          author: "Yassine",
+          city: "Sousse",
+          date: "2026-07-19",
+          rating: 4,
+          text: "La décoration florale a tenu toute la journée. Le retour de soirée a été un peu tardif."
+        },
+        {
+          author: "Salma",
+          city: "Djerba",
+          date: "2026-08-23",
+          rating: 5,
+          text: "La voiture était impeccable et décorée avec goût. Le chauffeur est arrivé à l’heure et a été très professionnel."
+        },
+        {
+          author: "Mehdi",
+          city: "Mahdia",
+          date: "2026-09-12",
+          rating: 4,
+          text: "Le trajet entre la maison et la salle s’est fait sans stress. Le véhicule correspondait exactement aux photos."
+        }
+      ],
+      status: "published",
+      demo: true,
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
+    },
+    {
+      id: "svc-demo-patisseries-1",
+      providerId: "prov-demo-patisseries-1",
+      category: "patisseries-gateaux",
+      title: "Pièce montée et assortiment de pâtisseries",
+      description: "Wedding cake à trois étages et plateau de pâtisseries tunisiennes.",
+      governorate: "Nabeul",
+      city: "Nabeul",
+      zone: "Cap Bon",
+      price: 650,
+      currency: "TND",
+      pricingUnit: "forfait",
+      availabilityNote: "Commande 2 semaines à l’avance.",
+      image: "images/providers/patisseries-gateaux-1.jpg",
+      rating: 4.7,
+      reviewCount: 3,
+      reviews: [
+        {
+          author: "Sami",
+          city: "Nabeul",
+          date: "2026-01-18",
+          rating: 5,
+          text: "La pièce montée était aussi belle que délicieuse. Les pâtisseries étaient fraîches et bien présentées."
+        },
+        {
+          author: "Hela",
+          city: "Ariana",
+          date: "2026-02-07",
+          rating: 5,
+          text: "Le gâteau avait exactement le goût demandé. La livraison en salle s’est faite à l’heure."
+        },
+        {
+          author: "Oussama",
+          city: "Ben Arous",
+          date: "2026-03-22",
+          rating: 4,
+          text: "Les portions étaient généreuses pour les invités. Le décor du gâteau était un peu différent de la maquette."
+        }
+      ],
+      status: "published",
+      demo: true,
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
+    },
+    {
+      id: "svc-demo-patisseries-2",
+      providerId: "prov-demo-patisseries-2",
+      category: "patisseries-gateaux",
+      title: "Gâteau de mariage personnalisé",
+      description: "Gâteau sur mesure, décor floral et livraison en salle.",
+      governorate: "Sfax",
+      city: "Sfax",
+      zone: "Centre",
+      price: 480,
+      currency: "TND",
+      pricingUnit: "forfait",
+      availabilityNote: "Dégustation sur rendez-vous.",
+      image: "images/providers/patisseries-gateaux-2.jpg",
+      rating: 4.7,
+      reviewCount: 3,
+      reviews: [
+        {
+          author: "Meriem",
+          city: "Sfax",
+          date: "2026-04-11",
+          rating: 5,
+          text: "Le gâteau avait exactement le goût demandé. La livraison en salle s’est faite à l’heure."
+        },
+        {
+          author: "Achref",
+          city: "Sousse",
+          date: "2026-05-16",
+          rating: 4,
+          text: "Les portions étaient généreuses pour les invités. Le décor du gâteau était un peu différent de la maquette."
+        },
+        {
+          author: "Amira",
+          city: "Monastir",
+          date: "2026-06-06",
+          rating: 5,
+          text: "La pièce montée était aussi belle que délicieuse. Les pâtisseries étaient fraîches et bien présentées."
+        }
+      ],
+      status: "published",
+      demo: true,
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
+    },
+    {
+      id: "svc-demo-patisseries-3",
+      providerId: "prov-demo-patisseries-3",
+      category: "patisseries-gateaux",
+      title: "Buffet de douceurs pour 150 invités",
+      description: "Assortiment de mignardises, pièce montée et présentation en buffet.",
+      governorate: "Tunis",
+      city: "Tunis",
+      zone: "Grand Tunis",
+      price: 900,
+      currency: "TND",
+      pricingUnit: "forfait",
+      availabilityNote: "Livraison et installation incluses.",
+      image: "images/providers/patisseries-gateaux-3.jpg",
+      rating: 4.3,
+      reviewCount: 3,
+      reviews: [
+        {
+          author: "Yassine",
+          city: "Tunis",
+          date: "2026-07-19",
+          rating: 4,
+          text: "Les portions étaient généreuses pour les invités. Le décor du gâteau était un peu différent de la maquette."
+        },
+        {
+          author: "Salma",
+          city: "Djerba",
+          date: "2026-08-23",
+          rating: 5,
+          text: "La pièce montée était aussi belle que délicieuse. Les pâtisseries étaient fraîches et bien présentées."
+        },
+        {
+          author: "Mehdi",
+          city: "Mahdia",
+          date: "2026-09-12",
+          rating: 4,
+          text: "Le gâteau avait exactement le goût demandé. La livraison en salle s’est faite à l’heure."
+        }
+      ],
+      status: "published",
+      demo: true,
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
+    },
+    {
+      id: "svc-demo-robes-1",
+      providerId: "prov-demo-robes-1",
+      category: "robes-de-mariee",
+      title: "Robe de mariée sur mesure",
+      description: "Création sur mesure, trois essayages et retouches incluses.",
+      governorate: "Sfax",
+      city: "Sfax",
+      zone: "Centre",
+      price: 1800,
+      currency: "TND",
+      pricingUnit: "forfait",
+      availabilityNote: "Délai de création de 3 mois.",
+      image: "images/providers/robes-de-mariee-1.jpg",
+      rating: 4.7,
+      reviewCount: 3,
+      reviews: [
+        {
+          author: "Walid",
+          city: "Sfax",
+          date: "2026-01-18",
+          rating: 5,
+          text: "La robe était confortable et superbement finie. Les essayages ont été bien organisés."
+        },
+        {
+          author: "Ghada",
+          city: "Ariana",
+          date: "2026-02-07",
+          rating: 5,
+          text: "Les retouches ont été faites rapidement. Le tissu tombait parfaitement."
+        },
+        {
+          author: "Fares",
+          city: "Ben Arous",
+          date: "2026-03-22",
+          rating: 4,
+          text: "Les conseils de l’atelier nous ont beaucoup aidés. Le délai de retouche a été un peu juste avant le jour J."
+        }
+      ],
+      status: "published",
+      demo: true,
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
+    },
+    {
+      id: "svc-demo-robes-2",
+      providerId: "prov-demo-robes-2",
+      category: "robes-de-mariee",
+      title: "Location de robe de mariée",
+      description: "Robe de collection en location, nettoyage et retouches légères.",
+      governorate: "Tunis",
+      city: "Tunis",
+      zone: "Grand Tunis",
+      price: 900,
+      currency: "TND",
+      pricingUnit: "forfait",
+      availabilityNote: "Caution demandée à la réservation.",
+      image: "images/providers/robes-de-mariee-2.jpg",
+      rating: 4.7,
+      reviewCount: 3,
+      reviews: [
+        {
+          author: "Nour",
+          city: "Tunis",
+          date: "2026-04-11",
+          rating: 5,
+          text: "Les retouches ont été faites rapidement. Le tissu tombait parfaitement."
+        },
+        {
+          author: "Sami",
+          city: "Sousse",
+          date: "2026-05-16",
+          rating: 4,
+          text: "Les conseils de l’atelier nous ont beaucoup aidés. Le délai de retouche a été un peu juste avant le jour J."
+        },
+        {
+          author: "Hela",
+          city: "Monastir",
+          date: "2026-06-06",
+          rating: 5,
+          text: "La robe était confortable et superbement finie. Les essayages ont été bien organisés."
+        }
+      ],
+      status: "published",
+      demo: true,
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
+    },
+    {
+      id: "svc-demo-robes-3",
+      providerId: "prov-demo-robes-3",
+      category: "robes-de-mariee",
+      title: "Robe sirène et voile brodé",
+      description: "Robe sirène, voile brodé et accessoires pour le jour J.",
+      governorate: "Sousse",
+      city: "Sousse",
+      zone: "Sahel",
+      price: 1500,
+      currency: "TND",
+      pricingUnit: "forfait",
+      availabilityNote: "Essayage sur rendez-vous.",
+      image: "images/providers/robes-de-mariee-3.jpg",
+      rating: 4.3,
+      reviewCount: 3,
+      reviews: [
+        {
+          author: "Oussama",
+          city: "Sousse",
+          date: "2026-07-19",
+          rating: 4,
+          text: "Les conseils de l’atelier nous ont beaucoup aidés. Le délai de retouche a été un peu juste avant le jour J."
+        },
+        {
+          author: "Meriem",
+          city: "Djerba",
+          date: "2026-08-23",
+          rating: 5,
+          text: "La robe était confortable et superbement finie. Les essayages ont été bien organisés."
+        },
+        {
+          author: "Achref",
+          city: "Mahdia",
+          date: "2026-09-12",
+          rating: 4,
+          text: "Les retouches ont été faites rapidement. Le tissu tombait parfaitement."
+        }
+      ],
+      status: "published",
+      demo: true,
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
+    },
+    {
+      id: "svc-demo-coiffeurs-1",
+      providerId: "prov-demo-coiffeurs-1",
+      category: "coiffeurs",
+      title: "Chignon de mariée et essai",
+      description: "Chignon sculpté, essai préalable et fixation longue tenue.",
+      governorate: "Tunis",
+      city: "Tunis",
+      zone: "Grand Tunis",
+      price: 280,
+      currency: "TND",
+      pricingUnit: "forfait",
+      availabilityNote: "Essai inclus dans le forfait.",
+      image: "images/providers/coiffeurs-1.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
         {
           author: "Hatem",
           city: "Tunis",
-          date: "2026-05-03",
-          rating: 5,
-          text: "Gâteau à étages exactement comme sur le croquis, très bon goût."
-        },
-        {
-          author: "Sirine",
-          city: "Sousse",
           date: "2026-01-18",
-          rating: 4,
-          text: "Plateaux généreux, avec un bel assortiment de pâtisseries tunisiennes."
+          rating: 5,
+          text: "Le chignon a tenu toute la nuit sans bouger. La coiffeuse a écouté mes envies et proposé de bonnes idées."
         },
         {
-          author: "Aymen",
-          city: "Monastir",
+          author: "Leila",
+          city: "Ariana",
           date: "2026-02-07",
           rating: 5,
-          text: "Livraison ponctuelle et présentation très soignée."
-        }
-      ],
-      status: "published",
-      demo: true,
-      createdAt: "2026-01-07T09:25:00.000Z",
-      updatedAt: "2026-01-07T09:25:00.000Z"
-    },
-    {
-      id: "svc-demo-patisserie-3",
-      providerId: "prov-demo-patisserie",
-      category: "patisseries-gateaux",
-      title: "Plateaux de pâtisseries tunisiennes",
-      description: "Exemple de plateaux fictifs de pâtisseries traditionnelles pour le café de la réception. La quantité par plateau est à convenir.",
-      governorate: "Nabeul",
-      city: "Nabeul",
-      zone: "Cap Bon et Grand Tunis",
-      price: 12,
-      currency: "TND",
-      pricingUnit: "personne",
-      availabilityNote: "",
-      image: "images/about-atelier.jpg",
-      rating: 4.3,
-      reviewCount: 3,
-      reviews: [
-        {
-          author: "Sirine",
-          city: "Sousse",
-          date: "2026-01-18",
-          rating: 4,
-          text: "Plateaux généreux, avec un bel assortiment de pâtisseries tunisiennes."
+          text: "L’essai a permis de valider la coiffure sereinement. Le rendu était élégant et naturel."
         },
         {
-          author: "Aymen",
-          city: "Monastir",
-          date: "2026-02-07",
-          rating: 5,
-          text: "Livraison ponctuelle et présentation très soignée."
-        },
-        {
-          author: "Nour",
-          city: "Sfax",
+          author: "Anis",
+          city: "Ben Arous",
           date: "2026-03-22",
           rating: 4,
-          text: "Bonne qualité, un peu sucré pour certains invités."
+          text: "Le rendez-vous a commencé à l’heure. La fixation a demandé quelques retouches en fin de soirée."
         }
       ],
       status: "published",
       demo: true,
-      createdAt: "2026-01-07T09:26:00.000Z",
-      updatedAt: "2026-01-07T09:26:00.000Z"
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
     },
     {
-      id: "svc-demo-robes",
-      providerId: "prov-demo-robes",
-      category: "robes-de-mariee",
-      title: "Robe de mariée et retouches",
-      description: "Exemple de prestation fictive en boutique : choix d’une robe de mariée et retouches. Les collections, tailles et conditions de location ne sont pas renseignées.",
-      governorate: "Sfax",
-      city: "Sfax",
-      zone: "Sfax et centre de la Tunisie",
-      price: 2500,
+      id: "svc-demo-coiffeurs-2",
+      providerId: "prov-demo-coiffeurs-2",
+      category: "coiffeurs",
+      title: "Coiffure mariée et accompagnement",
+      description: "Coiffure sur mesure, accessoires et retouches avant la cérémonie.",
+      governorate: "Monastir",
+      city: "Monastir",
+      zone: "Sahel",
+      price: 320,
       currency: "TND",
       pricingUnit: "forfait",
-      availabilityNote: "Essayages sur rendez-vous — disponibilité à confirmer.",
-      image: "images/cat-robes-de-mariee.jpg",
+      availabilityNote: "Déplacement inclus à Monastir.",
+      image: "images/providers/coiffeurs-2.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
         {
-          author: "Amira",
-          city: "Tunis",
-          date: "2026-05-03",
-          rating: 5,
-          text: "Robe superbe et retouches rapides. Je me suis sentie très bien."
-        },
-        {
-          author: "Salma",
-          city: "Sfax",
-          date: "2026-01-18",
-          rating: 5,
-          text: "Grand choix d’essayages et conseils honnêtes."
-        },
-        {
           author: "Mariem",
-          city: "Sousse",
-          date: "2026-02-07",
-          rating: 4,
-          text: "Location simple et accessoires bien entretenus."
-        }
-      ],
-      status: "published",
-      demo: true,
-      createdAt: "2026-01-07T09:27:00.000Z",
-      updatedAt: "2026-01-07T09:27:00.000Z"
-    },
-    {
-      id: "svc-demo-robes-2",
-      providerId: "prov-demo-robes",
-      category: "robes-de-mariee",
-      title: "Robe de soirée pour la henné",
-      description: "Exemple de robe fictive pour la soirée de henné, avec accessoires assortis. Les tailles disponibles et la durée de location restent à préciser.",
-      governorate: "Sfax",
-      city: "Sfax",
-      zone: "Sfax et centre de la Tunisie",
-      price: 900,
-      currency: "TND",
-      pricingUnit: "forfait",
-      availabilityNote: "",
-      image: "images/gallery-bridal-gowns.jpg",
-      rating: 4.3,
-      reviewCount: 3,
-      reviews: [
-        {
-          author: "Salma",
-          city: "Sfax",
-          date: "2026-01-18",
-          rating: 5,
-          text: "Grand choix d’essayages et conseils honnêtes."
-        },
-        {
-          author: "Mariem",
-          city: "Sousse",
-          date: "2026-02-07",
-          rating: 4,
-          text: "Location simple et accessoires bien entretenus."
-        },
-        {
-          author: "Sirine",
           city: "Monastir",
-          date: "2026-03-22",
-          rating: 4,
-          text: "La robe de henné était très confortable pour danser."
-        }
-      ],
-      status: "published",
-      demo: true,
-      createdAt: "2026-01-07T09:28:00.000Z",
-      updatedAt: "2026-01-07T09:28:00.000Z"
-    },
-    {
-      id: "svc-demo-robes-3",
-      providerId: "prov-demo-robes",
-      category: "robes-de-mariee",
-      title: "Location de robe et accessoires",
-      description: "Exemple de formule fictive de location courte durée, avec voile et bijoux. Le nettoyage et la caution sont à convenir.",
-      governorate: "Sfax",
-      city: "Sfax",
-      zone: "Sfax et centre de la Tunisie",
-      price: 1200,
-      currency: "TND",
-      pricingUnit: "forfait",
-      availabilityNote: "",
-      image: "images/hero-wedding.jpg",
-      rating: 4.3,
-      reviewCount: 3,
-      reviews: [
-        {
-          author: "Mariem",
-          city: "Sousse",
-          date: "2026-02-07",
-          rating: 4,
-          text: "Location simple et accessoires bien entretenus."
-        },
-        {
-          author: "Sirine",
-          city: "Monastir",
-          date: "2026-03-22",
-          rating: 4,
-          text: "La robe de henné était très confortable pour danser."
-        },
-        {
-          author: "Nour",
-          city: "Nabeul",
           date: "2026-04-11",
           rating: 5,
-          text: "Ajustements réalisés en deux rendez-vous, sans stress."
+          text: "L’essai a permis de valider la coiffure sereinement. Le rendu était élégant et naturel."
+        },
+        {
+          author: "Bilel",
+          city: "Sousse",
+          date: "2026-05-16",
+          rating: 4,
+          text: "Le rendez-vous a commencé à l’heure. La fixation a demandé quelques retouches en fin de soirée."
+        },
+        {
+          author: "Sirine",
+          city: "Monastir",
+          date: "2026-06-06",
+          rating: 5,
+          text: "Le chignon a tenu toute la nuit sans bouger. La coiffeuse a écouté mes envies et proposé de bonnes idées."
         }
       ],
       status: "published",
       demo: true,
-      createdAt: "2026-01-07T09:29:00.000Z",
-      updatedAt: "2026-01-07T09:29:00.000Z"
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
     },
     {
-      id: "svc-demo-coiffure",
-      providerId: "prov-demo-coiffure",
+      id: "svc-demo-coiffeurs-3",
+      providerId: "prov-demo-coiffeurs-3",
       category: "coiffeurs",
-      title: "Chignon mariée et finitions",
-      description: "Exemple de prestation de coiffure fictive : chignon, finitions et tenue de la coiffure. L’essai et le déplacement restent à préciser.",
-      governorate: "Tunis",
-      city: "Tunis",
-      zone: "Grand Tunis",
+      title: "Chignon souple et soin capillaire",
+      description: "Soin, brushing et chignon souple pour la mariée.",
+      governorate: "Sfax",
+      city: "Sfax",
+      zone: "Centre",
+      price: 240,
+      currency: "TND",
+      pricingUnit: "forfait",
+      availabilityNote: "Forfait valable en salon.",
+      image: "images/providers/coiffeurs-3.jpg",
+      rating: 4.3,
+      reviewCount: 3,
+      reviews: [
+        {
+          author: "Walid",
+          city: "Sfax",
+          date: "2026-07-19",
+          rating: 4,
+          text: "Le rendez-vous a commencé à l’heure. La fixation a demandé quelques retouches en fin de soirée."
+        },
+        {
+          author: "Ghada",
+          city: "Djerba",
+          date: "2026-08-23",
+          rating: 5,
+          text: "Le chignon a tenu toute la nuit sans bouger. La coiffeuse a écouté mes envies et proposé de bonnes idées."
+        },
+        {
+          author: "Fares",
+          city: "Mahdia",
+          date: "2026-09-12",
+          rating: 4,
+          text: "L’essai a permis de valider la coiffure sereinement. Le rendu était élégant et naturel."
+        }
+      ],
+      status: "published",
+      demo: true,
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
+    },
+    {
+      id: "svc-demo-autres-1",
+      providerId: "prov-demo-autres-1",
+      category: "autres-services",
+      title: "Faire-part et papeterie de mariage",
+      description: "Faire-part, menus, marque-places et calligraphie personnalisée.",
+      governorate: "Médenine",
+      city: "Médenine",
+      zone: "Djerba",
       price: 350,
       currency: "TND",
       pricingUnit: "forfait",
-      availabilityNote: "Disponibilité indicative : juillet 2027.",
-      image: "images/cat-coiffeurs.jpg",
+      availabilityNote: "Maquette offerte avant impression.",
+      image: "images/providers/autres-services-1.jpg",
       rating: 4.7,
       reviewCount: 3,
       reviews: [
         {
-          author: "Rania",
-          city: "Tunis",
+          author: "Walid",
+          city: "Médenine",
           date: "2026-01-18",
           rating: 5,
-          text: "Chignon impeccable qui a tenu toute la nuit."
+          text: "Les faire-part étaient raffinés et bien imprimés. La calligraphie a donné une vraie personnalité aux menus."
         },
         {
-          author: "Ines",
+          author: "Ghada",
           city: "Ariana",
           date: "2026-02-07",
           rating: 5,
-          text: "Coiffure de cérémonie très élégante, avec de belles finitions."
+          text: "Le décor de henné était traditionnel et soigné. Les cadeaux invités ont été très appréciés."
         },
         {
-          author: "Farah",
-          city: "Sousse",
+          author: "Fares",
+          city: "Ben Arous",
           date: "2026-03-22",
           rating: 4,
-          text: "Déplacement à domicile bien organisé, ponctuel et agréable."
+          text: "La livraison a respecté le délai annoncé. Quelques étiquettes étaient légèrement différentes en couleur."
         }
       ],
       status: "published",
       demo: true,
-      createdAt: "2026-01-07T09:30:00.000Z",
-      updatedAt: "2026-01-07T09:30:00.000Z"
-    },
-    {
-      id: "svc-demo-coiffure-2",
-      providerId: "prov-demo-coiffure",
-      category: "coiffeurs",
-      title: "Coiffure de cérémonie",
-      description: "Exemple de coiffure fictive pour la cérémonie, avec accessoires et fixation durable. Le style et le temps de préparation sont à convenir.",
-      governorate: "Tunis",
-      city: "Tunis",
-      zone: "Grand Tunis",
-      price: 250,
-      currency: "TND",
-      pricingUnit: "forfait",
-      availabilityNote: "",
-      image: "images/cat-maquillage-beaute.jpg",
-      rating: 4.7,
-      reviewCount: 3,
-      reviews: [
-        {
-          author: "Ines",
-          city: "Ariana",
-          date: "2026-02-07",
-          rating: 5,
-          text: "Coiffure de cérémonie très élégante, avec de belles finitions."
-        },
-        {
-          author: "Farah",
-          city: "Sousse",
-          date: "2026-03-22",
-          rating: 4,
-          text: "Déplacement à domicile bien organisé, ponctuel et agréable."
-        },
-        {
-          author: "Sirine",
-          city: "Sfax",
-          date: "2026-04-11",
-          rating: 5,
-          text: "Bon conseil sur la tenue des cheveux selon la robe."
-        }
-      ],
-      status: "published",
-      demo: true,
-      createdAt: "2026-01-07T09:31:00.000Z",
-      updatedAt: "2026-01-07T09:31:00.000Z"
-    },
-    {
-      id: "svc-demo-coiffure-3",
-      providerId: "prov-demo-coiffure",
-      category: "coiffeurs",
-      title: "Coiffure et maquillage à domicile",
-      description: "Exemple de prestation fictive à domicile pour la mariée et deux proches. Le déplacement et le matériel restent à confirmer.",
-      governorate: "Tunis",
-      city: "Tunis",
-      zone: "Grand Tunis",
-      price: 600,
-      currency: "TND",
-      pricingUnit: "forfait",
-      availabilityNote: "",
-      image: "images/gallery-bridal-gowns.jpg",
-      rating: 4.3,
-      reviewCount: 3,
-      reviews: [
-        {
-          author: "Farah",
-          city: "Sousse",
-          date: "2026-03-22",
-          rating: 4,
-          text: "Déplacement à domicile bien organisé, ponctuel et agréable."
-        },
-        {
-          author: "Sirine",
-          city: "Sfax",
-          date: "2026-04-11",
-          rating: 5,
-          text: "Bon conseil sur la tenue des cheveux selon la robe."
-        },
-        {
-          author: "Nour",
-          city: "Monastir",
-          date: "2026-05-03",
-          rating: 4,
-          text: "Un peu d’attente entre deux coiffures, mais résultat réussi."
-        }
-      ],
-      status: "published",
-      demo: true,
-      createdAt: "2026-01-07T09:32:00.000Z",
-      updatedAt: "2026-01-07T09:32:00.000Z"
-    },
-    {
-      id: "svc-demo-autres",
-      providerId: "prov-demo-autres",
-      category: "autres-services",
-      title: "Faire-part et papeterie de mariage",
-      description: "Exemple de prestation fictive : conception de faire-part et de papeterie pour le mariage. Les quantités, modèles et délais restent à définir.",
-      governorate: "Médenine",
-      city: "Médenine",
-      zone: "Sud tunisien",
-      price: 600,
-      currency: "TND",
-      pricingUnit: "forfait",
-      availabilityNote: "",
-      image: "images/cat-autres-services.jpg",
-      rating: 4.7,
-      reviewCount: 3,
-      reviews: [
-        {
-          author: "Amira",
-          city: "Tunis",
-          date: "2026-02-07",
-          rating: 5,
-          text: "Faire-part très élégants, avec une belle qualité d’impression."
-        },
-        {
-          author: "Salma",
-          city: "Kairouan",
-          date: "2026-03-22",
-          rating: 5,
-          text: "Animation henné chaleureuse, appréciée de toute la famille."
-        },
-        {
-          author: "Yassine",
-          city: "Sousse",
-          date: "2026-04-11",
-          rating: 4,
-          text: "Photobooth amusant et livre d’or bien mis en valeur."
-        }
-      ],
-      status: "published",
-      demo: true,
-      createdAt: "2026-01-07T09:33:00.000Z",
-      updatedAt: "2026-01-07T09:33:00.000Z"
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
     },
     {
       id: "svc-demo-autres-2",
-      providerId: "prov-demo-autres",
+      providerId: "prov-demo-autres-2",
       category: "autres-services",
-      title: "Animation henné et négafa",
-      description: "Exemple de prestation fictive autour de la soirée de henné : animation, installation et accompagnement. Le contenu exact reste à préciser.",
-      governorate: "Médenine",
-      city: "Médenine",
-      zone: "Sud tunisien",
-      price: 1200,
+      title: "Animation henné et cérémonie traditionnelle",
+      description: "Décor de henné, animation et accompagnement de la cérémonie.",
+      governorate: "Tunis",
+      city: "Tunis",
+      zone: "Grand Tunis",
+      price: 500,
       currency: "TND",
       pricingUnit: "forfait",
-      availabilityNote: "Disponibilité indicative : avril 2027.",
-      image: "images/landing-planning.jpg",
-      rating: 4.3,
+      availabilityNote: "Décor installé à domicile.",
+      image: "images/providers/autres-services-2.jpg",
+      rating: 4.7,
       reviewCount: 3,
       reviews: [
         {
-          author: "Salma",
-          city: "Kairouan",
-          date: "2026-03-22",
-          rating: 5,
-          text: "Animation henné chaleureuse, appréciée de toute la famille."
-        },
-        {
-          author: "Yassine",
-          city: "Sousse",
+          author: "Nour",
+          city: "Tunis",
           date: "2026-04-11",
-          rating: 4,
-          text: "Photobooth amusant et livre d’or bien mis en valeur."
+          rating: 5,
+          text: "Le décor de henné était traditionnel et soigné. Les cadeaux invités ont été très appréciés."
         },
         {
-          author: "Mehdi",
-          city: "Sfax",
-          date: "2026-05-03",
+          author: "Sami",
+          city: "Sousse",
+          date: "2026-05-16",
           rating: 4,
-          text: "Livraison des papeteries dans les délais, bon suivi."
+          text: "La livraison a respecté le délai annoncé. Quelques étiquettes étaient légèrement différentes en couleur."
+        },
+        {
+          author: "Hela",
+          city: "Monastir",
+          date: "2026-06-06",
+          rating: 5,
+          text: "Les faire-part étaient raffinés et bien imprimés. La calligraphie a donné une vraie personnalité aux menus."
         }
       ],
       status: "published",
       demo: true,
-      createdAt: "2026-01-07T09:34:00.000Z",
-      updatedAt: "2026-01-07T09:34:00.000Z"
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
     },
     {
       id: "svc-demo-autres-3",
-      providerId: "prov-demo-autres",
+      providerId: "prov-demo-autres-3",
       category: "autres-services",
-      title: "Photobooth et livre d’or",
-      description: "Exemple de location fictive d’un photobooth avec accessoires et livre d’or personnalisé. La durée et les tirages inclus sont à convenir.",
-      governorate: "Médenine",
-      city: "Médenine",
-      zone: "Sud tunisien",
-      price: 950,
+      title: "Outia et cadeaux invités",
+      description: "Plateaux d’outia, emballages et étiquettes personnalisées.",
+      governorate: "Nabeul",
+      city: "Nabeul",
+      zone: "Cap Bon",
+      price: 420,
       currency: "TND",
       pricingUnit: "forfait",
-      availabilityNote: "",
-      image: "images/about-atelier.jpg",
+      availabilityNote: "Commande minimum de 20 plateaux.",
+      image: "images/providers/autres-services-3.jpg",
       rating: 4.3,
       reviewCount: 3,
       reviews: [
         {
-          author: "Yassine",
-          city: "Sousse",
-          date: "2026-04-11",
-          rating: 4,
-          text: "Photobooth amusant et livre d’or bien mis en valeur."
-        },
-        {
-          author: "Mehdi",
-          city: "Sfax",
-          date: "2026-05-03",
-          rating: 4,
-          text: "Livraison des papeteries dans les délais, bon suivi."
-        },
-        {
-          author: "Rania",
+          author: "Oussama",
           city: "Nabeul",
-          date: "2026-01-18",
+          date: "2026-07-19",
+          rating: 4,
+          text: "La livraison a respecté le délai annoncé. Quelques étiquettes étaient légèrement différentes en couleur."
+        },
+        {
+          author: "Meriem",
+          city: "Djerba",
+          date: "2026-08-23",
           rating: 5,
-          text: "Très bonnes idées de détails pour personnaliser la soirée."
+          text: "Les faire-part étaient raffinés et bien imprimés. La calligraphie a donné une vraie personnalité aux menus."
+        },
+        {
+          author: "Achref",
+          city: "Mahdia",
+          date: "2026-09-12",
+          rating: 4,
+          text: "Le décor de henné était traditionnel et soigné. Les cadeaux invités ont été très appréciés."
         }
       ],
       status: "published",
       demo: true,
-      createdAt: "2026-01-07T09:35:00.000Z",
-      updatedAt: "2026-01-07T09:35:00.000Z"
+      createdAt: "2026-01-07T09:00:00.000Z",
+      updatedAt: "2026-01-07T09:00:00.000Z"
     }
   ];
+
+  function governorateSlug(value) {
+    return String(value || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
 
   var categoryBySlug = {};
   CATEGORIES.forEach(function (category) {
     categoryBySlug[category.slug] = category;
   });
 
+  var governorateBySlug = {};
+  GOVERNORATES.forEach(function (governorate) {
+    governorateBySlug[governorateSlug(governorate)] = governorate;
+  });
+
   return {
     CATEGORIES: CATEGORIES,
     CATEGORY_BY_SLUG: categoryBySlug,
     GOVERNORATES: GOVERNORATES,
+    GOVERNORATE_BY_SLUG: governorateBySlug,
+    governorateSlug: governorateSlug,
     PRICING_UNITS: PRICING_UNITS,
     ILLUSTRATIONS: ILLUSTRATIONS,
     DEMO_PASSWORD: DEMO_PASSWORD,
@@ -2106,6 +2530,6 @@ window.ThreeAresliData = (function () {
     DEMO_USERS: DEMO_USERS,
     DEMO_PROVIDERS: DEMO_PROVIDERS,
     DEMO_SERVICES: DEMO_SERVICES,
-    DEMO_SEED_VERSION: "2026-11-29-v3"
+    DEMO_SEED_VERSION: "2026-11-29-v4"
   };
 })();
