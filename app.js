@@ -902,8 +902,54 @@
     galleryMain.appendChild(mainImage);
     gallery.appendChild(galleryMain);
 
+    var thumbs = null;
+    var currentIndex = 0;
+
+    function showImage(index) {
+      currentIndex = (index + galleryImages.length) % galleryImages.length;
+      mainImage.src = galleryImages[currentIndex];
+      mainImage.alt = provider.businessName + " — photo " + (currentIndex + 1);
+      if (thumbs) {
+        Array.prototype.forEach.call(thumbs.children, function (button, position) {
+          button.setAttribute("aria-pressed", String(position + 1 === currentIndex));
+        });
+      }
+    }
+
     if (galleryImages.length > 1) {
-      var thumbs = el("div", "gallery-thumbs");
+      var previousButton = el("button", "gallery-nav gallery-nav--prev");
+      previousButton.type = "button";
+      previousButton.setAttribute("aria-label", "Photo précédente");
+      previousButton.innerHTML =
+        '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      previousButton.addEventListener("click", function () {
+        showImage(currentIndex - 1);
+      });
+      galleryMain.appendChild(previousButton);
+
+      var nextButton = el("button", "gallery-nav gallery-nav--next");
+      nextButton.type = "button";
+      nextButton.setAttribute("aria-label", "Photo suivante");
+      nextButton.innerHTML =
+        '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      nextButton.addEventListener("click", function () {
+        showImage(currentIndex + 1);
+      });
+      galleryMain.appendChild(nextButton);
+
+      galleryMain.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          showImage(currentIndex - 1);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          showImage(currentIndex + 1);
+        }
+      });
+    }
+
+    if (galleryImages.length > 1) {
+      thumbs = el("div", "gallery-thumbs");
       galleryImages.slice(1).forEach(function (source, index) {
         var button = el("button", "gallery-thumb");
         button.type = "button";
@@ -919,11 +965,7 @@
         image.decoding = "async";
         button.appendChild(image);
         button.addEventListener("click", function () {
-          mainImage.src = source;
-          mainImage.alt = provider.businessName + " — photo " + (index + 2);
-          Array.prototype.forEach.call(thumbs.children, function (other) {
-            other.setAttribute("aria-pressed", String(other === button));
-          });
+          showImage(index + 1);
         });
         thumbs.appendChild(button);
       });

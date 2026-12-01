@@ -4,7 +4,7 @@ from pathlib import Path
 import io, re, sys
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
-VERSION = "20261202"
+VERSION = "20261203"
 ASSETS = [
     "style.css", "data.js", "store.js", "app.js", "site-content.js", "script.js",
     "admin.js", "supabase-client.js", "supabase-3aresli.js", "3aresli-config.js",

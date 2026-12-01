@@ -1608,6 +1608,7 @@ button {
 }
 
 .gallery-main {
+  position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 10;
   background: var(--ivory-deep);
@@ -1619,6 +1620,48 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  background: rgba(36, 17, 26, 0.55);
+  color: #fff;
+  cursor: pointer;
+  transform: translateY(-50%);
+  backdrop-filter: blur(4px);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.gallery-nav:hover {
+  background: rgba(74, 31, 46, 0.88);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.gallery-nav:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.gallery-nav--prev {
+  left: 0.75rem;
+}
+
+.gallery-nav--next {
+  right: 0.75rem;
+}
+
+.gallery-nav svg {
+  width: 20px;
+  height: 20px;
 }
 
 .gallery-thumbs {
@@ -2812,6 +2855,19 @@ button {
 
   .gallery-main {
     aspect-ratio: 4 / 3;
+  }
+
+  .gallery-nav {
+    width: 34px;
+    height: 34px;
+  }
+
+  .gallery-nav--prev {
+    left: 0.5rem;
+  }
+
+  .gallery-nav--next {
+    right: 0.5rem;
   }
 }
 
