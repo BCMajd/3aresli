@@ -24,7 +24,7 @@ window.ThreeAresliData = (function () {
       short: "Menus, buffets et service pour vos invités.",
       description:
         "Menus, buffets, service à table et options pour les invités. Chaque prestataire précise sa formule et son mode de tarification.",
-      image: "images/cat-traiteurs.jpg",
+      image: "images/cat-traiteurs.webp",
       alt: "Illustration d’un service traiteur avec cloche de présentation"
     },
     {
@@ -33,7 +33,7 @@ window.ThreeAresliData = (function () {
       short: "Animation, orchestre et ambiance musicale.",
       description:
         "Groupes, DJ, sonorisation et animation de soirée. Le répertoire, le matériel et la durée sont présentés par le professionnel.",
-      image: "images/cat-musique-dj.jpg",
+      image: "images/cat-musique-dj.webp",
       alt: "Illustration de notes de musique et d’ondes sonores"
     },
     {
@@ -156,8 +156,8 @@ window.ThreeAresliData = (function () {
 
   var ILLUSTRATIONS = [
     { value: "images/cat-salles-de-mariage.jpg", label: "Salle de réception" },
-    { value: "images/cat-traiteurs.jpg", label: "Traiteur" },
-    { value: "images/cat-musique-dj.jpg", label: "Musique et DJ" },
+    { value: "images/cat-traiteurs.webp", label: "Traiteur" },
+    { value: "images/cat-musique-dj.webp", label: "Musique et DJ" },
     { value: "images/cat-photographes.jpg", label: "Photographe" },
     { value: "images/cat-decoration.jpg", label: "Décoration" },
     { value: "images/cat-maquillage-beaute.jpg", label: "Maquillage et beauté" },
