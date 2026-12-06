@@ -42,7 +42,7 @@ window.ThreeAresliData = (function () {
       short: "Reportage photo de votre journée.",
       description:
         "Reportages, portraits et souvenirs de la journée. Les formules et les livrables sont indiqués lorsque le prestataire les a renseignés.",
-      image: "images/cat-photographes.jpg",
+      image: "images/cat-photographes.webp",
       alt: "Illustration d’un appareil photo entouré de motifs décoratifs"
     },
     {
@@ -78,7 +78,7 @@ window.ThreeAresliData = (function () {
       short: "Véhicules pour les déplacements du grand jour.",
       description:
         "Véhicules décorés et transport pour le grand jour. Le modèle, les trajets et les options sont renseignés par le prestataire.",
-      image: "images/cat-voitures-de-mariage.jpg",
+      image: "images/cat-voitures-de-mariage.webp",
       alt: "Illustration d’une voiture de mariage ornée d’un cœur"
     },
     {
@@ -105,7 +105,7 @@ window.ThreeAresliData = (function () {
       short: "Coiffure, chignon et finitions.",
       description:
         "Coiffure, chignon et finitions pour les mariés. Les essais et les prestations le jour J sont présentés par le professionnel.",
-      image: "images/cat-coiffeurs.jpg",
+      image: "images/cat-coiffeurs.webp",
       alt: "Illustration de ciseaux de coiffure et de motifs dorés"
     },
     {
@@ -158,14 +158,14 @@ window.ThreeAresliData = (function () {
     { value: "images/cat-salles-de-mariage.jpg", label: "Salle de réception" },
     { value: "images/cat-traiteurs.webp", label: "Traiteur" },
     { value: "images/cat-musique-dj.webp", label: "Musique et DJ" },
-    { value: "images/cat-photographes.jpg", label: "Photographe" },
+    { value: "images/cat-photographes.webp", label: "Photographe" },
     { value: "images/cat-decoration.jpg", label: "Décoration" },
     { value: "images/cat-maquillage-beaute.jpg", label: "Maquillage et beauté" },
     { value: "images/cat-videastes.jpg", label: "Vidéaste" },
-    { value: "images/cat-voitures-de-mariage.jpg", label: "Voiture de mariage" },
+    { value: "images/cat-voitures-de-mariage.webp", label: "Voiture de mariage" },
     { value: "images/cat-patisseries-gateaux.jpg", label: "Pâtisserie et gâteau" },
     { value: "images/cat-robes-de-mariee.jpg", label: "Robe de mariée" },
-    { value: "images/cat-coiffeurs.jpg", label: "Coiffeur" },
+    { value: "images/cat-coiffeurs.webp", label: "Coiffeur" },
     { value: "images/cat-autres-services.jpg", label: "Autres services" }
   ];
 
