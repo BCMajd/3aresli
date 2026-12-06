@@ -86,7 +86,7 @@ window.ThreeAresliData = (function () {
       short: "Pièces montées et douceurs pour la réception.",
       description:
         "Pièces montées, gâteaux et douceurs pour la réception. Les saveurs, les portions et les délais sont précisés par le prestataire.",
-      image: "images/cat-patisseries-gateaux.webp",
+      image: "images/cat-patisseries-gateaux-2.webp",
       alt: "Illustration d’un gâteau de mariage à étages"
     },
     {
@@ -162,7 +162,7 @@ window.ThreeAresliData = (function () {
     { value: "images/cat-maquillage-beaute.jpg", label: "Maquillage et beauté" },
     { value: "images/cat-videastes.webp", label: "Vidéaste" },
     { value: "images/cat-voitures-de-mariage.webp", label: "Voiture de mariage" },
-    { value: "images/cat-patisseries-gateaux.webp", label: "Pâtisserie et gâteau" },
+    { value: "images/cat-patisseries-gateaux-2.webp", label: "Pâtisserie et gâteau" },
     { value: "images/cat-robes-de-mariee.webp", label: "Robe de mariée" },
     { value: "images/cat-coiffeurs.webp", label: "Coiffeur" },
     { value: "images/cat-autres-services.jpg", label: "Autres services" }
