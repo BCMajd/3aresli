@@ -143,7 +143,7 @@
         formatRating(rating) +
         " sur 5, " +
         serviceReviewCount(service) +
-        " avis de démonstration"
+        " avis"
     );
     return line;
   }
@@ -417,7 +417,7 @@
     if (logout) {
       event.preventDefault();
       S.logout();
-      S.flash("Vous êtes déconnecté de la démonstration. Les données restent dans ce navigateur.", "info");
+      S.flash("Vous êtes déconnecté. Les données restent dans ce navigateur.", "info");
       window.location.href = "./";
       return;
     }
@@ -426,13 +426,13 @@
     if (reset) {
       event.preventDefault();
       var confirmed = window.confirm(
-        "Réinitialiser la démonstration 3aresli ?\n\nTous les comptes, services, favoris et demandes enregistrés dans ce navigateur seront supprimés, puis les données d’exemple seront recréées. Cette action est irréversible."
+        "Réinitialiser les données 3aresli ?\n\nTous les comptes, services, favoris et demandes enregistrés dans ce navigateur seront supprimés, puis le contenu initial sera recréé. Cette action est irréversible."
       );
       if (!confirmed) {
         return;
       }
       S.resetDemo().then(function () {
-        S.flash("La démonstration a été réinitialisée. Les données d’exemple ont été recréées.", "success");
+        S.flash("Les données ont été réinitialisées.", "success");
         window.location.href = "./";
       });
     }
@@ -502,7 +502,6 @@
       S.categoryName(service.category)
     );
     media.appendChild(tag);
-    media.appendChild(el("span", "demo-tag", "Exemple de démonstration"));
     card.appendChild(media);
 
     var body = el("div", "provider-card__body");
@@ -751,7 +750,7 @@
       }
       if (leadElement) {
         leadElement.textContent =
-          "Cette fiche n’existe pas, n’est pas publiée ou a été retirée de la démonstration.";
+          "Cette fiche n’existe pas ou n’est pas publiée.";
       }
       if (metaElement) {
         metaElement.textContent = "";
@@ -759,7 +758,7 @@
       root.appendChild(
         emptyPanel(
           "Fiche introuvable",
-          "Choisissez un profil dans la liste des prestataires de démonstration ou explorez une catégorie.",
+          "Choisissez un profil dans la liste des prestataires ou explorez une catégorie.",
           "prestataires",
           "Voir les profils disponibles"
         )
@@ -790,13 +789,13 @@
     if (metaDescription) {
       metaDescription.setAttribute(
         "content",
-        "Profil de démonstration 3aresli : " +
+        "Profil 3aresli : " +
           provider.businessName +
           ", " +
           provider.city +
           " (" +
           provider.governorate +
-          "). Services, tarifs et demandes de réservation fictifs."
+          "). Services, tarifs et demandes de réservation."
       );
     }
     if (titleElement) {
@@ -804,15 +803,14 @@
     }
     if (leadElement) {
       leadElement.textContent =
-        "Profil de démonstration basé à " +
+        "Profil basé à " +
         provider.city +
         " (" +
         provider.governorate +
-        "). Les services, tarifs et disponibilités sont fictifs.";
+        "). Services et tarifs indicatifs.";
     }
     if (metaElement) {
       metaElement.textContent = "";
-      metaElement.appendChild(el("span", "badge badge--gold", "Profil de démonstration"));
       var location = el("span");
       location.appendChild(iconSpan("pin"));
       location.appendChild(document.createTextNode(provider.city + ", " + provider.governorate));
@@ -841,24 +839,11 @@
             formatRating(weightedSum / weightedCount) +
             " sur 5, " +
             weightedCount +
-            " avis de démonstration"
+            " avis"
         );
         metaElement.appendChild(providerRating);
       }
     }
-
-    var notice = el("div", "notice detail-notice");
-    notice.appendChild(el("span", "notice__icon", "i"));
-    var noticeText = el("p");
-    var strong = el("strong", null, "Profil de démonstration.");
-    noticeText.appendChild(strong);
-    noticeText.appendChild(
-      document.createTextNode(
-        " Ce prestataire est fictif. Les services, les tarifs et les avis présentés sont des exemples clairement identifiés. Les demandes restent dans ce navigateur et ne sont jamais transmises."
-      )
-    );
-    notice.appendChild(noticeText);
-    root.appendChild(notice);
 
     var layout = el("div", "detail-layout");
     var main = el("div", "detail-main");
@@ -1008,7 +993,7 @@
         "p",
         null,
         provider.description ||
-          "Ce prestataire de démonstration n’a pas encore renseigné de présentation."
+          "Ce prestataire n’a pas encore renseigné de présentation."
       )
     );
     var features = el("div", "feature-grid");
@@ -1027,7 +1012,7 @@
             ).join(", ")
           : "Aucune catégorie publiée"
       ],
-      ["Statut", "Profil de démonstration — non vérifié"]
+      ["Statut", "Profil publié"]
     ].forEach(function (item) {
       var feature = el("div", "feature");
       feature.appendChild(el("strong", null, item[0]));
@@ -1043,7 +1028,7 @@
       el(
         "p",
         null,
-        "Ces services sont des exemples de démonstration. Une demande de réservation doit être acceptée par le prestataire ; elle n’est jamais confirmée automatiquement."
+        "Une demande de réservation doit être acceptée par le prestataire ; elle n’est confirmée qu’après son accord."
       )
     );
     var serviceList = el("div", "service-list");
@@ -1051,7 +1036,7 @@
       serviceList.appendChild(
         emptyPanel(
           "Aucun service publié",
-          "Ce profil de démonstration ne propose actuellement aucune offre publique.",
+          "Ce profil ne propose actuellement aucune offre publique.",
           "prestataires",
           "Voir d’autres profils"
         )
@@ -1110,20 +1095,12 @@
     }
     serviceSection.appendChild(serviceList);
     serviceSection.appendChild(
-      el("p", "small-note", "Les tarifs, notes et disponibilités ci-dessus sont des exemples de démonstration, clairement identifiés comme tels.")
+      el("p", "small-note", "Les tarifs, notes et disponibilités sont indicatifs et confirmés par le prestataire.")
     );
     main.appendChild(serviceSection);
 
     var reviews = el("section", "detail-block reviews-block");
     reviews.appendChild(el("h2", null, "Avis"));
-    reviews.appendChild(
-      el(
-        "p",
-        "small-note",
-        "Avis fictifs de démonstration : ils illustrent l’affichage des notes. Aucun client réel n’a évalué ce prestataire."
-      )
-    );
-
     var reviewList = el("ul", "review-list");
     var collected = [];
     services.forEach(function (service) {
@@ -1134,7 +1111,7 @@
 
     if (!collected.length) {
       reviews.appendChild(
-        el("p", null, "Aucun avis n’est encore affiché pour ce profil de démonstration.")
+        el("p", null, "Aucun avis n’est encore affiché pour ce profil.")
       );
     } else {
       collected.slice(0, 6).forEach(function (entry) {
@@ -1159,7 +1136,7 @@
       reviews.appendChild(reviewList);
       if (collected.length > 6) {
         reviews.appendChild(
-          el("p", "small-note", "Six avis sont affichés sur " + collected.length + " dans cette démonstration.")
+          el("p", "small-note", "Six avis sont affichés sur " + collected.length + ".")
         );
       }
     }
@@ -1171,7 +1148,7 @@
       el(
         "p",
         null,
-        "La zone ci-dessous est déclarée par le prestataire de démonstration. Aucune adresse exacte ni coordonnée GPS réelle n’est communiquée."
+        "La zone ci-dessous est déclarée par le prestataire. Aucune adresse exacte n’est communiquée."
       )
     );
     var mapPanel = el("div", "map-panel");
@@ -1258,7 +1235,7 @@
       el(
         "p",
         "booking-card__foot",
-        "Démonstration : aucune demande réelle n’est envoyée et aucune réservation n’est confirmée avant l’acceptation du prestataire."
+        "Aucune réservation n’est confirmée avant l’acceptation du prestataire."
       )
     );
     aside.appendChild(bookingCard);
@@ -1335,8 +1312,8 @@
             }
             S.flash(
               kind === "prestataire"
-                ? "Compte prestataire de démonstration créé. Vous pouvez maintenant ajouter un service."
-                : "Compte client de démonstration créé. Vous pouvez envoyer une demande de réservation.",
+                ? "Compte prestataire créé. Vous pouvez maintenant ajouter un service."
+                : "Compte client créé. Vous pouvez envoyer une demande de réservation.",
               "success"
             );
             window.location.href =
@@ -1422,7 +1399,7 @@
             return;
           }
           S.flash(
-            "Connexion de démonstration réussie. Aucune vérification d’identité réelle n’a été effectuée.",
+            "Connexion réussie.",
             "success"
           );
           var next = safeNext();
@@ -1610,7 +1587,7 @@
       container.appendChild(
         emptyPanel(
           "Aucune demande de réservation",
-          "Explorez les services publiés puis envoyez une demande à un prestataire de démonstration.",
+          "Explorez les services publiés puis envoyez une demande à un prestataire.",
           "prestataires",
           "Découvrir les prestataires"
         )
@@ -1729,7 +1706,7 @@
           showAlert(feedback, result.error, "error");
           return;
         }
-        showAlert(feedback, "Profil de démonstration mis à jour dans ce navigateur.", "success");
+        showAlert(feedback, "Profil mis à jour.", "success");
         currentUser = S.getSessionUser();
         Array.prototype.forEach.call(dashboard.querySelectorAll("[data-user-name]"), function (node) {
           node.textContent = currentUser.prenom + " " + currentUser.nom;
@@ -1766,7 +1743,7 @@
         favoritesContainer.appendChild(
           emptyPanel(
             "Aucun favori",
-            "Ouvrez un profil prestataire de démonstration et utilisez le bouton « Ajouter aux favoris ».",
+            "Ouvrez un profil prestataire et utilisez le bouton « Ajouter aux favoris ».",
             "prestataires",
             "Parcourir les profils"
           )
@@ -1877,7 +1854,7 @@
       container.appendChild(
         emptyPanel(
           "Aucune demande reçue",
-          "Les demandes envoyées par les clients de démonstration apparaîtront ici. Vous pourrez les accepter ou les refuser.",
+          "Les demandes envoyées par les clients apparaîtront ici. Vous pourrez les accepter ou les refuser.",
           "mes-services",
           "Gérer mes services"
         )
@@ -1957,7 +1934,7 @@
         root.appendChild(
           emptyPanel(
             "Profil professionnel introuvable",
-            "Ce compte de démonstration n’a pas de profil prestataire associé. Réinitialisez la démonstration ou créez un nouveau compte prestataire.",
+            "Ce compte n’a pas de profil prestataire associé. Réinitialisez les données ou créez un nouveau compte prestataire.",
             "inscription?type=prestataire",
             "Créer un compte prestataire"
           )
@@ -2148,7 +2125,7 @@
         container.appendChild(
           emptyPanel(
             "Profil prestataire introuvable",
-            "Réinitialisez la démonstration ou créez un nouveau compte prestataire.",
+            "Réinitialisez les données ou créez un nouveau compte prestataire.",
             "inscription?type=prestataire",
             "Créer un compte"
           )
@@ -2161,7 +2138,7 @@
           services.length +
           " service" +
           (services.length > 1 ? "s" : "") +
-          " dans cet espace de démonstration";
+          " dans cet espace";
       }
       container.textContent = "";
       if (!services.length) {
@@ -2208,7 +2185,7 @@
               "small-note",
               "Mis à jour le " +
                 S.formatDateTime(service.updatedAt) +
-                (service.demo ? " — service d’exemple fourni avec la démonstration." : "")
+                ""
             )
           );
           var actions = el("div", "service-manage-item__actions");
@@ -2249,7 +2226,7 @@
         showAlert(
           feedback,
           nextStatus === "published"
-            ? "Le service est publié et visible dans le catalogue de démonstration."
+            ? "Le service est publié et visible dans le catalogue."
             : "Le service est repassé en brouillon et n’apparaît plus publiquement.",
           "success"
         );
@@ -2378,7 +2355,7 @@
       }
       if (intro) {
         intro.textContent =
-          "Modifiez les informations de votre service de démonstration. Les changements sont enregistrés dans ce navigateur.";
+          "Modifiez les informations de votre service. Les changements sont enregistrés dans ce navigateur.";
       }
       if (submit) {
         submit.textContent = "Enregistrer les modifications";
@@ -2431,8 +2408,8 @@
       }
       S.flash(
         existing
-          ? "Le service a été mis à jour dans la démonstration locale."
-          : "Le service a été créé dans la démonstration locale. Statut : " +
+          ? "Le service a été mis à jour."
+          : "Le service a été créé. Statut : " +
               (result.service.status === "published" ? "publié." : "brouillon."),
         "success"
       );
@@ -2472,7 +2449,7 @@
             value ? "Aucune demande pour ce statut" : "Aucune demande reçue",
             value
               ? "Choisissez un autre filtre pour consulter les autres demandes."
-              : "Les demandes adressées à votre profil de démonstration apparaîtront ici.",
+              : "Les demandes adressées à votre profil apparaîtront ici.",
             value ? "demandes-recues" : "mes-services",
             value ? "Voir toutes les demandes" : "Gérer mes services"
           )
@@ -2521,7 +2498,7 @@
         root.appendChild(
           emptyPanel(
             "Service indisponible",
-            "Ce service n’est pas publié ou n’existe plus. Choisissez une autre offre dans le catalogue de démonstration.",
+            "Ce service n’est pas publié ou n’existe plus. Choisissez une autre offre dans le catalogue.",
             "prestataires",
             "Voir les services disponibles"
           )
@@ -2705,7 +2682,7 @@
     var alert = el(
       "div",
       "alert alert--error",
-      "Le stockage local est indisponible dans ce navigateur. Les comptes, services et demandes de démonstration ne peuvent pas fonctionner. Autorisez le stockage local ou ouvrez le site dans un navigateur récent."
+      "Le stockage local est indisponible dans ce navigateur. Les comptes, services et demandes ne peuvent pas fonctionner. Autorisez le stockage local ou ouvrez le site dans un navigateur récent."
     );
     alert.setAttribute("role", "alert");
     wrap.appendChild(alert);

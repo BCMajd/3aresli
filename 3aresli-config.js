@@ -13,7 +13,7 @@
    ========================================================================== */
 
 window.THREE_ARESLI_CONFIG = {
-  /* "local" : démonstration dans le navigateur (valeur par défaut).
+  /* "local" : stockage dans le navigateur (valeur par défaut).
      "supabase" : préparation de la bascule vers la base distante. */
   mode: "supabase",
 

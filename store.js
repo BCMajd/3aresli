@@ -88,7 +88,7 @@ window.ThreeAresliStore = (function () {
 
   function randomHex(bytes) {
     if (!window.crypto || typeof window.crypto.getRandomValues !== "function") {
-      throw new Error("Web Crypto est requis pour la démonstration.");
+      throw new Error("Web Crypto est requis pour cette application.");
     }
     var buffer = new Uint8Array(bytes);
     window.crypto.getRandomValues(buffer);
@@ -181,7 +181,7 @@ window.ThreeAresliStore = (function () {
   }
 
   /* ------------------------------------------------------------------------
-     Données de démonstration
+     Données initiales
      ------------------------------------------------------------------------ */
 
   function buildDemoUser(base) {
@@ -238,10 +238,25 @@ window.ThreeAresliStore = (function () {
       var providers = readArray(KEYS.providers);
       var services = readArray(KEYS.services);
 
-      /* Lors d’une mise à jour des données d’exemple, les anciennes fiches de
-         démonstration sont remplacées. Les comptes et les demandes créés par
+      /* Lors d’une mise à jour des données initiales, les anciennes fiches
+         sont remplacées. Les comptes et les demandes créés par
          l’utilisateur restent intacts. */
       if (read(KEYS.seed, "") !== Data.DEMO_SEED_VERSION) {
+        var demoById = {};
+        Data.DEMO_USERS.forEach(function (demoUser) {
+          demoById[demoUser.id] = demoUser;
+        });
+        users = users.map(function (user) {
+          var source = user && demoById[user.id];
+          if (source && user.demo) {
+            return Object.assign({}, user, {
+              prenom: source.prenom,
+              nom: source.nom
+            });
+          }
+          return user;
+        });
+        write(KEYS.users, users);
         providers = providers.filter(function (provider) {
           return provider && !provider.demo;
         });
@@ -348,7 +363,7 @@ window.ThreeAresliStore = (function () {
       return Promise.resolve({
         ok: false,
         error:
-          "Aucun compte de démonstration ne correspond à cette adresse e-mail."
+          "Aucun compte ne correspond à cette adresse e-mail."
       });
     }
     if (!password) {
@@ -359,7 +374,7 @@ window.ThreeAresliStore = (function () {
         return {
           ok: false,
           error:
-            "Mot de passe incorrect. Vérifiez votre saisie ou utilisez un compte de démonstration."
+            "Mot de passe incorrect. Vérifiez votre saisie."
         };
       }
       write(KEYS.session, { userId: user.id, issuedAt: nowIso() });
@@ -387,7 +402,7 @@ window.ThreeAresliStore = (function () {
       return Promise.resolve({
         ok: false,
         error:
-          "Vous devez accepter les conditions de la démonstration avant de créer un compte."
+          "Vous devez accepter les conditions avant de créer un compte."
       });
     }
     if (!prenom || !nom) {
@@ -399,7 +414,7 @@ window.ThreeAresliStore = (function () {
     if (getUserByEmail(email)) {
       return Promise.resolve({
         ok: false,
-        error: "Un compte de démonstration utilise déjà cette adresse e-mail."
+        error: "Un compte utilise déjà cette adresse e-mail."
       });
     }
     if (String(input.password || "").length < 8) {
@@ -456,7 +471,7 @@ window.ThreeAresliStore = (function () {
       return Promise.resolve({
         ok: false,
         error:
-          "Vous devez accepter les conditions de la démonstration avant de créer un compte."
+          "Vous devez accepter les conditions avant de créer un compte."
       });
     }
     if (!prenom || !nom) {
@@ -471,7 +486,7 @@ window.ThreeAresliStore = (function () {
     if (getUserByEmail(email)) {
       return Promise.resolve({
         ok: false,
-        error: "Un compte de démonstration utilise déjà cette adresse e-mail."
+        error: "Un compte utilise déjà cette adresse e-mail."
       });
     }
     if (!Data.CATEGORY_BY_SLUG[category]) {

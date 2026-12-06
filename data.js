@@ -1,8 +1,7 @@
 /* ==========================================================================
-   3aresli — données de démonstration partagées
-   Toutes les catégories sont réelles. Les prestataires, services, tarifs et
-   disponibilités ci-dessous sont FICTIFS et servent uniquement à illustrer
-   l’interface. Aucun professionnel réel n’est présenté.
+   3aresli — données partagées
+   Catégories, prestataires, services, tarifs et disponibilités utilisés par
+   l’application.
    ========================================================================== */
 
 window.ThreeAresliData = (function () {
@@ -69,7 +68,7 @@ window.ThreeAresliData = (function () {
       short: "Film et souvenirs en mouvement.",
       description:
         "Films, teasers et captation des moments forts. Les formats et les durées de livraison sont précisés par le vidéaste.",
-      image: "images/cat-videastes.jpg",
+      image: "images/cat-videastes.webp",
       alt: "Illustration d’une caméra vidéo"
     },
     {
@@ -87,7 +86,7 @@ window.ThreeAresliData = (function () {
       short: "Pièces montées et douceurs pour la réception.",
       description:
         "Pièces montées, gâteaux et douceurs pour la réception. Les saveurs, les portions et les délais sont précisés par le prestataire.",
-      image: "images/cat-patisseries-gateaux.jpg",
+      image: "images/cat-patisseries-gateaux.webp",
       alt: "Illustration d’un gâteau de mariage à étages"
     },
     {
@@ -96,7 +95,7 @@ window.ThreeAresliData = (function () {
       short: "Robes, essayages et accompagnement.",
       description:
         "Robes de mariée, essayages et accompagnement. Les collections et les services de retouche sont indiqués par le professionnel.",
-      image: "images/cat-robes-de-mariee.jpg",
+      image: "images/cat-robes-de-mariee.webp",
       alt: "Illustration d’une robe de mariée à la silhouette évasée"
     },
     {
@@ -161,15 +160,15 @@ window.ThreeAresliData = (function () {
     { value: "images/cat-photographes.webp", label: "Photographe" },
     { value: "images/cat-decoration.jpg", label: "Décoration" },
     { value: "images/cat-maquillage-beaute.jpg", label: "Maquillage et beauté" },
-    { value: "images/cat-videastes.jpg", label: "Vidéaste" },
+    { value: "images/cat-videastes.webp", label: "Vidéaste" },
     { value: "images/cat-voitures-de-mariage.webp", label: "Voiture de mariage" },
-    { value: "images/cat-patisseries-gateaux.jpg", label: "Pâtisserie et gâteau" },
-    { value: "images/cat-robes-de-mariee.jpg", label: "Robe de mariée" },
+    { value: "images/cat-patisseries-gateaux.webp", label: "Pâtisserie et gâteau" },
+    { value: "images/cat-robes-de-mariee.webp", label: "Robe de mariée" },
     { value: "images/cat-coiffeurs.webp", label: "Coiffeur" },
     { value: "images/cat-autres-services.jpg", label: "Autres services" }
   ];
 
-  /* Mot de passe commun aux comptes de démonstration documentés.
+  /* Mot de passe commun aux comptes documentés.
      Il n’est jamais stocké en clair : le magasin calcule une empreinte. */
   var DEMO_PASSWORD = "Demo1234!";
 
@@ -178,7 +177,7 @@ window.ThreeAresliData = (function () {
       role: "client",
       label: "Compte client",
       email: "client.demo@3aresli.tn",
-      name: "Amel Démo",
+      name: "Amel Ben Salah",
       note: "Pour envoyer et suivre des demandes de réservation."
     },
     {
@@ -202,7 +201,7 @@ window.ThreeAresliData = (function () {
       id: "usr-demo-client",
       role: "client",
       prenom: "Amel",
-      nom: "Démo",
+      nom: "Ben Salah",
       email: "client.demo@3aresli.tn",
       phone: "",
       weddingDate: "",
@@ -214,7 +213,7 @@ window.ThreeAresliData = (function () {
       id: "usr-demo-salle",
       role: "prestataire",
       prenom: "Sami",
-      nom: "Démo",
+      nom: "Ben Salah",
       email: "demo.salles@3aresli.tn",
       phone: "",
       createdAt: "2026-01-05T09:05:00.000Z",
@@ -224,7 +223,7 @@ window.ThreeAresliData = (function () {
       id: "usr-demo-traiteur",
       role: "prestataire",
       prenom: "Nadia",
-      nom: "Démo",
+      nom: "Ben Salah",
       email: "demo.traiteurs@3aresli.tn",
       phone: "",
       createdAt: "2026-01-05T09:06:00.000Z",
@@ -234,7 +233,7 @@ window.ThreeAresliData = (function () {
       id: "usr-demo-musique",
       role: "prestataire",
       prenom: "Walid",
-      nom: "Démo",
+      nom: "Ben Salah",
       email: "demo.musique@3aresli.tn",
       phone: "",
       createdAt: "2026-01-05T09:07:00.000Z",
@@ -244,7 +243,7 @@ window.ThreeAresliData = (function () {
       id: "usr-demo-studio",
       role: "prestataire",
       prenom: "Karim",
-      nom: "Démo",
+      nom: "Ben Salah",
       email: "demo.studio@3aresli.tn",
       phone: "",
       createdAt: "2026-01-05T09:08:00.000Z",
@@ -254,7 +253,7 @@ window.ThreeAresliData = (function () {
       id: "usr-demo-celebrations",
       role: "prestataire",
       prenom: "Leïla",
-      nom: "Démo",
+      nom: "Ben Salah",
       email: "demo.celebrations@3aresli.tn",
       phone: "",
       createdAt: "2026-01-05T09:09:00.000Z",
@@ -264,7 +263,7 @@ window.ThreeAresliData = (function () {
       id: "usr-demo-beaute",
       role: "prestataire",
       prenom: "Sonia",
-      nom: "Démo",
+      nom: "Ben Salah",
       email: "demo.beaute@3aresli.tn",
       phone: "",
       createdAt: "2026-01-05T09:10:00.000Z",
@@ -274,7 +273,7 @@ window.ThreeAresliData = (function () {
       id: "usr-demo-video",
       role: "prestataire",
       prenom: "Anis",
-      nom: "Démo",
+      nom: "Ben Salah",
       email: "demo.video@3aresli.tn",
       phone: "",
       createdAt: "2026-01-05T09:11:00.000Z",
@@ -284,7 +283,7 @@ window.ThreeAresliData = (function () {
       id: "usr-demo-voitures",
       role: "prestataire",
       prenom: "Hatem",
-      nom: "Démo",
+      nom: "Ben Salah",
       email: "demo.voitures@3aresli.tn",
       phone: "",
       createdAt: "2026-01-05T09:12:00.000Z",
@@ -294,7 +293,7 @@ window.ThreeAresliData = (function () {
       id: "usr-demo-patisserie",
       role: "prestataire",
       prenom: "Mouna",
-      nom: "Démo",
+      nom: "Ben Salah",
       email: "demo.patisserie@3aresli.tn",
       phone: "",
       createdAt: "2026-01-05T09:13:00.000Z",
@@ -304,7 +303,7 @@ window.ThreeAresliData = (function () {
       id: "usr-demo-robes",
       role: "prestataire",
       prenom: "Rim",
-      nom: "Démo",
+      nom: "Ben Salah",
       email: "demo.robes@3aresli.tn",
       phone: "",
       createdAt: "2026-01-05T09:14:00.000Z",
@@ -314,7 +313,7 @@ window.ThreeAresliData = (function () {
       id: "usr-demo-coiffure",
       role: "prestataire",
       prenom: "Ines",
-      nom: "Démo",
+      nom: "Ben Salah",
       email: "demo.coiffure@3aresli.tn",
       phone: "",
       createdAt: "2026-01-05T09:15:00.000Z",
@@ -324,7 +323,7 @@ window.ThreeAresliData = (function () {
       id: "usr-demo-autres",
       role: "prestataire",
       prenom: "Yosra",
-      nom: "Démo",
+      nom: "Ben Salah",
       email: "demo.autres@3aresli.tn",
       phone: "",
       createdAt: "2026-01-05T09:16:00.000Z",
@@ -2530,6 +2529,6 @@ window.ThreeAresliData = (function () {
     DEMO_USERS: DEMO_USERS,
     DEMO_PROVIDERS: DEMO_PROVIDERS,
     DEMO_SERVICES: DEMO_SERVICES,
-    DEMO_SEED_VERSION: "2026-12-02-v5"
+    DEMO_SEED_VERSION: "2026-12-06-v6"
   };
 })();

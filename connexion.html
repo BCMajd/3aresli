@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Connexion de démonstration — 3aresli</title>
-  <meta name="description" content="Se connecter à la démonstration locale 3aresli avec un compte client ou prestataire fictif. Aucune vérification d’identité réelle.">
+  <title>Connexion — 3aresli</title>
+  <meta name="description" content="Se connecter à 3aresli avec un compte client ou prestataire.">
     <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#4A1F2E">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -12,12 +12,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="style.css?v=20261205">
-  <script src="data.js?v=20261205" defer></script>
-  <script src="store.js?v=20261205" defer></script>
-  <script src="app.js?v=20261205" defer></script>
-  <script src="site-content.js?v=20261205" defer></script>
-  <script src="script.js?v=20261205" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261206">
+  <script src="data.js?v=20261206" defer></script>
+  <script src="store.js?v=20261206" defer></script>
+  <script src="app.js?v=20261206" defer></script>
+  <script src="site-content.js?v=20261206" defer></script>
+  <script src="script.js?v=20261206" defer></script>
 </head>
 <body class="page-connexion">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -60,17 +60,17 @@
           </nav>
           <p class="eyebrow">Accéder à mon espace</p>
           <h1>Se connecter à 3aresli</h1>
-          <p>Connectez-vous avec un compte de démonstration pour suivre vos demandes ou gérer vos services. Aucune identité réelle n’est vérifiée.</p>
+          <p>Connectez-vous pour suivre vos demandes ou gérer vos services.</p>
         </div>
       </div>
     </div>
 
     <section class="section" aria-labelledby="connexion-titre">
       <div class="container">
-        <h2 id="connexion-titre" class="visually-hidden">Formulaire de connexion de démonstration</h2>
+        <h2 id="connexion-titre" class="visually-hidden">Formulaire de connexion</h2>
         <div class="auth-layout">
           <div class="form-card">
-            <h2>Connexion de démonstration</h2>
+            <h2>Connexion</h2>
             <p class="form-intro">Le compte est vérifié localement dans ce navigateur. Les mots de passe sont comparés à une empreinte PBKDF2, jamais stockés en clair.</p>
             <form class="demo-form" data-login novalidate>
               <div class="field">
@@ -92,10 +92,10 @@
           <aside class="info-card">
             <details class="demo-details">
               <summary>
-                <span class="demo-details__title">Comptes de démonstration</span>
-                <span class="demo-details__hint">Espace d’évaluation</span>
+                <span class="demo-details__title">Accès rapide</span>
+                <span class="demo-details__hint">Connexion rapide</span>
               </summary>
-              <p>Mot de passe commun : <code>Demo1234!</code>. Ces comptes sont fictifs et servent uniquement à parcourir le site.</p>
+              <p>Mot de passe : <code>Demo1234!</code>.</p>
               <div class="auth-demo__buttons">
               <button class="btn btn--outline btn--sm" type="button" data-fill-demo data-email="client.demo@3aresli.tn">Remplir : compte client</button>
               <button class="btn btn--outline btn--sm" type="button" data-fill-demo data-email="demo.salles@3aresli.tn">Remplir : prestataire salles</button>
@@ -105,8 +105,8 @@
                 <li><strong>Client</strong><span>Envoyer et suivre des demandes de réservation.</span></li>
                 <li><strong>Prestataire</strong><span>Gérer un profil, des services et les demandes reçues.</span></li>
               </ul>
-              <button class="btn btn--ghost btn--sm btn--danger-text" type="button" data-reset-demo>Réinitialiser la démonstration</button>
-              <p class="small-note">La réinitialisation supprime uniquement les clés 3aresli de ce navigateur, puis recrée les données d’exemple.</p>
+              <button class="btn btn--ghost btn--sm btn--danger-text" type="button" data-reset-demo>Réinitialiser les données</button>
+              <p class="small-note">La réinitialisation supprime uniquement les données 3aresli de ce navigateur, puis recrée le contenu initial.</p>
             </details>
           </aside>
         </div>

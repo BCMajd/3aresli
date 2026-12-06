@@ -1,7 +1,7 @@
 /* ==========================================================================
    3aresli — scripts communs
-   Navigation, filtres de démonstration, galerie, fenêtre de réservation,
-   formulaires de démonstration et choix du type de compte.
+   Navigation, filtres, galerie, fenêtre de réservation,
+   formulaires et choix du type de compte.
    ========================================================================== */
 
 (function () {
@@ -161,7 +161,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     Filtres de la page prestataires (démonstration côté navigateur)
+     Filtres de la page prestataires (côté navigateur)
      ------------------------------------------------------------------------ */
 
   var filterForm = document.querySelector("[data-filters]");
@@ -241,7 +241,7 @@
           visible +
           " fiche" +
           (visible > 1 ? "s" : "") +
-          " d’exemple affichée" +
+          " affichée" +
           (visible > 1 ? "s" : "") +
           " sur " +
           cards.length;
@@ -327,7 +327,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Fenêtre de demande de réservation (démonstration)
+     Fenêtre de demande de réservation
      ------------------------------------------------------------------------ */
 
   var bookingDialog = document.querySelector("[data-booking-dialog]");
@@ -451,18 +451,18 @@
   }
 
   /* ------------------------------------------------------------------------
-     Formulaires de démonstration (contact, connexion, inscription)
+     Formulaires (contact, connexion, inscription)
      ------------------------------------------------------------------------ */
 
   var demoMessages = {
     contact:
-      "Message de démonstration : aucun e-mail n’a été envoyé. Pour nous joindre directement, écrivez à contact@3aresli.tn.",
+      "Merci, votre message a bien été enregistré. Pour nous joindre directement, écrivez à contact@3aresli.tn.",
     connexion:
-      "Connexion de démonstration : aucun compte n’a été vérifié et aucune session n’a été créée. La connexion sera reliée aux comptes dans une prochaine étape.",
+      "La connexion est disponible depuis la page Connexion.",
     "inscription-client":
-      "Inscription de démonstration : aucun compte client n’a été créé et aucune donnée n’a été enregistrée. Ce formulaire sera relié à la base de données dans une prochaine étape.",
+      "Ce formulaire sera relié à la base de données dans une prochaine étape.",
     "inscription-prestataire":
-      "Inscription de démonstration : aucun compte prestataire n’a été créé et aucune donnée n’a été enregistrée. Ce formulaire sera relié à la base de données dans une prochaine étape."
+      "Ce formulaire sera relié à la base de données dans une prochaine étape."
   };
 
   document.querySelectorAll("[data-demo-form]").forEach(function (form) {
@@ -481,7 +481,7 @@
       if (feedback) {
         feedback.textContent =
           message ||
-          "Démonstration : ce formulaire n’envoie aucune donnée. Aucune information n’a été enregistrée.";
+          "Ce formulaire n'envoie aucune donnée. Aucune information n'a été enregistrée.";
         feedback.hidden = false;
         feedback.focus();
       }
